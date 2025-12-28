@@ -40,7 +40,3 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 - **Issues**: [GitHub Issues](https://github.com/Sinaware/EffortTracker/issues)
 - **Email**: support@sinaware.com
 - **Website**: [efforttracker.sinaware.com](https://efforttracker.sinaware.com)
-
-## Version
-
-Current Version: **1.0.102**
