@@ -14,13 +14,11 @@
 - [Licensing](Licensing)
 
 ### Reference
-- [API Reference](API-Reference)
 - [Troubleshooting](Troubleshooting)
-- [Changelog](Changelog)
 
 ---
 
 ### Links
 - [Pricing](https://efforttracker.sinaware.com/pricing.html)
 - [Support](mailto:support@sinaware.com)
-- [GitHub](https://github.com/sinaware/efforttracker)
+- [GitHub](https://github.com/Sinaware/EffortTracker)
