@@ -34,10 +34,18 @@ The status panel shows three cards:
 |------|-------------|
 | Plan | Current tier (Free, Paid, Paused, Past Due) |
 | Users | Current users / seat limit |
-| Action | Add Seats or Manage Subscription link |
+| Actions | Seat management and subscription controls |
 
-![Subscription Status](images/subscription-status.png)
-*Subscription status cards*
+#### Free Tier Actions
+
+- **Seats**: Enter number of seats to purchase
+- **Buy Seats**: Opens Paddle checkout to purchase a subscription
+
+#### Paid Tier Actions
+
+- **Manage Subscription**: Opens Paddle billing portal
+- **Total Seats**: Update your current seat count
+- **Update Seats**: Apply the new seat count
 
 #### Status Types
 
@@ -195,11 +203,18 @@ When license limits are exceeded:
 
 ### Adding Seats
 
+**For Free Tier (new subscription):**
 1. Go to License Management tab
-2. Click **Add Seats** or **Manage Subscription**
-3. You'll be redirected to the Paddle billing portal
-4. Add seats to your subscription
-5. Click **Refresh** in the extension to update
+2. Enter the number of seats in the **Seats** field
+3. Click **Buy Seats**
+4. Complete payment in the Paddle checkout
+5. Subscription activates immediately
+
+**For Paid Tier (existing subscription):**
+1. Go to License Management tab
+2. Update the **Total Seats** field
+3. Click **Update Seats**
+4. Prorated charges apply automatically
 
 ---
 
@@ -216,10 +231,12 @@ Active subscriptions show:
 ### Managing Your Subscription
 
 Click **Manage Subscription** to access the Paddle portal where you can:
-- Add or remove seats
 - Update payment method
 - View invoices
 - Cancel subscription
+- Download receipts
+
+To update seats, use the **Total Seats** field and **Update Seats** button directly in the extension.
 
 ### Subscription Status Changes
 
@@ -255,5 +272,4 @@ Click **Manage Subscription** to access the Paddle portal where you can:
 ## Next Steps
 
 - [Licensing](Licensing.md) - Detailed licensing information
-- [API Reference](API-Reference.md) - REST API documentation
 - [Troubleshooting](Troubleshooting.md) - Common issues
