@@ -21,7 +21,7 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 | [Admin Guide](Admin-Guide.md) | Project-level administration |
 | [Org Admin Guide](Org-Admin-Guide.md) | Organization-level settings |
 | [Licensing](Licensing.md) | Free tier and paid plans |
-| [API Reference](API-Reference.md) | REST API documentation |
+
 | [Troubleshooting](Troubleshooting.md) | Common issues and solutions |
 
 ## Screenshots
@@ -36,10 +36,11 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/sinaware/efforttracker/issues)
+- **Documentation**: [GitHub Wiki](https://github.com/Sinaware/EffortTracker/wiki)
+- **Issues**: [GitHub Issues](https://github.com/Sinaware/EffortTracker/issues)
 - **Email**: support@sinaware.com
 - **Website**: [efforttracker.sinaware.com](https://efforttracker.sinaware.com)
 
 ## Version
 
-Current Version: **1.0.101**
+Current Version: **1.0.102**
