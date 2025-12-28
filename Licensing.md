@@ -66,35 +66,31 @@ Example:
 ### Purchasing a Subscription
 
 1. Go to **Organization Settings** > **Effort Tracker**
-2. Click **Add Seats** on the License Management tab
-3. You'll be redirected to the Paddle checkout
-4. Complete payment
-5. Subscription activates immediately
+2. Navigate to the **License Management** tab
+3. In the subscription status panel, enter the number of seats needed
+4. Click **Buy Seats**
+5. Complete payment in the Paddle checkout overlay
+6. Subscription activates immediately
 
-![Purchase Flow](images/purchase-flow.png)
-*The subscription purchase flow*
+### Updating Seat Count
 
-### Adding Seats
+For existing subscriptions:
 
-1. Go to License Management tab
-2. Click **Manage Subscription**
-3. In the Paddle portal, select "Change quantity"
-4. Add seats as needed
-5. Prorated charges apply
+1. Go to the **License Management** tab
+2. In the subscription status panel, find **Total Seats:**
+3. Enter the new seat count
+4. Click **Update Seats**
+5. Prorated charges apply for increases
+6. Decreases apply at next billing cycle
 
-### Removing Seats
+### Manage Subscription
 
-1. Access the Paddle billing portal
-2. Reduce seat count
-3. Changes apply at next billing cycle
-4. Cannot reduce below current user count
+Click **Manage Subscription** to access the Paddle billing portal where you can:
 
-### Updating Payment
-
-1. Click **Manage Subscription**
-2. Select "Update payment method"
-3. Enter new card details
-4. Changes apply immediately
+- Update payment method
+- View billing history
+- Cancel subscription
+- Download invoices
 
 ### Canceling
 
