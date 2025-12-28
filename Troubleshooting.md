@@ -72,7 +72,7 @@ Common issues and solutions for Effort Tracker.
 **Solutions**:
 
 1. **Check user count**: Go to Organization Settings > Effort Tracker
-2. **Add seats**: Purchase additional seats if needed
+2. **Buy or update seats**: Use the seat controls in the License Management tab
 3. **Contact admin**: Ask your org admin about upgrading
 
 ### Entry Not Appearing
@@ -182,7 +182,7 @@ Common issues and solutions for Effort Tracker.
 
 **Solutions**:
 
-1. **Add seats**: Purchase additional seats first
+1. **Update seats**: Increase seat count using the Update Seats button
 2. **Import fewer users**: Split import into batches
 3. **Remove existing users**: Purge data from inactive users
 
