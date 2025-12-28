@@ -249,8 +249,9 @@ Common issues and solutions for Effort Tracker.
 
 ### Contact Support
 
+- **Documentation**: [GitHub Wiki](https://github.com/Sinaware/EffortTracker/wiki)
 - **Email**: support@sinaware.com
-- **GitHub Issues**: [Create an issue](https://github.com/sinaware/efforttracker/issues)
+- **GitHub Issues**: [Create an issue](https://github.com/Sinaware/EffortTracker/issues)
 
 ### Information to Include
 
@@ -277,5 +278,3 @@ Common issues and solutions for Effort Tracker.
 - Dashboard widgets
 - Mobile support
 - Additional languages
-
-Check the [Changelog](Changelog.md) for recent fixes and updates.
