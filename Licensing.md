@@ -204,7 +204,7 @@ Your data is preserved. You just can't add new entries if over the free tier lim
 
 ### Can I get a refund?
 
-See our [Refund Policy](https://sinaware.com/refund.html) for details.
+See our [Refund Policy](https://efforttracker.sinaware.com/refund.html) for details.
 
 ### Do you offer nonprofit discounts?
 
