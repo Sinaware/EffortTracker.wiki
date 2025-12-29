@@ -83,6 +83,23 @@ For existing subscriptions:
 5. Prorated charges apply for increases
 6. Decreases apply at next billing cycle
 
+#### Increasing Seats
+
+- Takes effect immediately
+- Prorated charge for remaining billing period
+- New users can log effort right away
+
+#### Decreasing Seats
+
+- You **CANNOT** reduce seats below your current user count
+- If you need fewer seats, you must first reduce your user count by purging data
+- To downgrade significantly, cancel your subscription instead
+
+**Example**: You have 15 users with 20 seats:
+- You can reduce to 15 seats (matches user count)
+- You CANNOT reduce to 10 seats while you have 15 users
+- To reduce below 15, purge data from inactive users first or cancel subscription
+
 ### Manage Subscription
 
 Click **Manage Subscription** to access the Paddle billing portal where you can:
@@ -106,10 +123,6 @@ Click **Manage Subscription** to access the Paddle billing portal where you can:
 ### Active
 
 Normal operation. All features available up to your seat limit.
-
-### Trialing
-
-If trials are offered, full access during trial period. Payment required to continue after trial.
 
 ### Paused
 
@@ -136,6 +149,14 @@ Subscription ended:
 ---
 
 ## License Enforcement
+
+### Key Principles
+
+1. **Single Subscription per Organization**: Each organization can only have one active subscription at a time. Use "Update Seats" to modify capacity, not checkout.
+
+2. **Seat Reduction Blocked**: You cannot reduce seats below your current user count. To reduce users, purge their data or cancel subscription.
+
+3. **User ID is Permanent**: Once a user logs effort, they're counted until their data is purged. Deleted entries don't remove the user count.
 
 ### When Limits are Exceeded
 
