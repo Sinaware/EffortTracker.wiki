@@ -9,9 +9,6 @@ The Effort tab is available on all work item types (User Stories, Tasks, Bugs, e
 1. Open any work item in Azure Boards
 2. Click the **Effort** tab in the work item form
 
-![Effort Tab Location](images/effort-tab-location.png)
-*The Effort tab on a work item form*
-
 ## Logging Effort
 
 ### The Effort Form
@@ -24,9 +21,6 @@ The effort logging form contains the following fields:
 | Hours | Yes | Time spent in hours (supports decimals: 0.25, 1.5, 8) |
 | Activity Type | Yes | Category of work (Development, Testing, etc.) |
 | Notes | No | Optional description of work performed |
-
-![Effort Form](images/effort-form.png)
-*The effort logging form*
 
 ### Adding an Entry
 
@@ -44,9 +38,6 @@ The entry will appear in the grid below immediately.
 - **Date**: Cannot be in the future
 - **Activity Type**: Must select from available options
 
-![Validation Error](images/validation-error.png)
-*Example of a validation error message*
-
 ## Viewing Effort History
 
 ### The Effort Grid
@@ -61,9 +52,6 @@ Below the form, you'll see a grid showing all effort logged on this work item:
 | User | Who logged the entry |
 | Notes | Optional notes |
 | Actions | Edit/Delete buttons |
-
-![Effort Grid](images/effort-grid.png)
-*The effort history grid*
 
 ### Pagination
 
@@ -81,9 +69,6 @@ You can edit your own effort entries:
 3. Click **Save** to apply changes
 4. Or click **Cancel** to discard changes
 
-![Edit Entry](images/edit-entry.png)
-*Editing an existing effort entry*
-
 > **Note**: You can only edit your own entries. Administrators can edit any entry.
 
 ## Deleting Entries
@@ -92,9 +77,6 @@ To delete an effort entry:
 
 1. Click the **Delete** (trash) icon on the entry row
 2. Confirm the deletion in the dialog
-
-![Delete Confirmation](images/delete-confirmation.png)
-*Confirming deletion of an effort entry*
 
 > **Warning**: Deletion is permanent and cannot be undone.
 
