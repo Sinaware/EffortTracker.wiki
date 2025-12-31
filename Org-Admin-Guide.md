@@ -204,8 +204,6 @@ When license limits are exceeded:
 
 Active subscriptions show:
 - Current seat count
-- Next billing date
-- Customer email
 - Manage button to access billing portal
 
 ### Managing Your Subscription
@@ -218,14 +216,6 @@ Click **Manage Subscription** to access the Paddle portal where you can:
 
 To update seats, use the **Total Seats** field and **Update Seats** button directly in the extension.
 
-### Subscription Status Changes
-
-| Event | Result |
-|-------|--------|
-| **Paused** | Users can view but not create entries |
-| **Past Due** | Grace period, update payment to continue |
-| **Canceled** | Falls back to free tier limits |
-| **Resumed** | Full access restored |
 
 ---
 
