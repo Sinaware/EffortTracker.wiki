@@ -47,7 +47,7 @@ The Activity Types tab shows all types for your project:
 2. Modify the name, order, or active status
 3. Click **Save**
 
-> **Note**: Changing a name updates all existing entries using that type.
+> **Note**: Changing a name does **not** update previously saved records. Existing effort entries retain their original activity type name.
 
 ### Deactivating an Activity Type
 
@@ -138,12 +138,12 @@ Delete specific records matching criteria:
 1. Go to **Purge Data** tab
 2. Select filter criteria:
    - Users
+   - Area Paths
    - Activity Types
    - Date Range
    - Work Item IDs
-3. Click **Preview** to see matching count
-4. Click **Purge Selected**
-5. Confirm the deletion
+3. Click **Purge Filtered Records**
+4. Review the matching count and confirm the deletion
 
 ### Purge All Data
 
