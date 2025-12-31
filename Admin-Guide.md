@@ -2,9 +2,39 @@
 
 This guide covers project-level administration for Effort Tracker, including activity type management, import/export, and data purging.
 
+## User Roles & Permissions
+
+| Feature | Normal User | Project Admin | Org Admin |
+|---------|:-----------:|:-------------:|:---------:|
+| **Work Item Tab** | | | |
+| └─ Log own effort | ✅ | ✅ | ✅ |
+| └─ View all logs | ✅ | ✅ | ✅ |
+| └─ Edit/Delete **own** logs | ✅ | ✅ | ✅ |
+| └─ Edit/Delete **others'** logs | ❌ | ✅ | ✅ |
+| **Reports Hub** | | | |
+| └─ View/Query/Export reports | ✅ | ✅ | ✅ |
+| **Project Admin Hub** | | | |
+| └─ Access page | ❌ | ✅ | ✅ |
+| └─ Manage Activity Types | ❌ | ✅ | ✅ |
+| └─ Import/Purge project data | ❌ | ✅ | ✅ |
+| **Org Admin Hub** | | | |
+| └─ Access page | ❌ | ❌ | ✅ |
+| └─ Manage subscription/seats | ❌ | ❌ | ✅ |
+| └─ Export/Purge all org data | ❌ | ❌ | ✅ |
+
+### Who is a Project Admin?
+Members of your Azure DevOps project's **Project Administrators** group.
+
+### Who is an Org Admin?
+Members of your Azure DevOps organization's **Project Collection Administrators** group.
+
+> **Note**: Org Admins automatically have all Project Admin permissions.
+
 ## Accessing Project Settings
 
 Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
+
+> **Access Denied?** You must be a **Project Administrator** to access this page. Contact your project admin if you need access.
 
 ## Admin Interface Overview
 
