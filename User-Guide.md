@@ -35,7 +35,6 @@ The entry will appear in the grid below immediately.
 ### Validation Rules
 
 - **Hours**: Must be greater than 0 and less than or equal to 24
-- **Date**: Cannot be in the future
 - **Activity Type**: Must select from available options
 
 ## Viewing Effort History
