@@ -93,17 +93,6 @@ Common issues and solutions for Effort Tracker.
 2. **Create types**: Add activity types manually
 3. **Check project**: Ensure you're in the correct project
 
-### Cannot Delete Activity Type
-
-**Symptom**: Error when trying to delete an activity type.
-
-**Cause**: Activity types with existing effort entries cannot be deleted.
-
-**Solution**: Deactivate the activity type instead:
-1. Edit the activity type
-2. Uncheck "Active"
-3. Save
-
 ---
 
 ## Reports Issues
@@ -165,8 +154,7 @@ Common issues and solutions for Effort Tracker.
 
 1. **Invalid format**: Ensure CSV matches the template format
 2. **Invalid date format**: Use YYYY-MM-DD (e.g., 2025-01-15)
-3. **Invalid activity type**: Must match existing activity type name exactly
-4. **Missing columns**: All required columns must be present
+3. **Missing columns**: All required columns must be present
 
 ### Import License Error
 
@@ -209,7 +197,7 @@ Common issues and solutions for Effort Tracker.
 **Symptom**: Accidentally canceled subscription.
 
 **Solution**: 
-1. Go to efforttracker.sinaware.com/pricing.html
+1. Go to **Organization Settings** > **Effort Tracker** > **License Management**
 2. Purchase a new subscription
 3. Your data is preserved
 
@@ -256,19 +244,4 @@ Common issues and solutions for Effort Tracker.
 - Screenshots
 - Error messages
 
----
 
-## Known Issues
-
-### Current Limitations
-
-1. **No offline mode**: Requires internet connection
-2. **No mobile app**: Web-only currently
-3. **English only**: No localization yet
-
-### Planned Improvements
-
-- Saved queries
-- Dashboard widgets
-- Mobile support
-- Additional languages
