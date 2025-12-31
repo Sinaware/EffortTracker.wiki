@@ -41,6 +41,13 @@ The status panel shows three cards:
 - **Total Seats**: Update your current seat count
 - **Update Seats**: Apply the new seat count
 
+#### Paused / Past Due Actions
+
+When a subscription is paused or has overdue payment:
+
+- **Manage Subscription**: Opens Paddle portal to resume or update payment
+- Seat management is disabled until the subscription is resumed
+
 #### Status Types
 
 | Status | Description |
