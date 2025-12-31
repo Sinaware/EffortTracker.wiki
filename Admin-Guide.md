@@ -204,5 +204,5 @@ View users who have logged effort in your project:
 
 ## Next Steps
 
-- [Org Admin Guide](Org-Admin-Guide.md) - Organization-wide settings
-- [Licensing](Licensing.md) - Manage subscriptions
+- [Org Admin Guide](Org-Admin-Guide) - Organization-wide settings
+- [Licensing](Licensing) - Manage subscriptions
