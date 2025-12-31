@@ -92,7 +92,7 @@ Activity types help categorize your work. Common examples include:
 - **Planning** - Sprint planning, estimation
 - **Support** - Helping others, answering questions
 
-Your project administrator can customize these. See [Admin Guide - Activity Types](Admin-Guide.md#activity-types).
+Your project administrator can customize these. See [Admin Guide - Activity Types](Admin-Guide#activity-types).
 
 ## Tips and Best Practices
 
@@ -129,5 +129,5 @@ Accurate activity type selection helps with reporting and understanding where ti
 
 ## Next Steps
 
-- [Reports Guide](Reports-Guide.md) - Learn how to query and export effort data
-- [Admin Guide](Admin-Guide.md) - Configure activity types for your project
+- [Reports Guide](Reports-Guide) - Learn how to query and export effort data
+- [Admin Guide](Admin-Guide) - Configure activity types for your project
