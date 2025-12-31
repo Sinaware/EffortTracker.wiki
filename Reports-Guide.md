@@ -147,5 +147,5 @@ To export all effort data without filters:
 
 ## Next Steps
 
-- [Admin Guide](Admin-Guide.md) - Configure project settings
-- [Org Admin Guide](Org-Admin-Guide.md) - Organization-wide data management
+- [Admin Guide](Admin-Guide) - Configure project settings
+- [Org Admin Guide](Org-Admin-Guide) - Organization-wide data management
