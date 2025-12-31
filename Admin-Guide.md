@@ -6,9 +6,6 @@ This guide covers project-level administration for Effort Tracker, including act
 
 Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
 
-![Admin Settings Navigation](images/admin-settings-navigation.png)
-*Accessing Effort Tracker project settings*
-
 ## Admin Interface Overview
 
 The admin interface has four tabs:
@@ -17,9 +14,6 @@ The admin interface has four tabs:
 2. **Import / Export** - Data migration tools
 3. **Purge Data** - Delete records
 4. **Users** - View users in this project
-
-![Admin Tabs](images/admin-tabs.png)
-*The admin interface tabs*
 
 ---
 
@@ -39,9 +33,6 @@ The Activity Types tab shows all types for your project:
 | Records | Number of effort entries using this type |
 | Actions | Edit and delete buttons |
 
-![Activity Types Grid](images/activity-types-grid.png)
-*The activity types management grid*
-
 ### Adding an Activity Type
 
 1. Click **Add Type** button
@@ -49,9 +40,6 @@ The Activity Types tab shows all types for your project:
 3. Set the **Display Order** (lower numbers appear first)
 4. Ensure **Active** is checked
 5. Click **Save**
-
-![Add Activity Type](images/add-activity-type.png)
-*Adding a new activity type*
 
 ### Editing an Activity Type
 
@@ -94,9 +82,6 @@ If your project has no activity types, you can seed defaults:
    - Meetings
    - Planning
 
-![Seed Defaults](images/seed-defaults.png)
-*Seeding default activity types*
-
 ---
 
 ## Import / Export
@@ -111,9 +96,6 @@ Export all effort data from your project:
    - `effort_logs.csv` - All effort entries
    - `activity_types.csv` - Activity type definitions
 
-![Export Data](images/export-data.png)
-*Exporting project data*
-
 ### Importing Effort Logs
 
 Import effort entries from CSV:
@@ -123,9 +105,6 @@ Import effort entries from CSV:
 3. Click **Select CSV File**
 4. Review the import preview
 5. Click **Import**
-
-![Import Data](images/import-data.png)
-*Importing effort logs from CSV*
 
 #### Import CSV Format
 
@@ -179,9 +158,6 @@ Delete specific records matching criteria:
 4. Click **Purge Selected**
 5. Confirm the deletion
 
-![Purge Filters](images/purge-filters.png)
-*Purge data filters*
-
 ### Purge All Data
 
 Delete ALL effort data from the project:
@@ -189,9 +165,6 @@ Delete ALL effort data from the project:
 1. Click **Purge ALL Data**
 2. Type the project name to confirm
 3. Click **Confirm Purge**
-
-![Purge All Confirmation](images/purge-all-confirmation.png)
-*Confirming purge all data*
 
 > **Warning**: This action is irreversible. Export your data first!
 
@@ -206,9 +179,6 @@ View users who have logged effort in your project:
 | User ID | Azure DevOps user identifier |
 | User Name | Display name |
 | Logs | Number of effort entries |
-
-![Users Grid](images/users-grid.png)
-*Project users with effort log counts*
 
 ---
 
