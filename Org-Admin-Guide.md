@@ -244,5 +244,5 @@ To update seats, use the **Total Seats** field and **Update Seats** button direc
 
 ## Next Steps
 
-- [Licensing](Licensing.md) - Detailed licensing information
-- [Troubleshooting](Troubleshooting.md) - Common issues
+- [Licensing](Licensing) - Detailed licensing information
+- [Troubleshooting](Troubleshooting) - Common issues
