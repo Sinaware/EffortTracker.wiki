@@ -68,7 +68,7 @@ You can edit your own effort entries:
 3. Click **Save** to apply changes
 4. Or click **Cancel** to discard changes
 
-> **Note**: You can only edit your own entries. Administrators can edit any entry.
+> **Note**: You can only edit your own entries.
 
 ## Deleting Entries
 
