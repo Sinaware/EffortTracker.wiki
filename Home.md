@@ -24,16 +24,6 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 
 | [Troubleshooting](Troubleshooting.md) | Common issues and solutions |
 
-## Screenshots
-
-### Work Item Effort Tab
-![Work Item Effort Tab](images/work-item-effort-tab.png)
-*The Effort tab on a work item showing the logging form and history grid*
-
-### Reports Hub
-![Reports Hub](images/reports-hub.png)
-*The Reports hub with filtering and export capabilities*
-
 ## Support
 
 - **Documentation**: [GitHub Wiki](https://github.com/Sinaware/EffortTracker/wiki)
