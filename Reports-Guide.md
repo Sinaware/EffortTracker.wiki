@@ -6,9 +6,6 @@ The Reports hub allows you to query, filter, and export effort data across your 
 
 Navigate to **Boards** > **Effort Reports** in your Azure DevOps project.
 
-![Reports Hub Navigation](images/reports-hub-navigation.png)
-*Accessing the Effort Reports hub*
-
 ## Reports Interface Overview
 
 The Reports hub consists of three main sections:
@@ -16,9 +13,6 @@ The Reports hub consists of three main sections:
 1. **Filter Panel** - Set query criteria
 2. **Results Grid** - View matching effort entries
 3. **Export Options** - Download data as CSV
-
-![Reports Overview](images/reports-overview.png)
-*The Effort Reports hub interface*
 
 ## Filtering Data
 
@@ -38,9 +32,6 @@ The Reports hub consists of three main sections:
 2. Click **Run Query** to execute
 3. Results appear in the grid below
 
-![Filter Panel](images/filter-panel.png)
-*The filter panel with multiple criteria selected*
-
 ### Multi-Select Filters
 
 Users and Activity Types support multiple selections:
@@ -48,9 +39,6 @@ Users and Activity Types support multiple selections:
 1. Click the dropdown
 2. Check multiple items
 3. Selected items appear as tags
-
-![Multi-Select Filter](images/multi-select-filter.png)
-*Selecting multiple users in the filter*
 
 ### Clearing Filters
 
@@ -74,9 +62,6 @@ The results grid displays matching effort entries:
 | Area Path | Area path of the work item |
 | Notes | Entry notes |
 
-![Results Grid](images/results-grid.png)
-*Query results displayed in the grid*
-
 ### Sorting
 
 Click column headers to sort:
@@ -93,9 +78,6 @@ Large result sets are paginated:
 - Use navigation controls at bottom
 - Total count displayed
 
-![Pagination](images/pagination.png)
-*Pagination controls for large result sets*
-
 ## Summary Statistics
 
 Above the results, you'll see summary statistics:
@@ -104,9 +86,6 @@ Above the results, you'll see summary statistics:
 - **Total Hours**: Sum of hours in the result set
 - **Unique Users**: Number of distinct users
 
-![Summary Stats](images/summary-stats.png)
-*Summary statistics for query results*
-
 ## Exporting Data
 
 ### Export to CSV
@@ -114,9 +93,6 @@ Above the results, you'll see summary statistics:
 1. Run your query with desired filters
 2. Click **Export CSV**
 3. A CSV file downloads with all matching entries
-
-![Export Button](images/export-button.png)
-*The Export CSV button*
 
 ### Export Format
 
