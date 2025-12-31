@@ -15,9 +15,6 @@ Common issues and solutions for Effort Tracker.
 3. **Wait for propagation**: New installations may take a few minutes to propagate
 4. **Clear browser cache**: Clear cache and cookies, then refresh
 
-![Extension Installed](images/extension-installed.png)
-*Verify the extension is installed*
-
 ### Permission Denied
 
 **Symptom**: "You don't have permission" error when accessing the extension.
@@ -61,9 +58,6 @@ Common issues and solutions for Effort Tracker.
 1. **Validation error**: Check that hours > 0 and ≤ 24
 2. **License limit**: Your organization may have exceeded its user limit
 3. **Activity type missing**: Ensure activity types are configured for the project
-
-![Validation Error](images/validation-error-troubleshoot.png)
-*Example validation error*
 
 ### License Limit Reached
 
