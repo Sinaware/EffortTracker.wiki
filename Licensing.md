@@ -1,247 +1,219 @@
-# Troubleshooting
+# Licensing
 
-Common issues and solutions for Effort Tracker.
+Effort Tracker offers a free tier for small teams and paid plans for larger organizations.
 
-## Installation Issues
+## Free Tier
 
-### Extension Not Visible
+The free tier is available to all organizations:
 
-**Symptom**: After installation, the Effort tab doesn't appear on work items.
+| Feature | Free Tier |
+|---------|-----------|
+| Users | Up to 5 |
+| Projects | Unlimited |
+| Effort Entries | Unlimited |
+| Reports | Full access |
+| Data Export | Full access |
+| Activity Types | Unlimited |
+| Support | Community |
 
-**Solutions**:
+### How Users are Counted
 
-1. **Refresh the page**: Hard refresh with Ctrl+F5
-2. **Check installation**: Go to Organization Settings > Extensions and verify Effort Tracker is installed
-3. **Wait for propagation**: New installations may take a few minutes to propagate
-4. **Clear browser cache**: Clear cache and cookies, then refresh
+A "user" is anyone who has logged at least one effort entry in your organization. The count is based on unique Azure DevOps user IDs across all projects.
 
-### Permission Denied
+Example:
+- John logs effort in Project A → 1 user
+- John logs effort in Project B → Still 1 user (same person)
+- Jane logs effort in Project A → 2 users
 
-**Symptom**: "You don't have permission" error when accessing the extension.
+### Staying on Free Tier
 
-**Solutions**:
-
-1. Verify you have at least **Basic** access level in Azure DevOps
-2. Check project permissions with your administrator
-3. Ensure the extension is installed for your organization
-
----
-
-## Login / Authentication Issues
-
-### Unauthorized Error
-
-**Symptom**: "Unauthorized" error when loading the Effort tab.
-
-**Solutions**:
-
-1. **Refresh the page**: Your token may have expired
-2. **Sign out and back in**: From Azure DevOps, sign out completely and sign back in
-3. **Check organization header**: Ensure you're accessing the correct organization
-
-### Token Expired
-
-**Symptom**: Errors after leaving the page open for a long time.
-
-**Solution**: Refresh the page to get a new authentication token.
+To stay within the free tier:
+- Limit who logs effort to 5 team members
+- If someone leaves, their historical entries remain
+- New users cannot log effort if you're at 5 users
 
 ---
 
-## Effort Logging Issues
+## Paid Plans
 
-### Cannot Add Entry
+Paid plans are seat-based subscriptions managed through Paddle at **$1 per seat per month**.
 
-**Symptom**: Error when trying to add an effort entry.
+### Features
 
-**Possible Causes**:
+All paid plans include:
+- Unlimited users (based on seat count)
+- Priority support
+- All free tier features
 
-1. **Validation error**: Check that hours > 0 and ≤ 24
-2. **License limit**: Your organization may have exceeded its user limit
-3. **Activity type missing**: Ensure activity types are configured for the project
+### Seat-Based Licensing
 
-### License Limit Reached
+- Each seat allows one user
+- Users are counted by unique Azure DevOps user ID
+- Seats are shared across all projects in the organization
 
-**Symptom**: "License limit reached" error.
-
-**Solutions**:
-
-1. **Check user count**: Go to Organization Settings > Effort Tracker
-2. **Buy or update seats**: Use the seat controls in the License Management tab
-3. **Contact admin**: Ask your org admin about upgrading
-
-### Entry Not Appearing
-
-**Symptom**: Added an entry but it doesn't show in the grid.
-
-**Solutions**:
-
-1. **Refresh the page**: The entry may need a refresh to display
-2. **Check pagination**: The entry may be on a different page
-3. **Check work item ID**: Ensure you're on the same work item
+Example:
+- 10 seat subscription = up to 10 users
+- If you have 10 users and need an 11th, add more seats
 
 ---
 
-## Activity Type Issues
+## Managing Your Subscription
 
-### No Activity Types Available
+### Purchasing a Subscription
 
-**Symptom**: Activity type dropdown is empty.
+1. Go to **Organization Settings** > **Effort Tracker**
+2. Navigate to the **License Management** tab
+3. In the subscription status panel, enter the number of seats needed
+4. Click **Buy Seats**
+5. Complete payment in the Paddle checkout overlay
+6. Subscription activates immediately
 
-**Solutions**:
+### Updating Seat Count
 
-1. **Seed defaults**: Go to Project Settings > Effort Tracker > Seed Defaults
-2. **Create types**: Add activity types manually
-3. **Check project**: Ensure you're in the correct project
+For existing subscriptions:
 
----
+1. Go to the **License Management** tab
+2. In the subscription status panel, find **Total Seats:**
+3. Enter the new seat count
+4. Click **Update Seats**
+5. Prorated charges apply for increases
+6. Decreases apply at next billing cycle
 
-## Reports Issues
+#### Increasing Seats
 
-### Query Returns No Results
+- Takes effect immediately
+- Prorated charge for remaining billing period
+- New users can log effort right away
 
-**Symptom**: Running a query returns empty results.
+#### Decreasing Seats
 
-**Solutions**:
+- You **CANNOT** reduce seats below your current user count
+- If you need fewer seats, you must first reduce your user count by purging data
 
-1. **Check filters**: Remove or adjust filters
-2. **Check date range**: Ensure dates are correct
-3. **Check project**: Ensure you're in the right project
-4. **Try without filters**: Run with no filters to see all data
+**Example**: You have 15 users with 20 seats:
+- You can reduce to 15 seats (matches user count)
+- You CANNOT reduce to 10 seats while you have 15 users
+- To reduce below 15, purge data from inactive users first or cancel subscription
 
-### Export Fails
+### Manage Subscription
 
-**Symptom**: CSV export fails or downloads empty file.
+Click **Manage Subscription** to access the Paddle billing portal where you can:
 
-**Solutions**:
+- Update payment method
+- View billing history
+- Cancel subscription
+- Download invoices
 
-1. **Run query first**: Ensure the query returns results before exporting
-2. **Check browser**: Try a different browser
-3. **Disable popup blocker**: Ensure downloads aren't being blocked
+### Canceling
 
----
-
-## Performance Issues
-
-### Slow Loading
-
-**Symptom**: Effort tab or Reports hub takes a long time to load.
-
-**Solutions**:
-
-1. **Reduce data**: Use filters to limit results
-2. **Check network**: Ensure stable internet connection
-3. **Reduce page size**: Use smaller page sizes for large datasets
-
-### Timeout Errors
-
-**Symptom**: Requests time out on large operations.
-
-**Solutions**:
-
-1. **Break into smaller operations**: Export/purge in smaller batches
-2. **Try during off-peak hours**: Less load on servers
-3. **Contact support**: For persistent issues
+1. Click **Manage Subscription**
+2. Select "Cancel subscription"
+3. Access continues until end of billing period
+4. Falls back to free tier (5 user limit)
 
 ---
 
-## Import Issues
+## Subscription Statuses
 
-### Import Fails
+### Active
 
-**Symptom**: CSV import fails with an error.
+Normal operation. All features available up to your seat limit.
 
-**Common Causes**:
+### Paused
 
-1. **Invalid format**: Ensure CSV matches the template format
-2. **Invalid date format**: Use YYYY-MM-DD (e.g., 2025-01-15)
-3. **Missing columns**: All required columns must be present
+Subscription temporarily paused:
+- Existing users can view data
+- New entries cannot be created
+- Resume subscription to restore access
 
-### Import License Error
+### Past Due
 
-**Symptom**: "Import would exceed license limit"
+Payment failed:
+- Grace period provided
+- Update payment method to continue
+- After grace period, may be canceled
 
-**Cause**: The import contains new users that would push you over your seat limit.
+### Canceled
 
-**Solutions**:
-
-1. **Update seats**: Increase seat count using the Update Seats button
-2. **Import fewer users**: Split import into batches
-3. **Remove existing users**: Purge data from inactive users
-
----
-
-## Subscription Issues
-
-### Subscription Not Showing
-
-**Symptom**: Just subscribed but status still shows "Free".
-
-**Solutions**:
-
-1. **Click Refresh**: Use the refresh button in License Management
-2. **Wait a moment**: Paddle webhooks may take a minute
-3. **Check email**: Confirm payment was successful
-
-### Past Due Status
-
-**Symptom**: Subscription shows "Past Due".
-
-**Solutions**:
-
-1. **Update payment**: Click Manage Subscription and update payment method
-2. **Check card**: Ensure card hasn't expired
-3. **Check balance**: Ensure sufficient funds
-
-### Canceled by Mistake
-
-**Symptom**: Accidentally canceled subscription.
-
-**Solution**: 
-1. Go to **Organization Settings** > **Effort Tracker** > **License Management**
-2. Purchase a new subscription
-3. Your data is preserved
+Subscription ended:
+- Falls back to free tier limits
+- If over 5 users, new entries blocked
+- Historical data preserved
+- Can resubscribe anytime
 
 ---
 
-## Browser Compatibility
+## License Enforcement
 
-### Supported Browsers
+### Key Principles
 
-- Microsoft Edge (Chromium)
-- Google Chrome
-- Mozilla Firefox
-- Safari (latest)
+1. **Single Subscription per Organization**: Each organization can only have one active subscription at a time. Use "Update Seats" to modify capacity, not checkout.
 
-### Known Issues
+2. **Seat Reduction Blocked**: You cannot reduce seats below your current user count. To reduce users, purge their data or cancel subscription.
 
-- **Internet Explorer**: Not supported
-- **Edge Legacy**: Not supported
-- **Private/Incognito**: May have issues with authentication
+### When Limits are Exceeded
+
+If you exceed your license limit:
+
+1. **Warning displayed**: Users see a license limit message
+2. **New users blocked**: Users not yet in the system cannot log effort
+3. **Existing users continue**: Users with existing entries can still add more
+4. **Imports blocked**: CSV imports that would add new users are rejected
+
+### Resolving License Issues
+
+**Option 1: Add Seats**
+- Purchase additional seats via subscription management
+- Takes effect immediately after refresh
+
+**Option 2: Remove Users**
+- Purge effort data from inactive users
+- Their entries will be deleted permanently
+- Frees up a seat for new users
 
 ---
 
-## Getting Help
+## Billing
 
-### Before Contacting Support
+### Invoices
 
-1. Note the exact error message
-2. Screenshot the error
-3. Note the steps to reproduce
-4. Check this troubleshooting guide
+- Invoices are sent to the subscription email
+- Access invoice history in Paddle portal
+- Download PDF invoices for accounting
 
-### Contact Support
+### Billing Cycle
 
-- **Documentation**: [GitHub Wiki](https://github.com/Sinaware/EffortTracker/wiki)
-- **Email**: support@sinaware.com
-- **GitHub Issues**: [Create an issue](https://github.com/Sinaware/EffortTracker/issues)
+- Monthly or annual billing available
+- Prorated charges for mid-cycle changes
+- Cancel anytime, access until period end
 
-### Information to Include
+---
 
-- Azure DevOps organization name
-- Project name
-- Browser and version
-- Steps to reproduce
-- Screenshots
-- Error messages
+## FAQ
 
+### Do I need a subscription for testing?
 
+No. The free tier allows full functionality for up to 5 users. Perfect for evaluation.
+
+### What happens to my data if I cancel?
+
+Your data is preserved. You just can't add new entries if over the free tier limit.
+
+### Can I get a refund?
+
+See our [Refund Policy](https://efforttracker.sinaware.com/refund.html) for details.
+
+### What's the difference between seats and users?
+
+- **Seats**: What you pay for (license capacity)
+- **Users**: Who has logged effort (actual usage)
+
+Example: 10 seats with 7 users = 3 available seats for new users.
+
+---
+
+## Contact
+
+For licensing questions:
+- Email: support@sinaware.com
+- Website: [efforttracker.sinaware.com](https://efforttracker.sinaware.com)
