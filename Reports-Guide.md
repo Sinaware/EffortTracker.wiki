@@ -34,7 +34,7 @@ The Reports hub consists of three main sections:
 
 ### Multi-Select Filters
 
-Users and Activity Types support multiple selections:
+Users, Activity Types, and Area Paths support multiple selections:
 
 1. Click the dropdown
 2. Check multiple items
@@ -68,7 +68,6 @@ Click column headers to sort:
 
 - First click: Ascending (A-Z, oldest first)
 - Second click: Descending (Z-A, newest first)
-- Third click: Remove sort
 
 ### Pagination
 
