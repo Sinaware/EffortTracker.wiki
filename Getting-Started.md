@@ -18,7 +18,19 @@ This guide will help you install and configure Effort Tracker for your Azure Dev
 4. Select your Azure DevOps organization
 5. Click **Install**
 
-### Step 2: Verify Installation
+### Step 2: Authorize Extension Permissions
+
+During installation, you'll be asked to authorize the following permissions:
+
+| Scope | Purpose |
+|-------|---------|
+| `vso.work` | Read work items to display effort on work item forms |
+| `vso.work_write` | Update work item fields (Completed Work, Remaining Work) |
+| `vso.project` | Read project information for context and navigation |
+
+These are the minimum permissions required for the extension to function.
+
+### Step 3: Verify Installation
 
 After installation, verify that the extension is working:
 
