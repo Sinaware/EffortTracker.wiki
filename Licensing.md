@@ -122,9 +122,10 @@ Normal operation. All features available up to your seat limit.
 ### Paused
 
 Subscription temporarily paused:
-- Existing users can view data
-- New entries cannot be created
-- Resume subscription to restore access
+- Existing users can continue logging effort
+- New users blocked if organization exceeds free tier (5 users)
+- Falls back to free tier limits
+- Resume subscription to restore full access
 
 ### Past Due
 
