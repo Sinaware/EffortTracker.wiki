@@ -53,7 +53,7 @@ Before logging effort, you may want to customize the activity types for your pro
 2. Add, edit, or remove activity types
 3. Set display order as needed
 
-See [Admin Guide - Activity Types](Admin-Guide.md#activity-types) for details.
+See [Admin Guide - Activity Types](Admin-Guide#activity-types) for details.
 
 ### 2. Log Your First Effort Entry
 
@@ -68,6 +68,6 @@ See [Admin Guide - Activity Types](Admin-Guide.md#activity-types) for details.
 
 ## Next Steps
 
-- [User Guide](User-Guide.md) - Learn how to log and manage effort entries
-- [Reports Guide](Reports-Guide.md) - Query and export effort data
-- [Admin Guide](Admin-Guide.md) - Configure project settings
+- [User Guide](User-Guide) - Learn how to log and manage effort entries
+- [Reports Guide](Reports-Guide) - Query and export effort data
+- [Admin Guide](Admin-Guide) - Configure project settings
