@@ -140,10 +140,6 @@ To export all effort data without filters:
 2. Clear other filters
 3. Run query to see all effort logged on that item
 
-## Saved Queries
-
-> **Coming Soon**: The ability to save and share frequently used queries.
-
 ## Next Steps
 
 - [Admin Guide](Admin-Guide) - Configure project settings
