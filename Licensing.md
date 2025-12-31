@@ -36,11 +36,7 @@ To stay within the free tier:
 
 ## Paid Plans
 
-Paid plans are seat-based subscriptions managed through Paddle.
-
-### Pricing
-
-Visit [efforttracker.sinaware.com/pricing](https://efforttracker.sinaware.com/pricing.html) for current pricing.
+Paid plans are seat-based subscriptions managed through Paddle at **$1 per seat per month**.
 
 ### Features
 
@@ -93,7 +89,6 @@ For existing subscriptions:
 
 - You **CANNOT** reduce seats below your current user count
 - If you need fewer seats, you must first reduce your user count by purging data
-- To downgrade significantly, cancel your subscription instead
 
 **Example**: You have 15 users with 20 seats:
 - You can reduce to 15 seats (matches user count)
@@ -156,8 +151,6 @@ Subscription ended:
 
 2. **Seat Reduction Blocked**: You cannot reduce seats below your current user count. To reduce users, purge their data or cancel subscription.
 
-3. **User ID is Permanent**: Once a user logs effort, they're counted until their data is purged. Deleted entries don't remove the user count.
-
 ### When Limits are Exceeded
 
 If you exceed your license limit:
@@ -178,19 +171,9 @@ If you exceed your license limit:
 - Their entries will be deleted permanently
 - Frees up a seat for new users
 
-**Option 3: Wait for Cancellation**
-- If users have left the organization
-- Their entries remain but no new seats consumed
-- Only count users who are actively logging
-
 ---
 
 ## Billing
-
-### Payment Methods
-
-- Credit/debit cards (Visa, Mastercard, Amex)
-- PayPal (where available)
 
 ### Invoices
 
@@ -219,10 +202,6 @@ Your data is preserved. You just can't add new entries if over the free tier lim
 ### Can I get a refund?
 
 See our [Refund Policy](https://efforttracker.sinaware.com/refund.html) for details.
-
-### Do you offer nonprofit discounts?
-
-Contact support@sinaware.com for nonprofit and educational pricing.
 
 ### What's the difference between seats and users?
 
