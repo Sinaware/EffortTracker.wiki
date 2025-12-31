@@ -203,33 +203,6 @@ Common issues and solutions for Effort Tracker.
 
 ---
 
-## Service Unavailable (503) Error
-
-### Azure Table Storage Cooldown Period
-
-**Symptom**: "Service temporarily unavailable" or 503 error after purging data.
-
-**Cause**: Azure Table Storage has a 30-second soft-delete cooldown period. When tables are deleted and recreated (during purge operations), Azure keeps them in a "soft-delete" state for approximately 30 seconds.
-
-**Solutions**:
-
-1. **Wait 30 seconds**: Simply wait 30 seconds and try again
-2. **Refresh the page**: After waiting, refresh the page
-3. **Retry the operation**: The error is temporary and will resolve itself
-
-**Technical Details**:
-- This occurs when organization tables are purged and recreated
-- During this period, all API calls may return 503
-- The extension handles this gracefully with a user-friendly message
-- No data is lost - this is just a timing issue
-
-**When This Happens**:
-- After using the Purge feature in Admin hub
-- After org-wide data purge in Org Admin hub
-- During table migration/recreation operations
-
----
-
 ## Browser Compatibility
 
 ### Supported Browsers
