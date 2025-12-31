@@ -167,9 +167,6 @@ If you exceed your license limit:
 3. **Existing users continue**: Users with existing entries can still add more
 4. **Imports blocked**: CSV imports that would add new users are rejected
 
-![License Warning](images/license-warning.png)
-*License limit warning message*
-
 ### Resolving License Issues
 
 **Option 1: Add Seats**
