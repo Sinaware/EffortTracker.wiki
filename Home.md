@@ -15,14 +15,13 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 
 | Section | Description |
 |---------|-------------|
-| [Getting Started](Getting-Started.md) | Installation and initial setup |
-| [User Guide](User-Guide.md) | How to log effort on work items |
-| [Reports Guide](Reports-Guide.md) | Querying and exporting data |
-| [Admin Guide](Admin-Guide.md) | Project-level administration |
-| [Org Admin Guide](Org-Admin-Guide.md) | Organization-level settings |
-| [Licensing](Licensing.md) | Free tier and paid plans |
-
-| [Troubleshooting](Troubleshooting.md) | Common issues and solutions |
+| [Getting Started](Getting-Started) | Installation and initial setup |
+| [User Guide](User-Guide) | How to log effort on work items |
+| [Reports Guide](Reports-Guide) | Querying and exporting data |
+| [Admin Guide](Admin-Guide) | Project-level administration |
+| [Org Admin Guide](Org-Admin-Guide) | Organization-level settings |
+| [Licensing](Licensing) | Free tier and paid plans |
+| [Troubleshooting](Troubleshooting) | Common issues and solutions |
 
 ## Support
 
