@@ -18,18 +18,12 @@ This guide will help you install and configure Effort Tracker for your Azure Dev
 4. Select your Azure DevOps organization
 5. Click **Install**
 
-![Marketplace Installation](images/marketplace-install.png)
-*Installing Effort Tracker from the Visual Studio Marketplace*
-
 ### Step 2: Verify Installation
 
 After installation, verify that the extension is working:
 
 1. Open any work item in Azure Boards
 2. You should see a new **Effort** tab on the work item form
-
-![Effort Tab Visible](images/effort-tab-visible.png)
-*The Effort tab appears on work item forms after installation*
 
 ### Step 3: Initialize Your Organization
 
@@ -48,9 +42,6 @@ After installation, you'll have access to these hubs under **Boards**:
 | Reports | Boards > Effort Reports | Query and export effort data |
 | Settings | Project Settings > Effort Tracker | Manage activity types |
 | Organization Settings | Organization Settings > Effort Tracker | License and org-wide settings |
-
-![Hub Navigation](images/hub-navigation.png)
-*Effort Tracker hubs in the Azure DevOps navigation*
 
 ## First Steps
 
@@ -74,9 +65,6 @@ See [Admin Guide - Activity Types](Admin-Guide.md#activity-types) for details.
    - **Activity Type**: Select from dropdown
    - **Notes**: Optional description
 4. Click **Add**
-
-![First Effort Entry](images/first-effort-entry.png)
-*Logging your first effort entry*
 
 ## Next Steps
 
