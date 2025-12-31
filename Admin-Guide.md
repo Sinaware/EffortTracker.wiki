@@ -67,20 +67,7 @@ Deactivated types:
 1. Click the **Delete** (trash) icon
 2. Confirm the deletion
 
-> **Warning**: You can only delete activity types with no associated effort entries. Deactivate instead if there are existing records.
-
-### Seeding Default Types
-
-If your project has no activity types, you can seed defaults:
-
-1. Click **Seed Defaults**
-2. Standard types will be created:
-   - Development
-   - Testing
-   - Code Review
-   - Documentation
-   - Meetings
-   - Planning
+> **Tip**: Consider deactivating instead of deleting if you may need the activity type later. Existing effort entries will retain their activity type.
 
 ---
 
