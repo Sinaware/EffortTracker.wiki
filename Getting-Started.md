@@ -27,6 +27,7 @@ During installation, you'll be asked to authorize the following permissions:
 | `vso.work` | Read work items to display effort on work item forms |
 | `vso.work_write` | Update work item fields (Completed Work, Remaining Work) |
 | `vso.project` | Read project information for context and navigation |
+| `vso.graph` | Read user/group membership for admin permission checks |
 
 These are the minimum permissions required for the extension to function.
 
@@ -39,10 +40,21 @@ After installation, verify that the extension is working:
 
 ### Step 3: Initialize Your Organization
 
-The first time you use Effort Tracker, it will automatically initialize your organization's data tables. This happens automatically when you:
+The first time you use Effort Tracker, it will automatically initialize your organization's data tables and seed default activity types. This happens automatically when you:
 
 1. Open the Effort tab on a work item
 2. Navigate to any Effort Tracker hub
+
+Default activity types are created automatically:
+- Development
+- Testing
+- Documentation
+- Code Review
+- Meetings
+- Support
+- Research
+- Design
+- Deployment
 
 ## Extension Hubs
 
