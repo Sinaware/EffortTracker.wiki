@@ -6,9 +6,6 @@ This guide covers organization-level administration for Effort Tracker, includin
 
 Navigate to **Organization Settings** > **Effort Tracker** (under Extensions section).
 
-![Org Admin Navigation](images/org-admin-navigation.png)
-*Accessing Effort Tracker organization settings*
-
 ## Org Admin Interface Overview
 
 The organization admin interface has three tabs:
@@ -16,9 +13,6 @@ The organization admin interface has three tabs:
 1. **Import / Export** - Organization-wide data operations
 2. **Purge Data** - Delete records across projects
 3. **License Management** - Subscription and user management
-
-![Org Admin Tabs](images/org-admin-tabs.png)
-*The organization admin interface tabs*
 
 ---
 
@@ -64,9 +58,6 @@ View aggregate statistics across all projects:
 - **Projects**: Number of projects with effort data
 - **Total Hours**: Sum of all logged hours
 
-![Org Statistics](images/org-statistics.png)
-*Organization-wide statistics*
-
 ### Organization Users
 
 View all users who have logged effort across your organization:
@@ -77,9 +68,6 @@ View all users who have logged effort across your organization:
 | User Name | Display name (if available) |
 | Logs | Total effort entries by this user |
 
-![Org Users](images/org-users.png)
-*Organization users list*
-
 > **Note**: Users without a display name will show an empty name column but still count toward licensing.
 
 ### Refreshing License Status
@@ -88,9 +76,6 @@ Click the refresh button to:
 - Sync subscription status from Paddle
 - Update user counts
 - Refresh statistics
-
-![Refresh License](images/refresh-license.png)
-*Refreshing license status*
 
 ---
 
@@ -103,9 +88,6 @@ Export all effort data across all projects:
 1. Go to **Import / Export** tab
 2. Click **Download All Organization Data**
 3. A ZIP file downloads containing all projects' data
-
-![Org Export](images/org-export.png)
-*Exporting all organization data*
 
 ### Importing Organization Data
 
@@ -157,9 +139,6 @@ Delete specific records matching criteria:
 3. Click **Purge Filtered Records**
 4. Confirm the deletion
 
-![Org Purge Filters](images/org-purge-filters.png)
-*Organization-wide purge filters*
-
 ### Purge All Organization Data
 
 Delete ALL effort data from the organization:
@@ -169,9 +148,6 @@ Delete ALL effort data from the organization:
 3. Click **Confirm Purge**
 
 > **Warning**: This deletes ALL effort data across ALL projects. This action is irreversible!
-
-![Org Purge All](images/org-purge-all.png)
-*Confirming organization-wide purge*
 
 ---
 
@@ -197,9 +173,6 @@ When license limits are exceeded:
 2. New users cannot create entries
 3. Existing users can still edit their entries
 4. Import operations are blocked
-
-![License Exceeded](images/license-exceeded.png)
-*License limit exceeded warning*
 
 ### Adding Seats
 
