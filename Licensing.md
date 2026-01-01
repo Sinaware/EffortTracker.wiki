@@ -130,9 +130,11 @@ Subscription temporarily paused:
 ### Past Due
 
 Payment failed:
-- Grace period provided
-- Update payment method to continue
-- After grace period, may be canceled
+- Falls back to free tier limits (5 users)
+- Existing users can continue logging effort
+- New users blocked if organization exceeds free tier
+- Update payment method via Manage Subscription to restore paid limits
+- After grace period, may be canceled by Paddle
 
 ### Canceled
 
