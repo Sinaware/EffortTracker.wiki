@@ -186,7 +186,7 @@ When license limits are exceeded:
 1. A warning message appears in the extension
 2. New users cannot create entries
 3. Existing users can still edit their entries
-4. Import operations are blocked
+4. Imports that would add new users are blocked
 
 ### Adding Seats
 
