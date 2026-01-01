@@ -125,7 +125,7 @@ Subscription temporarily paused:
 - Existing users can continue logging effort
 - New users blocked if organization exceeds free tier (5 users)
 - Falls back to free tier limits
-- Resume subscription to restore full access
+- Contact Sinaware support at support@sinaware.com to resume your subscription
 
 ### Past Due
 
