@@ -97,9 +97,11 @@ Above the results, you'll see summary statistics:
 The exported CSV includes all columns:
 
 ```csv
-WorkItemId,Title,Date,Hours,ActivityType,User,ProjectName,AreaPath,Notes
-123,Implement login,2025-01-15,4.5,Development,John Doe,MyProject,MyProject\Web,Fixed auth bug
+Id,WorkItemId,Date,Hours,ActivityType,Notes,UserId,UserDisplayName,ProjectName,OrganizationName,AreaPath,CreatedAt
+abc123,123,2025-01-15,4.5,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
 ```
+
+> **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
 
 ### Export All Data
 
