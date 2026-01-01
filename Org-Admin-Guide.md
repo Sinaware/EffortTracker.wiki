@@ -41,12 +41,19 @@ The status panel shows three cards:
 - **Total Seats**: Update your current seat count
 - **Update Seats**: Apply the new seat count
 
-#### Paused / Past Due Actions
+#### Paused Actions
 
-When a subscription is paused or has overdue payment:
+When a subscription is paused:
 
-- **Manage Subscription**: Opens Paddle portal to resume or update payment
-- Seat management is disabled until the subscription is resumed
+- Seat management is disabled
+- Contact Sinaware support at support@sinaware.com to resume your subscription
+
+#### Past Due Actions
+
+When a subscription has overdue payment:
+
+- **Manage Subscription**: Opens Paddle portal to update payment method
+- Seat management is disabled until payment is resolved
 
 #### Status Types
 
@@ -54,7 +61,7 @@ When a subscription is paused or has overdue payment:
 |--------|-------------|
 | **Free** | Using free tier (up to 5 users) |
 | **Paid** | Active paid subscription |
-| **Paused** | Subscription paused - resume to continue |
+| **Paused** | Subscription paused - contact support@sinaware.com to resume |
 | **Past Due** | Payment failed - update payment method |
 
 ### Organization Statistics
