@@ -53,12 +53,11 @@ The results grid displays matching effort entries:
 
 | Column | Description |
 |--------|-------------|
-| Work Item | ID and title (clickable link) |
+| Work Item | ID (clickable link to work item) |
 | Date | Date of the effort entry |
 | Hours | Time logged |
 | Activity | Activity type |
 | User | Who logged the entry |
-| Project | Project name |
 | Area Path | Area path of the work item |
 | Notes | Entry notes |
 
