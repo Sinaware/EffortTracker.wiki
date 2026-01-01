@@ -52,6 +52,7 @@ When a subscription is paused:
 
 When a subscription has overdue payment:
 
+- Falls back to free tier limits (5 users)
 - **Manage Subscription**: Opens Paddle portal to update payment method
 - Seat management is disabled until payment is resolved
 
