@@ -89,8 +89,8 @@ Common issues and solutions for Effort Tracker.
 
 **Solutions**:
 
-1. **Seed defaults**: Go to Project Settings > Effort Tracker > Seed Defaults
-2. **Create types**: Add activity types manually
+1. **Create types**: Go to Project Settings > Effort Tracker and add activity types manually
+2. **Refresh the page**: Activity types are seeded automatically on first use
 3. **Check project**: Ensure you're in the correct project
 
 ---
@@ -139,8 +139,7 @@ Common issues and solutions for Effort Tracker.
 **Solutions**:
 
 1. **Break into smaller operations**: Export/purge in smaller batches
-2. **Try during off-peak hours**: Less load on servers
-3. **Contact support**: For persistent issues
+2. **Contact support**: For persistent issues
 
 ---
 
