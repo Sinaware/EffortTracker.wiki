@@ -129,3 +129,102 @@ Import effort entries from CSV:
 workItemId,date,hours,activityType,notes,areaPath,userId,userDisplayName
 123,2025-01-15,4:30,Development,Implemented feature,Project\\Area,a1b2c3d4-...,John Doe
 124,2025-01-15,1:30,Testing,Wrote unit tests,Project\\Area,b2c3d4e5-...,Jane Smith
+```
+
+| Column | Required | Description |
+|--------|----------|-------------|
+| workItemId | Yes | The work item ID |
+| date | Yes | Date in YYYY-MM-DD format |
+| hours | Yes | Hours in H:MM format (e.g., 1:30 for 1h 30m) |
+| activityType | Yes | Must match existing type name |
+| notes | No | Optional notes (max 255 characters) |
+| areaPath | Yes | Work item area path |
+| userId | Yes | Azure DevOps user GUID |
+| userDisplayName | Yes | User's display name |
+
+> **Note:** All time values use H:MM format (e.g., "1:30" for 1 hour 30 minutes). This applies to both CSV import and export.
+
+### Importing Activity Types
+
+1. Click **Download Template** for activity types
+2. Fill in your types
+3. Click **Select CSV File** under Activity Types
+4. Review and import
+
+#### Activity Type CSV Format
+
+```csv
+name,displayOrder,isActive
+Development,1,true
+Testing,2,true
+Documentation,3,true
+```
+
+---
+
+## Purge Data
+
+Delete effort records from your project. **Use with caution!**
+
+### Purge with Filters
+
+Delete specific records matching criteria:
+
+1. Go to **Purge Data** tab
+2. Select filter criteria:
+   - Users
+   - Area Paths
+   - Activity Types
+   - Date Range
+   - Work Item IDs
+3. Click **Purge Filtered Records**
+4. Review the matching count and confirm the deletion
+
+### Purge All Data
+
+Delete ALL effort data from the project:
+
+1. Click **Purge ALL Data**
+2. Type the project name to confirm
+3. Click **Confirm Purge**
+
+> **Warning**: This action is irreversible. Export your data first!
+
+---
+
+## Users
+
+View users who have logged effort in your project:
+
+| Column | Description |
+|--------|-------------|
+| User ID | Azure DevOps user identifier |
+| User Name | Display name |
+| Logs | Number of effort entries |
+
+---
+
+## Best Practices
+
+### Activity Type Naming
+
+- Use clear, consistent names
+- Keep them concise (1-3 words)
+- Use title case (e.g., "Code Review" not "code review")
+
+### Before Major Changes
+
+1. **Export first**: Always export data before purging
+2. **Communicate**: Inform team of activity type changes
+3. **Test imports**: Try with a small dataset first
+
+### Regular Maintenance
+
+- Review inactive activity types quarterly
+- Archive old data via export before purging
+- Check for unused or duplicate types
+
+## Next Steps
+
+- [Org Admin Guide](Org-Admin-Guide) - Organization-wide settings
+- [Licensing](Licensing) - Manage subscriptions
