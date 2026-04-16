@@ -85,7 +85,7 @@ See [Admin Guide - Activity Types](Admin-Guide#activity-types) for details.
 2. Click the **Effort** tab
 3. Fill in the form:
    - **Date**: When the work was done
-   - **Hours**: Time spent (supports decimals like 1.5)
+   - **Hours**: Time spent in HH:MM format (e.g., 1:30 for 1 hour 30 minutes)
    - **Activity Type**: Select from dropdown
    - **Notes**: Optional description
 4. Click **Add**
