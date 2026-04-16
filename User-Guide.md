@@ -18,14 +18,14 @@ The effort logging form contains the following fields:
 | Field | Required | Description |
 |-------|----------|-------------|
 | Date | Yes | The date when the work was performed |
-| Hours | Yes | Time spent in hours (supports decimals: 0.25, 1.5, 8) |
+| Hours | Yes | Time spent in H:MM format (e.g., 1:30 for 1h 30m) |
 | Activity Type | Yes | Category of work (Development, Testing, etc.) |
 | Notes | No | Optional description of work performed |
 
 ### Adding an Entry
 
 1. Select the **Date** (defaults to today)
-2. Enter **Hours** spent
+2. Enter **Hours** spent (format: H:MM like "1:30" for 1 hour 30 minutes)
 3. Select an **Activity Type** from the dropdown
 4. Optionally add **Notes**
 5. Click **Add**
@@ -34,7 +34,7 @@ The entry will appear in the grid below immediately.
 
 ### Validation Rules
 
-- **Hours**: Must be greater than 0 and less than or equal to 24
+- **Hours**: Must be greater than 0 and less than or equal to 24. Enter as H:MM (e.g., 1:30) with minutes from 0-59
 - **Activity Type**: Must select from available options
 
 ## Viewing Effort History
@@ -109,10 +109,10 @@ Add notes that will help you remember what you worked on:
 ### Round to Quarter Hours
 
 For consistency, consider rounding to quarter hours:
-- 0.25 (15 minutes)
-- 0.5 (30 minutes)
-- 0.75 (45 minutes)
-- 1.0 (1 hour)
+- 0:15 (15 minutes)
+- 0:30 (30 minutes)
+- 0:45 (45 minutes)
+- 1:00 (1 hour)
 
 ### Use the Correct Activity Type
 
