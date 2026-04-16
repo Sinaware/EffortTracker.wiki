@@ -117,15 +117,15 @@ Import effort logs with project assignment:
 
 ```csv
 workItemId,date,hours,activityType,notes,projectName,userId,userDisplayName
-123,2025-01-15,4.5,Development,Implemented feature,ProjectA,user-guid-here,John Doe
-456,2025-01-15,2.0,Testing,Wrote tests,ProjectB,user-guid-here,Jane Smith
+123,2025-01-15,4:30,Development,Implemented feature,ProjectA,user-guid-here,John Doe
+456,2025-01-15,2:00,Testing,Wrote tests,ProjectB,user-guid-here,Jane Smith
 ```
 
 | Column | Required | Description |
 |--------|----------|-------------|
 | workItemId | Yes | The work item ID |
 | date | Yes | Date in YYYY-MM-DD format |
-| hours | Yes | Hours as decimal |
+| hours | Yes | Hours in H:MM format (e.g., 1:30) |
 | activityType | Yes | Must match existing type |
 | notes | No | Optional notes |
 | projectName | Yes | Target project name |
