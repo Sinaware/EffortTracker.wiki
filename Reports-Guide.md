@@ -94,12 +94,14 @@ Above the results, you'll see summary statistics:
 
 ### Export Format
 
-The exported CSV includes all columns:
+The exported CSV includes all columns with hours in H:MM format:
 
 ```csv
 Id,WorkItemId,Date,Hours,ActivityType,Notes,UserId,UserDisplayName,ProjectName,OrganizationName,AreaPath,CreatedAt
-abc123,123,2025-01-15,4.5,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
+abc123,123,2025-01-15,4:30,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
 ```
+
+> **Note**: Hours are exported in H:MM format (e.g., 1:30 = 1h 30m) for consistency with the UI display.
 
 > **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
 
