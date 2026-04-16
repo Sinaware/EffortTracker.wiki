@@ -84,66 +84,66 @@ Above the results, you'll see summary statistics:
 - **Total Hours**: Sum of hours in the result set
 - **Unique Users**: Number of distinct users
 
-## Exporting Data
+---
 
-### Export to CSV
+## Pivot View
 
-1. Run your query with desired filters
-2. Click **Export CSV**
-3. A CSV file downloads with all matching entries
+The Pivot View displays effort data in a timesheet-style format, making it easy to see time distribution across your team.
 
-### Export Format
+### Switching Views
 
-The exported CSV includes all columns with hours in H:MM format:
+Toggle between views using the buttons above the results:
 
-```csv
-Id,WorkItemId,Date,Hours,ActivityType,Notes,UserId,UserDisplayName,ProjectName,OrganizationName,AreaPath,CreatedAt
-abc123,123,2025-01-15,4:30,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
-```
+- **List View** - Traditional table with one row per effort entry
+- **Pivot View** - Timesheet grid grouped by User → Area → Activity Type
 
-> **Note**: Hours are exported in H:MM format (e.g., 1:30 = 1h 30m) for consistency with the UI display.
+### Weekly vs Monthly
 
-> **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
+In Pivot View, choose your time period:
 
-### Export All Data
+| View | Columns | Best For |
+|------|---------|----------|
+| **Weekly** | Days (Mon–Sun) | Detailed daily tracking |
+| **Monthly** | Weeks (Week 1, Week 2, etc.) | Monthly summaries |
 
-To export all effort data without filters:
+### Navigating Periods
 
-1. Clear all filters
-2. Click **Export CSV**
-3. All entries for the project will be exported
+- Click **« Previous** to go back one week/month
+- Click **Next »** to go forward one week/month
+- Click the **current period link** (e.g., "Go to this week") to jump to today
 
-> **Note**: Large exports may take a few moments to generate.
+### Understanding the Pivot Grid
 
-## Common Query Examples
+The pivot grid organizes data hierarchically:
 
-### This Week's Effort
+| Column | Description |
+|--------|-------------|
+| **User** | Person who logged effort (merged cells for multiple rows) |
+| **Area** | Work item area path (merged cells) |
+| **Type** | Activity type |
+| **Day/Week columns** | Hours logged for each period |
+| **Total** | Row total for that user/area/activity combination |
 
-1. Set **Start Date** to Monday of current week
-2. Set **End Date** to today
-3. Run query
+### Daily/Weekly Totals
 
-### My Effort This Month
+The footer row shows totals for each column:
 
-1. Set **Start Date** to first of month
-2. Set **End Date** to today
-3. Select yourself in **Users** filter
-4. Run query
+- **Weekly view**: Daily totals (total hours logged each day)
+- **Monthly view**: Weekly totals (total hours logged each week)
+- **Grand Total**: Sum of all hours in the period
 
-### Development Effort by Team
+### Filters in Pivot View
 
-1. Select "Development" in **Activity Types**
-2. Select team members in **Users**
-3. Set date range
-4. Run query
+All filters (Users, Activity Types, Areas, Projects) apply to the Pivot View. Use filters to focus on specific team members or activity types.
 
-### Specific Work Item History
+### Example Use Cases
 
-1. Enter work item ID in **Work Items** filter
-2. Clear other filters
-3. Run query to see all effort logged on that item
+**Team weekly standup:**
+1. Switch to Pivot View
+2. Select Weekly
+3. Review daily totals to see team workload distribution
 
-## Next Steps
-
-- [Admin Guide](Admin-Guide) - Configure project settings
-- [Org Admin Guide](Org-Admin-Guide) - Organization-wide data management
+**Monthly capacity review:**
+1. Switch to Pivot View
+2. Select Monthly
+3. Filter by specific users
