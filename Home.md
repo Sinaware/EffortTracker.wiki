@@ -10,6 +10,7 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 - **👥 Multi-Tenancy** - Each Azure DevOps organization has isolated data
 - **📈 License Management** - Free tier for up to 5 users, paid plans for larger teams
 - **📤 Import/Export** - CSV import and export capabilities
+- **🔌 Public REST API** - Programmatic access to effort data with rate limiting and [Swagger UI](https://efforttrackerapi.sinaware.com/api/swagger/ui)
 
 ## Quick Links
 
