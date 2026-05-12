@@ -22,12 +22,24 @@ All API requests require authentication using Azure DevOps access tokens.
 
 ### Getting an Access Token
 
-Use the Azure DevOps extension SDK to obtain tokens:
+Create a Personal Access Token (PAT) in Azure DevOps:
 
-```typescript
-import * as SDK from 'azure-devops-extension-sdk';
+1. Go to your Azure DevOps organization (e.g., `https://dev.azure.com/{your-org}`)
+2. Click the **User Settings** icon (top right) → **Personal access tokens**
+3. Click **+ New Token**
+4. Configure the token:
+   - **Name**: e.g., "Effort Tracker API"
+   - **Organization**: Select your organization (or "All accessible organizations")
+   - **Expiration**: Choose an appropriate expiration date
+   - **Scopes**: Select **Read** under **Work Items** at minimum
+5. Click **Create** and copy the token immediately (it won't be shown again)
 
-const token = await SDK.getAccessToken();
+Use the token in the `Authorization` header:
+
+```bash
+curl -H "Authorization: Bearer YOUR_PAT_TOKEN" \
+     -H "X-Organization: your-org-name" \
+     https://efforttrackerapi.sinaware.com/api/v1/stats/summary
 ```
 
 ---
