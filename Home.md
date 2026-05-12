@@ -20,6 +20,7 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 | [Reports Guide](Reports-Guide) | Querying and exporting data |
 | [Admin Guide](Admin-Guide) | Project-level administration |
 | [Org Admin Guide](Org-Admin-Guide) | Organization-level settings |
+| [Public API](Public-API) | REST API for programmatic access |
 | [Licensing](Licensing) | Free tier and paid plans |
 | [Troubleshooting](Troubleshooting) | Common issues and solutions |
 
