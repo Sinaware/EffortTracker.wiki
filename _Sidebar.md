@@ -14,6 +14,7 @@
 - [Licensing](Licensing)
 
 ### Reference
+- [Public API](Public-API)
 - [Troubleshooting](Troubleshooting)
 
 ---
