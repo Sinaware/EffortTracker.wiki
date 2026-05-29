@@ -8,19 +8,22 @@ This guide covers project-level administration for Effort Tracker, including act
 |---------|:-----------:|:-------------:|:---------:|
 | **Work Item Tab** | | | |
 | └─ Log own effort | ✅ | ✅ | ✅ |
-| └─ View all logs | ✅ | ✅ | ✅ |
+| └─ View all logs | ✅* | ✅ | ✅ |
 | └─ Edit/Delete **own** logs | ✅ | ✅ | ✅ |
 | └─ Edit/Delete **others'** logs | ❌ | ✅ | ✅ |
 | **Reports Hub** | | | |
-| └─ View/Query/Export reports | ✅ | ✅ | ✅ |
+| └─ View/Query/Export reports | ✅* | ✅ | ✅ |
 | **Project Admin Hub** | | | |
 | └─ Access page | ❌ | ✅ | ✅ |
 | └─ Manage Activity Types | ❌ | ✅ | ✅ |
 | └─ Import/Purge project data | ❌ | ✅ | ✅ |
+| └─ Configure data visibility | ❌ | ✅ | ✅ |
 | **Org Admin Hub** | | | |
 | └─ Access page | ❌ | ❌ | ✅ |
 | └─ Manage subscription/seats | ❌ | ❌ | ✅ |
 | └─ Export/Purge all org data | ❌ | ❌ | ✅ |
+
+> *\* When data visibility restriction is enabled, normal users can only see their own effort logs.*
 
 ### Who is a Project Admin?
 Members of your Azure DevOps project's **Project Administrators** group.
@@ -38,12 +41,13 @@ Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
 
 ## Admin Interface Overview
 
-The admin interface has four tabs:
+The admin interface has five tabs:
 
 1. **Activity Types** - Manage activity categories
 2. **Import / Export** - Data migration tools
 3. **Purge Data** - Delete records
 4. **Users** - View users in this project
+5. **Options** - Project-level settings (data visibility)
 
 ---
 
@@ -159,6 +163,32 @@ Development,1,true
 Testing,2,true
 Documentation,3,true
 ```
+
+---
+
+## Options
+
+The Options tab contains project-level settings that control how Effort Tracker behaves for users in this project.
+
+### Data Visibility
+
+By default, all users can see all effort logs in a project. You can restrict this so that normal users only see their own entries.
+
+**To enable data visibility restriction:**
+
+1. Go to the **Options** tab
+2. Check **"Restrict data visibility to own records for non-admin users"**
+3. The setting saves automatically
+
+**When enabled:**
+- Normal users only see their own effort logs in the Work Item tab and Reports hub
+- Project Administrators and Organization Administrators can always see all data
+- Export and query results are also filtered for non-admin users
+
+**When disabled (default):**
+- All users can see all effort logs in the project
+
+> **Note**: This setting is per-project. Each project can have different visibility rules.
 
 ---
 
