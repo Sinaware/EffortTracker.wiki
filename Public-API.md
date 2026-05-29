@@ -1,260 +1,927 @@
-# Admin Guide
+# API Reference
 
-This guide covers project-level administration for Effort Tracker, including activity type management, import/export, and data purging.
+Effort Tracker provides a REST API for programmatic access to effort data.
 
-## User Roles & Permissions
+## Base URL
 
-| Feature | Normal User | Project Admin | Org Admin |
-|---------|:-----------:|:-------------:|:---------:|
-| **Work Item Tab** | | | |
-| └─ Log own effort | ✅ | ✅ | ✅ |
-| └─ View all logs | ✅* | ✅ | ✅ |
-| └─ Edit/Delete **own** logs | ✅ | ✅ | ✅ |
-| └─ Edit/Delete **others'** logs | ❌ | ✅ | ✅ |
-| **Reports Hub** | | | |
-| └─ View/Query/Export reports | ✅* | ✅ | ✅ |
-| **Project Admin Hub** | | | |
-| └─ Access page | ❌ | ✅ | ✅ |
-| └─ Manage Activity Types | ❌ | ✅ | ✅ |
-| └─ Import/Purge project data | ❌ | ✅ | ✅ |
-| └─ Configure data visibility | ❌ | ✅ | ✅ |
-| **Org Admin Hub** | | | |
-| └─ Access page | ❌ | ❌ | ✅ |
-| └─ Manage subscription/seats | ❌ | ❌ | ✅ |
-| └─ Export/Purge all org data | ❌ | ❌ | ✅ |
+```
+https://efforttrackerapi.sinaware.com/api
+```
 
-> *\* When data visibility restriction is enabled, normal users can only see their own effort logs.*
+## Authentication
 
-### Who is a Project Admin?
-Members of your Azure DevOps project's **Project Administrators** group.
+All API requests require authentication using Azure DevOps access tokens.
 
-### Who is an Org Admin?
-Members of your Azure DevOps organization's **Project Collection Administrators** group.
+### Required Headers
 
-> **Note**: Org Admins automatically have all Project Admin permissions.
+| Header | Description |
+|--------|-------------|
+| `Authorization` | Bearer token from Azure DevOps |
+| `X-Organization` | Azure DevOps organization name |
+| `X-Project` | Project name (for project-scoped endpoints) |
 
-## Accessing Project Settings
+### Getting an Access Token
 
-Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
+Create a Personal Access Token (PAT) in Azure DevOps:
 
-> **Access Denied?** You must be a **Project Administrator** to access this page. Contact your project admin if you need access.
+1. Go to your Azure DevOps organization (e.g., `https://dev.azure.com/{your-org}`)
+2. Click the **User Settings** icon (top right) → **Personal access tokens**
+3. Click **+ New Token**
+4. Configure the token:
+   - **Name**: e.g., "Effort Tracker API"
+   - **Organization**: Select your organization (or "All accessible organizations")
+   - **Expiration**: Choose an appropriate expiration date
+   - **Scopes**: Select **Read** under **Work Items** at minimum
+5. Click **Create** and copy the token immediately (it won't be shown again)
 
-## Admin Interface Overview
+Use the token in the `Authorization` header:
 
-The admin interface has five tabs:
+```bash
+curl -H "Authorization: Bearer YOUR_PAT_TOKEN" \
+     -H "X-Organization: your-org-name" \
+     https://efforttrackerapi.sinaware.com/api/v1/stats/summary
+```
 
-1. **Activity Types** - Manage activity categories
-2. **Import / Export** - Data migration tools
-3. **Purge Data** - Delete records
-4. **Users** - View users in this project
-5. **Options** - Project-level settings (data visibility)
+---
+
+## Effort Logs
+
+### Get Effort Logs
+
+Retrieve effort logs for a work item.
+
+```http
+GET /effortlogs?workItemId={id}&page={page}&pageSize={pageSize}
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| workItemId | integer | Yes | Work item ID |
+| page | integer | No | Page number (default: 1) |
+| pageSize | integer | No | Items per page (default: 10) |
+
+**Response**
+
+```json
+{
+  "data": [
+    {
+      "id": "log-uuid",
+      "workItemId": 123,
+      "date": "2025-01-15",
+      "hours": 4.5,
+      "activityType": "Development",
+      "notes": "Implemented feature",
+      "userId": "user-guid",
+      "userDisplayName": "John Doe",
+      "projectName": "MyProject",
+      "areaPath": "MyProject\\Web",
+      "createdAt": "2025-01-15T10:30:00Z"
+    }
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "totalCount": 25,
+  "totalPages": 3
+}
+```
+
+### Create Effort Log
+
+Create a new effort log entry.
+
+```http
+POST /effortlogs
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "workItemId": 123,
+  "date": "2025-01-15",
+  "hours": 4.5,
+  "activityType": "Development",
+  "notes": "Implemented feature"
+}
+```
+
+**Response**: `201 Created`
+
+```json
+{
+  "id": "log-uuid",
+  "workItemId": 123,
+  "date": "2025-01-15",
+  "hours": 4.5,
+  "activityType": "Development",
+  "notes": "Implemented feature",
+  "userId": "user-guid",
+  "userDisplayName": "John Doe"
+}
+```
+
+### Update Effort Log
+
+Update an existing effort log entry.
+
+```http
+PUT /effortlogs/{logId}
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "date": "2025-01-16",
+  "hours": 5.0,
+  "activityType": "Testing",
+  "notes": "Updated notes"
+}
+```
+
+**Response**: `200 OK`
+
+### Delete Effort Log
+
+Delete an effort log entry.
+
+```http
+DELETE /effortlogs/{logId}
+```
+
+**Response**: `204 No Content`
+
+---
+
+## Query Effort Logs
+
+Query effort logs with filters.
+
+```http
+POST /effortlogs/query
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "startDate": "2025-01-01",
+  "endDate": "2025-01-31",
+  "userIds": ["user-guid-1", "user-guid-2"],
+  "activityTypes": ["Development", "Testing"],
+  "workItemIds": [123, 456],
+  "areaPath": "MyProject\\Web",
+  "page": 1,
+  "pageSize": 50
+}
+```
+
+**Response**
+
+```json
+{
+  "data": [...],
+  "page": 1,
+  "pageSize": 50,
+  "totalCount": 150,
+  "totalHours": 342.5
+}
+```
+
+---
+
+## Export
+
+### Export to CSV
+
+Export effort logs as CSV.
+
+```http
+POST /effortlogs/export
+Content-Type: application/json
+```
+
+**Request Body**: Same as query
+
+**Response**: CSV file download
+
+---
+
+## Project Settings
+
+### Get Project Settings
+
+Get the current project settings.
+
+```http
+GET /api/project-settings
+```
+
+**Headers**: `Authorization`, `X-Organization`, `X-Project`
+
+**Response**:
+```json
+{
+  "projectName": "MyProject",
+  "restrictDataToOwnUser": false
+}
+```
+
+### Update Project Settings
+
+Update project settings. Requires Project Admin role.
+
+```http
+PUT /api/project-settings
+```
+
+**Headers**: `Authorization`, `X-Organization`, `X-Project`
+
+**Request Body**:
+```json
+{
+  "restrictDataToOwnUser": true
+}
+```
+
+**Response**: `200 OK` with updated settings
+
+> **Note**: When `restrictDataToOwnUser` is enabled, non-admin users will only see their own effort logs in queries, exports, and the Work Item tab.
 
 ---
 
 ## Activity Types
 
-Activity types categorize effort entries (e.g., Development, Testing, Code Review).
+### Get Activity Types
 
-### Viewing Activity Types
+Get active activity types for a project.
 
-The Activity Types tab shows all types for your project:
+```http
+GET /activitytypes
+```
 
-| Column | Description |
-|--------|-------------|
-| Name | Display name of the activity type |
-| Order | Display order in dropdowns |
-| Active | Whether the type is available for selection |
-| Records | Number of effort entries using this type |
-| Actions | Edit and delete buttons |
+**Response**
 
-### Adding an Activity Type
+```json
+[
+  {
+    "id": "type-uuid",
+    "name": "Development",
+    "displayOrder": 1,
+    "isActive": true
+  }
+]
+```
 
-1. Click **Add Type** button
-2. Enter the **Name** (e.g., "Bug Triage")
-3. Set the **Display Order** (lower numbers appear first)
-4. Ensure **Active** is checked
-5. Click **Save**
+### Get All Activity Types
 
-### Editing an Activity Type
+Get all activity types including inactive.
 
-1. Click the **Edit** (pencil) icon on the row
-2. Modify the name, order, or active status
-3. Click **Save**
+```http
+GET /activitytypes/all
+```
 
-> **Note**: Changing a name does **not** update previously saved records. Existing effort entries retain their original activity type name.
+### Create Activity Type
 
-### Deactivating an Activity Type
+```http
+POST /activitytypes
+Content-Type: application/json
+```
 
-Instead of deleting, you can deactivate a type:
+**Request Body**
 
-1. Edit the activity type
-2. Uncheck **Active**
-3. Click **Save**
+```json
+{
+  "name": "Bug Triage",
+  "displayOrder": 5,
+  "isActive": true
+}
+```
 
-Deactivated types:
-- Won't appear in dropdowns for new entries
-- Will still display on existing entries
-- Can be reactivated later
+### Update Activity Type
 
-### Deleting an Activity Type
+```http
+PUT /activitytypes/{id}
+Content-Type: application/json
+```
 
-1. Click the **Delete** (trash) icon
-2. Confirm the deletion
+### Delete Activity Type
 
-> **Tip**: Consider deactivating instead of deleting if you may need the activity type later. Existing effort entries will retain their activity type.
+```http
+DELETE /activitytypes/{id}
+```
 
 ---
 
-## Import / Export
+## License / Subscription
 
-### Exporting Data
+### Get Subscription Status
 
-Export all effort data from your project:
-
-1. Go to **Import / Export** tab
-2. Click **Export All Project Data**
-3. A ZIP file downloads containing:
-   - `effort_logs.csv` - All effort entries
-   - `activity_types.csv` - Activity type definitions
-
-### Importing Effort Logs
-
-Import effort entries from CSV:
-
-1. Click **Download Template** to get the format
-2. Fill in your data following the template
-3. Click **Select CSV File**
-4. Review the import preview
-5. Click **Import**
-
-#### Import CSV Format
-
-```csv
-workItemId,date,hours,activityType,notes,areaPath,userId,userDisplayName
-123,2025-01-15,4:30,Development,Implemented feature,Project\\Area,a1b2c3d4-...,John Doe
-124,2025-01-15,1:30,Testing,Wrote unit tests,Project\\Area,b2c3d4e5-...,Jane Smith
+```http
+GET /license/status
 ```
 
-| Column | Required | Description |
+**Response**
+
+```json
+{
+  "userCount": 8,
+  "freeTierLimit": 5,
+  "isFreeTier": false,
+  "hasActiveSubscription": true,
+  "requiresSubscription": false,
+  "status": "active",
+  "subscriptionId": "sub_xxx",
+  "seatCount": 10,
+  "message": null,
+  "managementUrl": "https://paddle.com/..."
+}
+```
+
+### Refresh Subscription
+
+Sync subscription status from Paddle.
+
+```http
+POST /license/refresh
+```
+
+### Create Checkout Session
+
+Create a secure Paddle checkout session for subscription purchase.
+
+```http
+POST /subscription/checkout
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "seats": 10
+}
+```
+
+**Response**
+
+```json
+{
+  "checkoutUrl": "https://checkout.paddle.com/...",
+  "transactionId": "txn_xxx"
+}
+```
+
+### Update Seats
+
+Update seat count on an existing subscription.
+
+```http
+POST /subscription/update-seats
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "seats": 15
+}
+```
+
+**Response**
+
+```json
+{
+  "success": true,
+  "newSeatCount": 15
+}
+```
+
+### Get Subscription Portal
+
+Get the Paddle customer portal URL for subscription management.
+
+```http
+POST /subscription/portal
+```
+
+**Response**
+
+```json
+{
+  "portalUrl": "https://customer-portal.paddle.com/..."
+}
+```
+
+### Health Check
+
+Anonymous health check endpoint.
+
+```http
+GET /license/health
+```
+
+**Response**
+
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-01-15T10:30:00Z"
+}
+```
+
+---
+
+## Distinct Values
+
+Get distinct values for filter dropdowns.
+
+### Get Distinct Users
+
+```http
+GET /effortlogs/distinct/users
+```
+
+### Get Distinct Projects
+
+```http
+GET /effortlogs/distinct/projects
+```
+
+### Get Distinct Activity Types
+
+```http
+GET /effortlogs/distinct/activitytypes
+```
+
+### Get Distinct Areas
+
+```http
+GET /effortlogs/distinct/areas
+```
+
+---
+
+## Organization Admin
+
+### Get Organization Stats
+
+```http
+GET /org-admin/stats
+```
+
+**Response**
+
+```json
+{
+  "totalRecords": 1250,
+  "totalHours": 4832.5,
+  "distinctUsers": 12,
+  "projects": ["ProjectA", "ProjectB"],
+  "projectCount": 2
+}
+```
+
+### Get Organization Users
+
+```http
+GET /org-admin/users
+```
+
+**Response**
+
+```json
+[
+  {
+    "userId": "user-guid",
+    "displayName": "John Doe"
+  }
+]
+```
+
+### Export All Organization Data
+
+```http
+POST /org-admin/export
+```
+
+**Response**: ZIP file with CSV data
+
+---
+
+## Permissions
+
+### Get User Permissions
+
+Check the current user's admin permissions.
+
+```http
+GET /permissions
+```
+
+**Response**
+
+```json
+{
+  "isProjectAdmin": true,
+  "isOrgAdmin": false
+}
+```
+
+**Permission Logic**:
+- `isProjectAdmin`: User is member of `[ProjectName]\Project Administrators`
+- `isOrgAdmin`: User is member of `[OrgName]\Project Collection Administrators`
+- Org Admins automatically have Project Admin permissions
+
+**Caching**: Permissions are cached for 5 minutes to reduce API calls.
+
+---
+
+## Initialization
+
+### Initialize Organization
+
+Initialize tables and seed default activity types for a new organization.
+
+```http
+POST /init
+```
+
+**Response**
+
+```json
+{
+  "success": true,
+  "message": "Organization initialized successfully"
+}
+```
+
+**Notes**:
+- Creates organization tables: EffortLogs, ActivityTypes
+- Creates global Subscriptions table
+- Seeds default activity types (Development, Testing, Documentation, etc.)
+- Safe to call multiple times (idempotent)
+
+---
+
+## Error Responses
+
+### 400 Bad Request
+
+Invalid request parameters.
+
+```json
+{
+  "error": "Validation failed",
+  "details": ["Hours must be greater than 0"]
+}
+```
+
+### 401 Unauthorized
+
+Missing or invalid authentication.
+
+```json
+{
+  "error": "Unauthorized"
+}
+```
+
+### 403 Forbidden
+
+License limit exceeded.
+
+```json
+{
+  "error": "License limit reached",
+  "message": "Your organization has 8 users. A subscription is required for more than 5 users."
+}
+```
+
+### 404 Not Found
+
+Resource not found.
+
+```json
+{
+  "error": "Effort log not found"
+}
+```
+
+### 500 Internal Server Error
+
+Server error.
+
+```json
+{
+  "error": "An error occurred processing your request"
+}
+```
+
+### 503 Service Unavailable
+
+Azure Table Storage is temporarily unavailable (cooldown period after table deletion).
+
+```json
+{
+  "error": "Table EffortLogs is temporarily unavailable (may have been recently deleted). Please wait 30 seconds and try again."
+}
+```
+
+**Important**: This occurs when tables are deleted and recreated (e.g., during purge operations). Azure Table Storage has a ~30 second soft-delete cooldown period. Simply wait 30 seconds and retry the request.
+
+---
+
+## Rate Limiting
+
+The internal API (used by the extension) has no rate limiting.
+
+The **Public API v1** (`/api/v1/*`) enforces per-token and per-organization rate limits:
+
+| Tier | Limit | Applies To |
+|------|-------|------------|
+| Standard per-minute | 30/min per token | All non-export endpoints |
+| Standard per-hour | 250/hour per token | All non-export endpoints |
+| Export per-hour | 10/hour per token | `/export` endpoints only |
+| Org-wide per-minute | 100/min per org | All endpoints |
+
+**Rate limit headers** are included in all v1 responses:
+- `X-RateLimit-Remaining` — Remaining requests in current window
+- `X-RateLimit-Reset` — Unix timestamp when the window resets
+
+When limits are exceeded, the API returns `429 Too Many Requests`:
+
+```json
+{
+  "error": "Rate limit exceeded. Please retry after the Retry-After period."
+}
+```
+
+The `Retry-After` header indicates how many seconds to wait.
+
+---
+
+## Webhooks (Paddle)
+
+Effort Tracker receives subscription events from Paddle:
+
+```http
+POST /paddle/webhook
+```
+
+This endpoint is for Paddle's use only and requires signature verification.
+
+---
+
+## Public API v1
+
+The Public API provides read-only access to effort data for external integrations, dashboards, and automation.
+
+**Base URL**:
+```
+https://efforttrackerapi.sinaware.com/api/v1
+```
+
+**Swagger UI**: [https://efforttrackerapi.sinaware.com/api/swagger/ui](https://efforttrackerapi.sinaware.com/api/swagger/ui)
+
+**OpenAPI Spec**: [https://efforttrackerapi.sinaware.com/api/swagger.json](https://efforttrackerapi.sinaware.com/api/swagger.json)
+
+### Authentication
+
+All Public API requests require the same authentication as the internal API:
+
+| Header | Required | Description |
 |--------|----------|-------------|
-| workItemId | Yes | The work item ID |
-| date | Yes | Date in YYYY-MM-DD format |
-| hours | Yes | Hours in H:MM format (e.g., 1:30 for 1h 30m) |
-| activityType | Yes | Must match existing type name |
-| notes | No | Optional notes (max 255 characters) |
-| areaPath | Yes | Work item area path |
-| userId | Yes | Azure DevOps user GUID |
-| userDisplayName | Yes | User's display name |
+| `Authorization` | Yes | `Bearer {Azure DevOps PAT}` |
+| `X-Organization` | Yes | Azure DevOps organization name |
 
-> **Note:** All time values use H:MM format (e.g., "1:30" for 1 hour 30 minutes). This applies to both CSV import and export.
+### Response Envelope
 
-### Importing Activity Types
+All v1 responses use a standard envelope:
 
-1. Click **Download Template** for activity types
-2. Fill in your types
-3. Click **Select CSV File** under Activity Types
-4. Review and import
+```json
+{
+  "data": ...,
+  "pagination": {
+    "page": 1,
+    "pageSize": 50,
+    "totalCount": 123,
+    "totalPages": 3
+  },
+  "meta": {
+    "requestedAt": "2026-05-12T00:00:00+00:00"
+  }
+}
+```
 
-#### Activity Type CSV Format
+- `data` — The response payload (array or object depending on endpoint)
+- `pagination` — Present only on paginated endpoints, `null` otherwise
+- `meta` — Request metadata (always present)
 
-```csv
-name,displayOrder,isActive
-Development,1,true
-Testing,2,true
-Documentation,3,true
+---
+
+### Get Effort Logs
+
+Retrieve effort logs for a specific work item.
+
+```http
+GET /v1/effortlogs?workItemId={id}&page={page}&pageSize={pageSize}
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Max |
+|-----------|------|----------|---------|-----|
+| workItemId | integer | Yes | — | — |
+| page | integer | No | 1 | — |
+| pageSize | integer | No | 50 | 500 |
+
+**Response** — Paginated array of effort logs.
+
+```json
+{
+  "data": [
+    {
+      "id": "abc123",
+      "workItemId": 42,
+      "date": "2026-05-01",
+      "hours": 4.0,
+      "activityType": "Development",
+      "notes": "Implemented feature X",
+      "userId": "user-guid",
+      "userDisplayName": "Alice Johnson",
+      "projectName": "MyProject",
+      "areaPath": "MyProject\\Backend",
+      "createdAt": "2026-05-01T10:00:00+00:00"
+    }
+  ],
+  "pagination": { "page": 1, "pageSize": 50, "totalCount": 1, "totalPages": 1 },
+  "meta": { "requestedAt": "2026-05-12T00:00:00+00:00" }
+}
 ```
 
 ---
 
-## Options
+### Query Effort Logs
 
-The Options tab contains project-level settings that control how Effort Tracker behaves for users in this project.
+Query effort logs with advanced filters.
 
-### Data Visibility
+```http
+POST /v1/effortlogs/query
+```
 
-By default, all users can see all effort logs in a project. You can restrict this so that normal users only see their own entries.
+**Request Body**
 
-**To enable data visibility restriction:**
+```json
+{
+  "dateFrom": "2026-01-01",
+  "dateTo": "2026-03-31",
+  "usernames": ["Alice Johnson"],
+  "areas": ["MyProject\\Backend"],
+  "workItemIds": [123, 456],
+  "activityTypes": ["Development"],
+  "projects": ["MyProject"],
+  "notes": "search text",
+  "page": 1,
+  "pageSize": 50,
+  "sortBy": "date",
+  "sortDesc": true
+}
+```
 
-1. Go to the **Options** tab
-2. Check **"Restrict data visibility to own records for non-admin users"**
-3. The setting saves automatically
+All filter fields are optional. If no filters are provided, all logs are returned (paginated).
 
-**When enabled:**
-- Normal users only see their own effort logs in the Work Item tab and Reports hub
-- Project Administrators and Organization Administrators can always see all data
-- Export and query results are also filtered for non-admin users
+| Field | Type | Description |
+|-------|------|-------------|
+| dateFrom | string | Start date (YYYY-MM-DD) |
+| dateTo | string | End date (YYYY-MM-DD) |
+| usernames | string[] | Filter by display names |
+| areas | string[] | Filter by area paths |
+| workItemIds | int[] | Filter by work item IDs |
+| activityTypes | string[] | Filter by activity type names |
+| projects | string[] | Filter by project names |
+| notes | string | Search text in notes (contains) |
+| page | integer | Page number (default: 1) |
+| pageSize | integer | Results per page (default: 50, max: 500) |
+| sortBy | string | Sort field: `date`, `hours`, `user`, `activityType` |
+| sortDesc | boolean | Sort descending (default: false) |
 
-**When disabled (default):**
-- All users can see all effort logs in the project
-
-> **Note**: This setting is per-project. Each project can have different visibility rules.
-
----
-
-## Purge Data
-
-Delete effort records from your project. **Use with caution!**
-
-### Purge with Filters
-
-Delete specific records matching criteria:
-
-1. Go to **Purge Data** tab
-2. Select filter criteria:
-   - Users
-   - Area Paths
-   - Activity Types
-   - Date Range
-   - Work Item IDs
-3. Click **Purge Filtered Records**
-4. Review the matching count and confirm the deletion
-
-### Purge All Data
-
-Delete ALL effort data from the project:
-
-1. Click **Purge ALL Data**
-2. Type the project name to confirm
-3. Click **Confirm Purge**
-
-> **Warning**: This action is irreversible. Export your data first!
+**Response** — Same format as Get Effort Logs (paginated array).
 
 ---
 
-## Users
+### Export Effort Logs
 
-View users who have logged effort in your project:
+Export effort logs as CSV or JSON.
 
-| Column | Description |
-|--------|-------------|
-| User ID | Azure DevOps user identifier |
-| User Name | Display name |
-| Logs | Number of effort entries |
+```http
+GET /v1/effortlogs/export?format={format}&dateFrom={date}&dateTo={date}
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| format | string | No | json | `csv` or `json` |
+| dateFrom | string | No | — | Start date (YYYY-MM-DD) |
+| dateTo | string | No | — | End date (YYYY-MM-DD) |
+| usernames | string | No | — | Comma-separated user names |
+| areas | string | No | — | Comma-separated area paths |
+| activityTypes | string | No | — | Comma-separated activity types |
+| projects | string | No | — | Comma-separated project names |
+
+**JSON Response** — Envelope with `data` array (no pagination).
+
+**CSV Response** — Raw CSV file with columns: `Id`, `WorkItemId`, `Date`, `Hours`, `ActivityType`, `Notes`, `UserId`, `UserDisplayName`, `ProjectName`, `AreaPath`, `CreatedAt`.
+
+> **Note**: Export endpoints have a separate rate limit of 10 requests per hour.
 
 ---
 
-## Best Practices
+### Get Activity Types
 
-### Activity Type Naming
+Retrieve active activity types.
 
-- Use clear, consistent names
-- Keep them concise (1-3 words)
-- Use title case (e.g., "Code Review" not "code review")
+```http
+GET /v1/activitytypes?project={projectName}
+```
 
-### Before Major Changes
+**Query Parameters**
 
-1. **Export first**: Always export data before purging
-2. **Communicate**: Inform team of activity type changes
-3. **Test imports**: Try with a small dataset first
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| project | string | No | Filter by project name |
 
-### Regular Maintenance
+**Response**
 
-- Review inactive activity types quarterly
-- Archive old data via export before purging
-- Check for unused or duplicate types
+```json
+{
+  "data": [
+    {
+      "id": "type-id",
+      "name": "Development",
+      "isActive": true,
+      "displayOrder": 1
+    }
+  ],
+  "meta": { "requestedAt": "2026-05-12T00:00:00+00:00" }
+}
+```
 
-## Next Steps
+---
 
-- [Org Admin Guide](Org-Admin-Guide) - Organization-wide settings
-- [Licensing](Licensing) - Manage subscriptions
+### Get Statistics Summary
+
+Get organization-wide statistics.
+
+```http
+GET /v1/stats/summary
+```
+
+**Response**
+
+```json
+{
+  "data": {
+    "totalRecords": 150,
+    "totalHours": 425.5,
+    "userCount": 8,
+    "projectCount": 3
+  },
+  "meta": { "requestedAt": "2026-05-12T00:00:00+00:00" }
+}
+```
+
+---
+
+### Get User Counts
+
+Get effort log counts per user.
+
+```http
+GET /v1/stats/user-counts?project={projectName}
+```
+
+**Query Parameters**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| project | string | No | Filter by project name |
+
+**Response**
+
+```json
+{
+  "data": [
+    { "user": "Alice Johnson", "count": 45 },
+    { "user": "Bob Smith", "count": 32 }
+  ],
+  "meta": { "requestedAt": "2026-05-12T00:00:00+00:00" }
+}
