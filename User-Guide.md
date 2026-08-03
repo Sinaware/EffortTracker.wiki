@@ -4,10 +4,10 @@ This guide covers how to log effort on work items and manage your time entries.
 
 ## Accessing the Effort Tab
 
-The Effort tab is available on all work item types (User Stories, Tasks, Bugs, etc.):
+The Effort Tracker tab is available on all work item types (User Stories, Tasks, Bugs, etc.):
 
 1. Open any work item in Azure Boards
-2. Click the **Effort** tab in the work item form
+2. Click the **Effort Tracker** tab in the work item form
 
 ## Logging Effort
 
@@ -21,6 +21,7 @@ The effort logging form contains the following fields:
 | Hours | Yes | Time spent in H:MM format (e.g., 1:30 for 1h 30m) |
 | Activity Type | Yes | Category of work (Development, Testing, etc.) |
 | Notes | No | Optional description of work performed |
+| Billable | No | Only shown when your Project Administrator enables it |
 
 ### Adding an Entry
 
@@ -78,6 +79,38 @@ To delete an effort entry:
 2. Confirm the deletion in the dialog
 
 > **Warning**: Deletion is permanent and cannot be undone.
+
+## Live Timers and Quick Add
+
+The **Details** tab of any work item carries an Effort Tracker panel showing the hours logged so far.
+
+1. Click **Start** to run a live timer. The button becomes **Stop** with the elapsed time.
+2. Click **Stop** to log the elapsed time as an entry.
+3. Or click **+ Add** to record an entry without timing it.
+
+Only one timer runs per person per work item. If you forget to stop one, it is closed automatically
+after the number of hours your Project Administrator configured, and the entry is annotated
+`Auto-closed by system`. Stopping a timer always works, even if your account was deactivated in the
+meantime — so you never lose tracked time.
+
+## Summary View
+
+The **Summary** view on the Effort Tracker tab answers "where did the time go?" for a work item and
+everything beneath it:
+
+- the rollup total for the item and all of its children,
+- a breakdown per work item, so you can see which child consumed the effort,
+- a breakdown per team member,
+- a breakdown per activity type.
+
+Bars are relative to the largest row, so the distribution is readable at a glance. If your project
+restricts data visibility to your own records, the summary reflects only what you are allowed to see.
+
+## Billable Entries
+
+If your Project Administrator enabled it, each entry carries a **Billable** checkbox. Billable then
+also becomes a filter in the Reports hub and a column in exports. Projects without the feature never
+see it, and importing a file that has the column into such a project simply ignores the value.
 
 ## Understanding Activity Types
 
