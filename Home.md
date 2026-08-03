@@ -4,11 +4,15 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 
 ## Features
 
-- **📝 Effort Logging** - Log time spent on work items with activity types and notes
-- **📊 Reports Hub** - Query, filter, and export effort data across projects
+- **📝 Effort Logging** - Log time on work items with activity types, notes and an optional billable flag
+- **⏱️ Live Timers & Quick Add** - Start/stop a timer from the work item Details tab; forgotten timers auto-close
+- **🧮 Summary View** - Hours rolled up across a work item and its children, by member and by activity
+- **📊 Reports Hub** - Query, pivot, filter and export effort data across projects
 - **⚙️ Activity Types** - Customize activity categories per project
+- **🔒 Tracking Control** - Lock past periods, future dates and entries on closed work items
+- **👤 Access Control** - Restrict non-admins to their own records; grant admin rights to an Azure DevOps team
 - **👥 Multi-Tenancy** - Each Azure DevOps organization has isolated data
-- **📈 License Management** - Free tier for up to 5 users, paid plans for larger teams
+- **📈 License Management** - Free tier for up to 5 users, paid plans from 6 seats
 - **📤 Import/Export** - CSV import and export capabilities
 - **🔌 Public REST API** - Programmatic access to effort data with rate limiting and [Swagger UI](https://efforttrackerapi.sinaware.com/api/swagger/ui)
 
