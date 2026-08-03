@@ -18,6 +18,9 @@ This guide covers project-level administration for Effort Tracker, including act
 | └─ Manage Activity Types | ❌ | ✅ | ✅ |
 | └─ Import/Purge project data | ❌ | ✅ | ✅ |
 | └─ Configure data visibility | ❌ | ✅ | ✅ |
+| └─ Configure Tracking Control | ❌ | ✅ | ✅ |
+| └─ Bypass Tracking Control locks | ❌ | ✅ | ✅ |
+| └─ Deactivate/reactivate users | ❌ | ✅ | ✅ |
 | **Org Admin Hub** | | | |
 | └─ Access page | ❌ | ❌ | ✅ |
 | └─ Manage subscription/seats | ❌ | ❌ | ✅ |
@@ -26,7 +29,8 @@ This guide covers project-level administration for Effort Tracker, including act
 > *\* When data visibility restriction is enabled, normal users can only see their own effort logs.*
 
 ### Who is a Project Admin?
-Members of your Azure DevOps project's **Project Administrators** group.
+Members of your Azure DevOps project's **Project Administrators** group, plus members of the team
+nominated under **Options > Additional Project Administrators**.
 
 ### Who is an Org Admin?
 Members of your Azure DevOps organization's **Project Collection Administrators** group.
@@ -41,13 +45,14 @@ Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
 
 ## Admin Interface Overview
 
-The admin interface has five tabs:
+The admin interface has six tabs:
 
 1. **Activity Types** - Manage activity categories
 2. **Import / Export** - Data migration tools
 3. **Purge Data** - Delete records
-4. **Users** - View users in this project
-5. **Options** - Project-level settings (data visibility)
+4. **Users** - View users in this project, deactivate or reactivate them
+5. **Options** - Project-level settings: data visibility, billable, additional administrators, Tracking Control
+6. **About** - Version and support links
 
 ---
 
@@ -166,7 +171,7 @@ Documentation,3,true
 
 ---
 
-## Options
+## Options Tab
 
 The Options tab contains project-level settings that control how Effort Tracker behaves for users in this project.
 
@@ -190,6 +195,53 @@ By default, all users can see all effort logs in a project. You can restrict thi
 
 > **Note**: This setting is per-project. Each project can have different visibility rules.
 
+### Billable
+
+Check **"Enable the 'Billable' field on time entries"** to add a Billable checkbox to the entry form.
+Once enabled, Billable also appears as a filter in the Reports hub and in Purge Data, and as a column
+in exports.
+
+Turning it off hides the field everywhere but keeps the stored values, so re-enabling it restores the
+information. A CSV that contains a `billable` column can still be imported into a project with the
+feature off — the value is ignored rather than rejected.
+
+### Additional Project Administrators
+
+Nominate one Azure DevOps **team** whose members gain Effort Tracker administrator rights for this
+project: seeing all records, editing others' entries, and bypassing Tracking Control.
+
+1. Go to the **Options** tab
+2. Pick a team under **Admin team**
+3. The setting saves immediately, and takes effect on the next request
+
+Two things to know:
+
+- **Add people through the Azure DevOps people picker.** An address typed by hand that Azure DevOps
+  cannot match to an existing account stays a pending invitation, and a pending invitation is **not**
+  a member — those people will not be treated as administrators even though the team lists them.
+- **Azure DevOps decides who can open Project Settings.** Someone who is an administrator only
+  through this team is not a real Project Administrator, so they will not see the Project Settings
+  hub. Their Effort Tracker rights still apply everywhere else.
+
+Changing which team is configured takes effect immediately. Changing *who is in* that team happens
+inside Azure DevOps, which does not notify us — see
+[Org Admin Guide - Settings](Org-Admin-Guide#settings) for the cache window and its reset.
+
+### Tracking Control
+
+Limit when effort can be logged.
+
+| Setting | Effect |
+|---------|--------|
+| Lock entries older than N day(s) | Blocks new or edited entries dated before the window. `0` locks everything before today |
+| Prevent future-dated entries | Blocks any date after today |
+| Lock entries on closed work items after N hour(s) | Stops logging once a work item has been closed for that long. `0` blocks as soon as it closes |
+| Auto-close running timers after N hour(s) | A forgotten timer is stopped automatically and its entry annotated `Auto-closed by system` |
+
+**Administrators bypass all three locks**, including administrators granted through the additional
+team. Enforcement is server-side only: a non-admin sees the refusal after pressing **Add**, not
+before, so the date field will still offer dates the project will reject.
+
 ---
 
 ## Purge Data
@@ -202,11 +254,12 @@ Delete specific records matching criteria:
 
 1. Go to **Purge Data** tab
 2. Select filter criteria:
-   - Users
+   - Users — picked by identity, so two people who share a display name are listed separately
+   - User Type (all / active / inactive)
    - Area Paths
    - Activity Types
-   - Date Range
    - Work Item IDs
+   - Billable (only when the project enables the field)
 3. Click **Purge Filtered Records**
 4. Review the matching count and confirm the deletion
 
@@ -230,7 +283,19 @@ View users who have logged effort in your project:
 |--------|-------------|
 | User ID | Azure DevOps user identifier |
 | User Name | Display name |
+| Status | Active or Inactive |
 | Logs | Number of effort entries |
+| Action | Deactivate or Reactivate |
+
+### Deactivating a User
+
+Deactivation frees the person's licensed seat and makes their account read-only: they can no longer
+create or edit entries, and imports that would add rows for them are refused. Their history is kept
+and still appears in reports.
+
+Reactivation needs a free seat. At the seat limit the button reports that the organization is at
+capacity — deactivate someone else or add seats first. Stopping a running timer is deliberately still
+allowed for a deactivated user, so nobody loses time they had already started tracking.
 
 ---
 
