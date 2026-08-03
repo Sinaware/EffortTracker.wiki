@@ -36,13 +36,14 @@ These are the minimum permissions required for the extension to function.
 After installation, verify that the extension is working:
 
 1. Open any work item in Azure Boards
-2. You should see a new **Effort** tab on the work item form
+2. You should see a new **Effort Tracker** tab on the work item form, and an **Effort Tracker** panel
+   on the **Details** tab with a timer and a quick-add button
 
 ### Step 3: Initialize Your Organization
 
 The first time you use Effort Tracker, it will automatically initialize your organization's data tables and seed default activity types. This happens automatically when you:
 
-1. Open the Effort tab on a work item
+1. Open the Effort Tracker tab on a work item
 2. Navigate to any Effort Tracker hub
 
 Default activity types are created automatically:
@@ -62,10 +63,11 @@ After installation, you'll have access to these hubs under **Boards**:
 
 | Hub | Location | Purpose |
 |-----|----------|---------|
-| Effort | Work Item Form Tab | Log and view effort on individual work items |
-| Reports | Boards > Effort Reports | Query and export effort data |
-| Settings | Project Settings > Effort Tracker | Manage activity types |
-| Organization Settings | Organization Settings > Effort Tracker | License and org-wide settings |
+| Effort Tracker | Work Item Form Tab | Log and view effort on individual work items, with a Summary rollup |
+| Quick Add & Timer | Work Item Details Tab | Start/stop a live timer or add an entry inline |
+| Reports | Boards > Effort Reports | Query, pivot and export effort data |
+| Settings | Project Settings > Effort Tracker | Activity types, visibility, billable, additional administrators, Tracking Control |
+| Organization Settings | Organization Settings > Effort Tracker | Licence, seats, org-wide data, cache settings |
 
 ## First Steps
 
@@ -82,13 +84,28 @@ See [Admin Guide - Activity Types](Admin-Guide#activity-types) for details.
 ### 2. Log Your First Effort Entry
 
 1. Open any work item
-2. Click the **Effort** tab
+2. Click the **Effort Tracker** tab
 3. Fill in the form:
    - **Date**: When the work was done
    - **Hours**: Time spent in HH:MM format (e.g., 1:30 for 1 hour 30 minutes)
    - **Activity Type**: Select from dropdown
    - **Notes**: Optional description
+   - **Billable**: Only shown if the project has the field enabled
 4. Click **Add**
+
+Or work from the **Details** tab: press **Start** to run a live timer and **Stop** when you are done.
+
+### 3. Decide What to Restrict (Optional)
+
+Project Administrators can tighten things up under **Project Settings > Effort Tracker > Options**:
+
+- **Data Visibility** — non-admins see only their own entries
+- **Billable** — add a billable flag to entries, filters and exports
+- **Additional Project Administrators** — give an Azure DevOps team administrator rights
+- **Tracking Control** — lock old dates, future dates, entries on closed work items, and auto-close
+  forgotten timers
+
+See [Admin Guide - Options](Admin-Guide#options-tab).
 
 ## Next Steps
 
