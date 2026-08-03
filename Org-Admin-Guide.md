@@ -8,11 +8,13 @@ Navigate to **Organization Settings** > **Effort Tracker** (under Extensions sec
 
 ## Org Admin Interface Overview
 
-The organization admin interface has three tabs:
+The organization admin interface has five tabs:
 
 1. **Import / Export** - Organization-wide data operations
 2. **Purge Data** - Delete records across projects
 3. **License Management** - Subscription and user management
+4. **Settings** - Cache windows for administrator checks and Azure DevOps identifiers
+5. **About** - Version and support links
 
 ---
 
@@ -81,9 +83,15 @@ View all users who have logged effort across your organization:
 |--------|-------------|
 | User ID | Azure DevOps user identifier |
 | User Name | Display name (if available) |
+| Status | Active or Inactive |
 | Logs | Total effort entries by this user |
+| Action | Deactivate or Reactivate |
 
 > **Note**: Users without a display name will show an empty name column but still count toward licensing.
+
+Deactivating a user frees their seat and makes their account read-only; their history stays intact.
+Reactivating needs a free seat — at the limit the button reports that the organization is at capacity,
+and the user count above updates as soon as a seat is freed or taken.
 
 ### Refreshing License Status
 
@@ -147,10 +155,12 @@ Delete specific records matching criteria:
 1. Go to **Purge Data** tab
 2. Select filter criteria:
    - Projects
-   - Users
+   - Users — picked by identity, so two people who share a display name are listed separately
+   - User Type (all / active / inactive)
    - Areas
    - Activity Types
    - Work Item IDs
+   - Billable
 3. Click **Purge Filtered Records**
 4. Confirm the deletion
 
@@ -163,6 +173,43 @@ Delete ALL effort data from the organization:
 3. Click **Confirm Purge**
 
 > **Warning**: This deletes ALL effort data across ALL projects. This action is irreversible!
+
+---
+
+## Settings
+
+Effort Tracker asks Azure DevOps two kinds of question on every request — *is this person an
+administrator?* and *what is the internal identifier for this user, project, group or team?* — and
+caches both answers so they stay off the critical path. The Settings tab tunes how long each answer
+is reused.
+
+| | Authorization cache | Descriptor cache |
+|---|---|---|
+| Holds | whether someone is an administrator | Azure DevOps identifiers for users, projects, groups, teams |
+| Default | 1 minute | 60 minutes |
+| Range | 1–1440 minutes | 1–1440 minutes |
+| Goes stale when | group or team membership changes | something is deleted and recreated under the same name |
+
+Azure DevOps does not tell us when a membership changes, so a change can take up to the authorization
+window to appear. Descriptors are names rather than permissions, which is why they can safely be kept
+much longer.
+
+### Applying a change immediately
+
+**Reset Now** on either card discards that cache across every server instance at once, without
+waiting for the window to expire. The two resets are independent — clearing one leaves the other in
+place — and **saving a duration is not a reset**.
+
+- Changed who is an administrator? Reset the **Authorization cache**.
+- Deleted and recreated a project under the same name? Reset the **Descriptor cache**.
+
+A shorter authorization window means fresher answers at the cost of more calls to Azure DevOps on
+every request; one minute is a good default, and the reset button covers the cases where even that is
+too slow.
+
+> **Not seeing an administrator change even after a reset?** Check that the person is a resolved
+> member of the team rather than a pending invitation — see
+> [Admin Guide - Additional Project Administrators](Admin-Guide#additional-project-administrators).
 
 ---
 
@@ -203,6 +250,10 @@ When license limits are exceeded:
 2. Update the **Total Seats** field
 3. Click **Update Seats**
 4. Prorated charges apply automatically
+
+> **Minimum seats**: the field will not go below 6 — the free tier already covers 5 users — nor below
+> the number of active users you have. To drop below your current user count, deactivate users first
+> or cancel the subscription.
 
 ---
 
