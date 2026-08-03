@@ -25,12 +25,38 @@ Example:
 - John logs effort in Project B → Still 1 user (same person)
 - Jane logs effort in Project A → 2 users
 
+Only **active** users count. Deactivating someone frees their seat immediately while keeping every
+entry they logged — see [Active and Inactive Users](#active-and-inactive-users).
+
 ### Staying on Free Tier
 
 To stay within the free tier:
 - Limit who logs effort to 5 team members
-- If someone leaves, their historical entries remain
-- New users cannot log effort if you're at 5 users
+- If someone leaves, deactivate them: their seat is freed and their history stays intact
+- New users cannot log effort if you're at 5 active users
+
+---
+
+## Active and Inactive Users
+
+Every person who has logged effort is **active** or **inactive**, and only active users consume seats.
+Manage this in **Project Settings > Effort Tracker > Users**, or organization-wide in
+**Organization Settings > Effort Tracker > License Management**.
+
+| | Active | Inactive |
+|---|---|---|
+| Consumes a seat | yes | no |
+| Can log or edit entries | yes | no — the account is read-only |
+| Can be imported for | yes | no — imports naming them are refused |
+| History kept and reported | yes | yes |
+| Can stop a running timer | yes | yes — deliberately, so tracked time is never lost |
+
+**Deactivating** is the right move when someone leaves the team: it frees the seat without deleting
+their work. **Reactivating** requires a free seat — at capacity the button reports that the
+organization is at its licensed capacity, so free a seat or add one first.
+
+Reports and purge both offer an **User Type** filter (all / active / inactive) so you can separate
+current team members from past ones.
 
 ---
 
@@ -47,9 +73,10 @@ All paid plans include:
 
 ### Seat-Based Licensing
 
-- Each seat allows one user
+- Each seat allows one **active** user
 - Users are counted by unique Azure DevOps user ID
 - Seats are shared across all projects in the organization
+- Minimum 6 seats, since the free tier already covers 5 users
 
 Example:
 - 10 seat subscription = up to 10 users
@@ -87,13 +114,16 @@ For existing subscriptions:
 
 #### Decreasing Seats
 
-- You **CANNOT** reduce seats below your current user count
-- If you need fewer seats, you must first reduce your user count by purging data
+- You **CANNOT** reduce seats below your current active user count, and never below 6
+- To free seats first, deactivate users you no longer need (their history is kept), or purge their data
 
-**Example**: You have 15 users with 20 seats:
-- You can reduce to 15 seats (matches user count)
-- You CANNOT reduce to 10 seats while you have 15 users
-- To reduce below 15, purge data from inactive users first or cancel subscription
+**Example**: You have 15 active users with 20 seats:
+- You can reduce to 15 seats (matches the active user count)
+- You CANNOT reduce to 10 seats while 15 users are active
+- Deactivate 5 of them and 10 seats becomes available to set
+
+The **Total Seats** field enforces this before you submit: it will not accept a number below the
+floor, and **Update Seats** stays disabled until the value is valid.
 
 ### Manage Subscription
 
