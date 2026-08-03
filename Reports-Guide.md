@@ -22,9 +22,16 @@ The Reports hub consists of three main sections:
 |--------|-------------|
 | Date Range | Start and end dates for the query |
 | Users | Filter by one or more users |
+| User Type | All, active, or inactive — useful for excluding people who have left |
 | Activity Types | Filter by activity categories |
 | Work Items | Filter by specific work item IDs |
 | Area Path | Filter by area path |
+| Notes | Substring search within entry notes |
+| Billable | All, billable only, or non-billable only. Only shown when the project enables the field |
+
+> **What you can see**: if your Project Administrator enabled *Restrict data visibility to own
+> records*, the Reports hub returns only your own entries and says so above the results. Project and
+> Organization Administrators, and members of the additional-admin team, always see everything.
 
 ### Using Filters
 
@@ -60,6 +67,7 @@ The results grid displays matching effort entries:
 | User | Who logged the entry |
 | Area Path | Area path of the work item |
 | Notes | Entry notes |
+| Billable | Yes/No — only present when the project enables the field |
 
 ### Sorting
 
@@ -147,3 +155,75 @@ All filters (Users, Activity Types, Areas, Projects) apply to the Pivot View. Us
 1. Switch to Pivot View
 2. Select Monthly
 3. Filter by specific users
+4. Compare weekly totals across the month
+
+**Activity breakdown:**
+1. Switch to Pivot View
+2. Filter by specific Activity Types (e.g., "Development", "Testing")
+3. See how time is distributed across team and areas
+
+---
+
+## Exporting Data
+
+### Export to CSV
+
+1. Run your query with desired filters
+2. Click **Export CSV**
+3. A CSV file downloads with all matching entries
+
+### Export Format
+
+The exported CSV includes all columns with hours in H:MM format:
+
+```csv
+Id,WorkItemId,Date,Hours,ActivityType,Notes,UserId,UserDisplayName,ProjectName,OrganizationName,AreaPath,CreatedAt
+abc123,123,2025-01-15,4:30,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
+```
+
+> **Note**: Hours are exported in H:MM format (e.g., 1:30 = 1h 30m) for consistency with the UI display.
+
+> **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
+
+### Export All Data
+
+To export all effort data without filters:
+
+1. Clear all filters
+2. Click **Export CSV**
+3. All entries for the project will be exported
+
+> **Note**: Large exports may take a few moments to generate.
+
+## Common Query Examples
+
+### This Week's Effort
+
+1. Set **Start Date** to Monday of current week
+2. Set **End Date** to today
+3. Run query
+
+### My Effort This Month
+
+1. Set **Start Date** to first of month
+2. Set **End Date** to today
+3. Select yourself in **Users** filter
+4. Run query
+
+### Development Effort by Team
+
+1. Select "Development" in **Activity Types**
+2. Select team members in **Users**
+3. Set date range
+4. Run query
+
+### Specific Work Item History
+
+1. Enter work item ID in **Work Items** filter
+2. Clear other filters
+3. Run query to see all effort logged on that item
+
+## Next Steps
+
+- [Admin Guide](Admin-Guide) - Configure project settings
+- [Org Admin Guide](Org-Admin-Guide) - Organization-wide data management
