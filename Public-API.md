@@ -46,6 +46,21 @@ All requests require an Azure DevOps Personal Access Token (PAT) and organizatio
 3. Select scopes: **Work Items (Read)** minimum
 4. Copy the generated token
 
+### Who sees what
+
+A token proves that you belong to the organization, not that you administer it. The API applies the
+same visibility rules as the extension:
+
+| Request | Sees everything | Everyone else sees |
+|---------|-----------------|--------------------|
+| With project context — an `X-Project` header, or exactly one project in `projects` | Project Administrators (including the additional-admin team) and Organization Administrators, subject to the project's data-visibility setting | their own entries |
+| Without project context (organization-wide) | Organization Administrators | their own entries |
+
+Note that a Project Administrator is limited to their own entries on an organization-wide request —
+their authority does not extend to projects they do not administer — and can still read a project in
+full by naming it. `stats/summary` and `stats/user-counts` follow the same rule, so the totals always
+describe the rows you are allowed to read.
+
 ### Example Request
 
 ```bash
@@ -138,8 +153,10 @@ curl -H "Authorization: Bearer YOUR_PAT" \
       "userId": "user-guid",
       "userDisplayName": "John Doe",
       "projectName": "MyProject",
+      "organizationName": "myorg",
       "areaPath": "MyProject\\Backend",
-      "createdAt": "2026-05-01T10:30:00Z"
+      "createdAt": "2026-05-01T10:30:00Z",
+      "billable": true
     }
   ],
   "pagination": {
@@ -172,6 +189,8 @@ Query effort logs with advanced filters. Use POST because the filter body can be
   "activityTypes": ["Development", "Testing"],
   "projects": ["MyProject"],
   "notes": "search text",
+  "userStatus": "active",
+  "billable": true,
   "page": 1,
   "pageSize": 50,
   "sortBy": "date",
@@ -185,12 +204,15 @@ All filter fields are optional. Only include the ones you need.
 |-------|------|-------------|
 | `dateFrom` | string | Start date (YYYY-MM-DD) |
 | `dateTo` | string | End date (YYYY-MM-DD) |
-| `usernames` | string[] | Filter by display names |
+| `usernames` | string[] | Filter by display names. Display names are not unique — prefer `userIds` when you need one specific person |
+| `userIds` | string[] | Filter by Azure DevOps user id |
 | `areas` | string[] | Filter by area paths |
 | `workItemIds` | integer[] | Filter by work item IDs |
 | `activityTypes` | string[] | Filter by activity types |
-| `projects` | string[] | Filter by project names |
+| `projects` | string[] | Filter by project names. Naming exactly one project also supplies project context (see [Who sees what](#who-sees-what)) |
 | `notes` | string | Search within notes (contains) |
+| `userStatus` | string | `all` (default), `active`, or `inactive` |
+| `billable` | boolean | Omit for all, `true` for billable only, `false` for non-billable only |
 | `page` | integer | Page number (default: 1) |
 | `pageSize` | integer | Results per page (default: 50, max: 500) |
 | `sortBy` | string | Sort field: date, hours, activityType, userDisplayName, projectName, areaPath |
@@ -224,6 +246,10 @@ Export effort logs as CSV or JSON. Rate limited to 10 requests per hour.
 | `areas` | string | No | Comma-separated area paths |
 | `activityTypes` | string | No | Comma-separated activity types |
 | `projects` | string | No | Comma-separated project names |
+| `workItemIds` | string | No | Comma-separated work item IDs. Values that are not numbers are ignored |
+| `notes` | string | No | Search within notes (contains) |
+| `billable` | boolean | No | `true` or `false`; omit for all |
+| `userStatus` | string | No | `all` (default), `active`, or `inactive` |
 
 **Example (CSV):**
 
@@ -245,8 +271,11 @@ curl -H "Authorization: Bearer YOUR_PAT" \
 **CSV Output Columns:**
 
 ```
-Id, WorkItemId, Date, Hours, ActivityType, Notes, UserId, UserDisplayName, ProjectName, AreaPath, CreatedAt
+Id, WorkItemId, Date, Hours, ActivityType, Notes, UserId, UserDisplayName, ProjectName, AreaPath, CreatedAt, Billable
 ```
+
+The JSON form of the export returns the same fields as the other endpoints, including
+`organizationName`.
 
 ---
 
@@ -349,14 +378,53 @@ curl -H "Authorization: Bearer YOUR_PAT" \
 ```json
 {
   "data": [
-    { "user": "John Doe", "count": 150 },
-    { "user": "Jane Smith", "count": 98 }
+    { "userId": "11111111-1111-1111-1111-111111111111", "user": "John Doe", "count": 150, "active": true },
+    { "userId": "22222222-2222-2222-2222-222222222222", "user": "Jane Smith", "count": 98, "active": false }
   ],
   "meta": {
     "requestedAt": "2026-05-08T12:00:00Z"
   }
 }
 ```
+
+| Field | Description |
+|-------|-------------|
+| `userId` | Azure DevOps user id — counts are grouped on this, so two people who share a display name are reported separately |
+| `user` | Most recent display name seen for that id |
+| `count` | Number of effort entries |
+| `active` | `false` when the user has been deactivated (their seat is freed and their account is read-only) |
+
+---
+
+### GET /health
+
+Report service status and the running build. **No authentication required** — this is the first thing
+to check when you suspect a deployment problem.
+
+**Example:**
+
+```bash
+curl "https://efforttrackerapi.sinaware.com/api/v1/health"
+```
+
+**Response:**
+
+```json
+{
+  "data": {
+    "status": "ok",
+    "apiVersion": "1.0.0",
+    "buildVersion": "1.0.0.0",
+    "builtAt": "2026-08-03T14:04:28Z"
+  },
+  "meta": {
+    "requestedAt": "2026-08-03T14:10:00Z"
+  }
+}
+```
+
+`builtAt` is when the running build was deployed, which is the quickest way to confirm whether a
+feature you expect is actually live.
 
 ---
 
@@ -467,8 +535,9 @@ const logs = await queryRes.json();
 
 ## Notes
 
-- The public API is **read-only**. Create/update/delete operations are only available through the Azure DevOps extension UI.
+- The public API is **read-only**. Create/update/delete operations are only available through the Azure DevOps extension UI. Because nothing is written, the Tracking Control locks and the deactivated-user rules never apply here.
 - All dates use **YYYY-MM-DD** format.
-- The API returns data scoped to the organization specified in the `X-Organization` header.
+- The API returns data scoped to the organization specified in the `X-Organization` header, and within that to what your identity may read — see [Who sees what](#who-sees-what).
 - Your PAT must have access to the specified organization.
 - Maximum page size is **500** records per request.
+- `billable` is returned on every entry. In projects that have not enabled the field it is always `false`.
