@@ -6,7 +6,7 @@ Common issues and solutions for Effort Tracker.
 
 ### Extension Not Visible
 
-**Symptom**: After installation, the Effort tab doesn't appear on work items.
+**Symptom**: After installation, the Effort Tracker tab doesn't appear on work items.
 
 **Solutions**:
 
@@ -25,13 +25,35 @@ Common issues and solutions for Effort Tracker.
 2. Check project permissions with your administrator
 3. Ensure the extension is installed for your organization
 
+### Administrator Rights Not Recognized
+
+**Symptom**: someone who should be an administrator still sees only their own records, cannot edit
+others' entries, or is blocked by Tracking Control.
+
+**Work through these in order**:
+
+1. **Wait out the cache, or reset it.** Azure DevOps does not notify us when group or team membership
+   changes, so a change takes up to the *authorization cache* window to appear (default 1 minute).
+   **Organization Settings > Effort Tracker > Settings > Reset Now** on the Authorization cache card
+   applies it instantly.
+2. **Confirm which group grants it.** Only three memberships make someone an administrator: the
+   project's **Project Administrators** group, the configured **additional-admin team**, and the
+   organization's **Project Collection Administrators** group. Nested groups inside those do count.
+3. **Cannot open Project Settings at all?** Azure DevOps controls that hub, and someone who is an
+   administrator only through the additional-admin team is not a real Project Administrator, so the
+   hub stays hidden. Their rights still apply in the work item tab and the Reports hub.
+
+> **Note**: if nobody is recognised as an administrator anywhere, Azure DevOps may be refusing the
+> extension's permission check altogether — usually a pending extension update that an Organization
+> Administrator has to approve under **Organization Settings > Extensions**.
+
 ---
 
 ## Login / Authentication Issues
 
 ### Unauthorized Error
 
-**Symptom**: "Unauthorized" error when loading the Effort tab.
+**Symptom**: "Unauthorized" error when loading the Effort Tracker tab.
 
 **Solutions**:
 
@@ -44,6 +66,23 @@ Common issues and solutions for Effort Tracker.
 **Symptom**: Errors after leaving the page open for a long time.
 
 **Solution**: Refresh the page to get a new authentication token.
+
+### API Returns "Invalid or expired token"
+
+**Symptom**: `401 {"error":"Invalid or expired token, or no access to organization"}` from the public
+API.
+
+**Cause**: the Personal Access Token was rejected — expired, revoked, scoped wrongly, or issued for a
+different organization than the one in `X-Organization`.
+
+**Solutions**:
+
+1. Confirm the PAT has not expired and covers the organization you are calling
+2. Check the `X-Organization` value matches that organization exactly
+3. Confirm the service itself is healthy with `GET /api/v1/health`, which needs no token
+
+> A message about *not reaching Azure DevOps* means the opposite situation — the token was never
+> checked because the call to Azure DevOps failed. Retry.
 
 ---
 
@@ -58,16 +97,53 @@ Common issues and solutions for Effort Tracker.
 1. **Validation error**: Check that hours > 0 and ≤ 24
 2. **License limit**: Your organization may have exceeded its user limit
 3. **Activity type missing**: Ensure activity types are configured for the project
+4. **Tracking Control**: The date may be locked — see [Period Locked](#period-locked)
+5. **Deactivated account**: A deactivated account is read-only — see
+   [Account Deactivated](#account-deactivated)
+
+### Period Locked
+
+**Symptom**: `PERIOD_LOCKED` — "this period is locked" when adding or editing an entry.
+
+**Cause**: Your project's **Tracking Control** settings block that date. One of:
+
+- the entry is older than the *Lock entries older than N days* window,
+- the date is in the future and *Prevent future-dated entries* is on,
+- the work item has been closed longer than the *Lock entries on closed work items* window.
+
+**Solutions**:
+
+1. Log the time within the allowed window
+2. Ask a Project Administrator to log it for you — administrators bypass all locks
+3. Ask a Project Administrator to relax the setting in **Project Settings > Effort Tracker > Options**
+
+> The date field does not grey out locked dates: enforcement happens on the server, so you see the
+> refusal after pressing **Add**.
+
+### Account Deactivated
+
+**Symptom**: `USER_DEACTIVATED` — "your account has been deactivated in this organization".
+
+**Cause**: An administrator deactivated the account to free a licensed seat. It becomes read-only:
+existing entries remain and still appear in reports, but nothing new can be added or edited.
+
+**Solution**: ask an administrator to reactivate you in **Project Settings > Effort Tracker > Users**
+or **Organization Settings > Effort Tracker > License Management**. Reactivation needs a free seat.
+
+> Stopping a running timer still works while deactivated, so time you had already started tracking is
+> not lost.
 
 ### License Limit Reached
 
-**Symptom**: "License limit reached" error.
+**Symptom**: "License limit reached" error, or a reactivation that reports the organization is at
+capacity.
 
 **Solutions**:
 
 1. **Check user count**: Go to Organization Settings > Effort Tracker
-2. **Buy or update seats**: Use the seat controls in the License Management tab
-3. **Contact admin**: Ask your org admin about upgrading
+2. **Free a seat**: Deactivate a user who no longer needs one — their history is kept
+3. **Buy or update seats**: Use the seat controls in the License Management tab (minimum 6 seats)
+4. **Contact admin**: Ask your org admin about upgrading
 
 ### Entry Not Appearing
 
@@ -124,7 +200,7 @@ Common issues and solutions for Effort Tracker.
 
 ### Slow Loading
 
-**Symptom**: Effort tab or Reports hub takes a long time to load.
+**Symptom**: Effort Tracker tab or Reports hub takes a long time to load.
 
 **Solutions**:
 
