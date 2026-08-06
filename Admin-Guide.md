@@ -205,23 +205,50 @@ Turning it off hides the field everywhere but keeps the stored values, so re-ena
 information. A CSV that contains a `billable` column can still be imported into a project with the
 feature off — the value is ignored rather than rejected.
 
+**Billable default for new entries** (Yes / No, default Yes) sets what the Billable toggle starts on
+when someone adds a time entry — on the work item form, in Quick Add, and when starting a timer.
+
+It applies to new entries only. Editing an entry always shows the value that was saved with it, and
+changing this setting never alters entries that are already logged.
+
+Two places deliberately ignore it and keep treating a missing value as **No**: the REST API and CSV
+import. A caller that omits `billable` is not the same as a person looking at a pre-ticked box, and
+moving those would silently change what existing integrations and import files mean. To import
+billable entries, include a `billable` column.
+
 ### Additional Project Administrators
 
-Nominate one Azure DevOps **team** whose members gain Effort Tracker administrator rights for this
-project: seeing all records, editing others' entries, and bypassing Tracking Control.
+Nominate one Azure DevOps **permission group** whose members gain Effort Tracker administrator rights
+for this project: seeing all records, editing others' entries, and bypassing Tracking Control.
 
 1. Go to the **Options** tab
-2. Pick a team under **Admin team**
+2. Pick a group under **Admin permission group**
 3. The setting saves immediately, and takes effect on the next request
 
-Two things to know:
+The list mirrors what you see under **Project Settings > Permissions**: the project's permission
+groups, any Entra ID groups added to the project, and its **teams** — a team is a group in Azure
+DevOps, so teams are selectable here exactly as before.
 
+Each entry shows its qualified name, such as `[MyProject]\Release Leads`, because groups in
+different scopes can share a display name and picking the wrong one grants rights that look right
+and are not.
+
+Things to know:
+
+- **Membership is followed through nested groups.** An Entra ID group inside the group you pick
+  counts, so pointing at an existing access group generally does what you expect.
+- **Choose deliberately.** Broad groups are offered too. Selecting Contributors, for example, makes
+  every contributor an Effort Tracker administrator, and Project Valid Users is everyone with any
+  access at all.
 - **Add people through the Azure DevOps people picker.** An address typed by hand that Azure DevOps
   cannot match to an existing account stays a pending invitation, and a pending invitation is **not**
-  a member — those people will not be treated as administrators even though the team lists them.
+  a member — those people will not be treated as administrators even though the group lists them.
 - **Azure DevOps decides who can open Project Settings.** Someone who is an administrator only
-  through this team is not a real Project Administrator, so they will not see the Project Settings
+  through this group is not a real Project Administrator, so they will not see the Project Settings
   hub. Their Effort Tracker rights still apply everywhere else.
+
+> **Projects configured before permission groups were supported** keep working on the team they
+> already had, even though the picker shows **None**. Selecting a permission group replaces it.
 
 Changing which team is configured takes effect immediately. Changing *who is in* that team happens
 inside Azure DevOps, which does not notify us — see
