@@ -100,8 +100,9 @@ Or work from the **Details** tab: press **Start** to run a live timer and **Stop
 Project Administrators can tighten things up under **Project Settings > Effort Tracker > Options**:
 
 - **Data Visibility** — non-admins see only their own entries
-- **Billable** — add a billable flag to entries, filters and exports
-- **Additional Project Administrators** — give an Azure DevOps team administrator rights
+- **Billable** — add a billable flag to entries, filters and exports, and set what it defaults to on
+  a new entry
+- **Additional Project Administrators** — give an Azure DevOps permission group (or team) administrator rights
 - **Tracking Control** — lock old dates, future dates, entries on closed work items, and auto-close
   forgotten timers
 
