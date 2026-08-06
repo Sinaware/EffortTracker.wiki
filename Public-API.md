@@ -43,8 +43,14 @@ All requests require an Azure DevOps Personal Access Token (PAT) and organizatio
 
 1. Go to `https://dev.azure.com/{your-org}/_usersSettings/tokens`
 2. Click **New Token**
-3. Select scopes: **Work Items (Read)** minimum
+3. Select scopes:
+   - **Work Items (Read)** — minimum, to read effort data
+   - **Identity (Read)** — needed for us to see that you are an Organization or Project
+     Administrator. Without it we cannot check your group membership, so every response falls back to
+     your own entries and reports `reason: graph-access-denied`.
 4. Copy the generated token
+
+<a id="who-sees-what"></a>
 
 ### Who sees what
 
@@ -53,7 +59,7 @@ same visibility rules as the extension:
 
 | Request | Sees everything | Everyone else sees |
 |---------|-----------------|--------------------|
-| With project context — an `X-Project` header, or exactly one project in `projects` | Project Administrators (including the additional-admin team) and Organization Administrators, subject to the project's data-visibility setting | their own entries |
+| With project context — an `X-Project` header, or exactly one project in `projects` | Project Administrators (including the additional-admin group) and Organization Administrators, subject to the project's data-visibility setting | their own entries |
 | Without project context (organization-wide) | Organization Administrators | their own entries |
 
 Note that a Project Administrator is limited to their own entries on an organization-wide request —
@@ -105,14 +111,39 @@ All responses follow a standard envelope:
     "totalPages": 5
   },
   "meta": {
-    "requestedAt": "2026-05-08T12:00:00Z"
+    "requestedAt": "2026-05-08T12:00:00Z",
+    "scope": "own-records",
+    "reason": "not-org-admin"
   }
 }
 ```
 
 - `data` — The response payload
 - `pagination` — Present on paginated endpoints
-- `meta` — Request metadata
+- `meta` — Request metadata, including how much of the organization the response covers
+
+### How much of the organization a response covers
+
+Every response reports its own scope, so a narrowed result is never mistaken for a complete one that
+happens to be short. The values appear both in `meta` and as headers — the headers are the only place
+a CSV export can carry them.
+
+| Header | `meta` field | Values |
+|--------|--------------|--------|
+| `X-EffortTracker-Scope` | `scope` | `organization`, `own-records` |
+| `X-EffortTracker-Scope-Reason` | `reason` | see below |
+
+| `reason` | Meaning | What to do |
+|----------|---------|------------|
+| `org-admin` | You are an Organization Administrator; the response covers the whole organization | Nothing |
+| `project-visibility-allows-all` | You named a project and its settings let you read every user's entries | Nothing |
+| `not-org-admin` | Your token is fine, but you are not an Organization Administrator, so an organization-wide request returns only your own entries | Name a single project you administer, or ask an Organization Administrator to run it |
+| `project-restricts-data-to-own-user` | The named project is configured to restrict users to their own entries | Ask a Project Administrator about the project's data-visibility setting |
+| `graph-access-denied` | **Your token cannot read Azure DevOps Graph**, so we could not establish whether you are an administrator, and fell back to your own entries | Reissue your PAT with **Identity (Read)** scope — see [Getting a PAT](#getting-a-pat) |
+| `admin-status-undetermined` | The administrator check failed temporarily | Retry; if it persists, contact support |
+
+`graph-access-denied` and `not-org-admin` narrow a response identically, which is why the reason
+exists: the first is fixed by reissuing your token, and the second is not a fault at all.
 
 ## Endpoints
 
@@ -156,6 +187,7 @@ curl -H "Authorization: Bearer YOUR_PAT" \
       "organizationName": "myorg",
       "areaPath": "MyProject\\Backend",
       "createdAt": "2026-05-01T10:30:00Z",
+      "updatedAt": "2026-05-03T08:15:00Z",
       "billable": true
     }
   ],
@@ -202,8 +234,12 @@ All filter fields are optional. Only include the ones you need.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `dateFrom` | string | Start date (YYYY-MM-DD) |
-| `dateTo` | string | End date (YYYY-MM-DD) |
+| `dateFrom` | string | Start date (YYYY-MM-DD), inclusive. Filters on the day the work happened |
+| `dateTo` | string | End date (YYYY-MM-DD), inclusive. Filters on the day the work happened |
+| `createdFrom` | string | Entries created at or after this ISO-8601 instant |
+| `createdTo` | string | Entries created strictly before this ISO-8601 instant |
+| `updatedFrom` | string | Entries created **or last edited** at or after this ISO-8601 instant. See [Incremental syncs](#incremental-syncs) |
+| `updatedTo` | string | Entries created or last edited strictly before this ISO-8601 instant |
 | `usernames` | string[] | Filter by display names. Display names are not unique — prefer `userIds` when you need one specific person |
 | `userIds` | string[] | Filter by Azure DevOps user id |
 | `areas` | string[] | Filter by area paths |
@@ -215,7 +251,7 @@ All filter fields are optional. Only include the ones you need.
 | `billable` | boolean | Omit for all, `true` for billable only, `false` for non-billable only |
 | `page` | integer | Page number (default: 1) |
 | `pageSize` | integer | Results per page (default: 50, max: 500) |
-| `sortBy` | string | Sort field: date, hours, activityType, userDisplayName, projectName, areaPath |
+| `sortBy` | string | Sort field: date, hours, activityType, userDisplayName, projectName, areaPath, createdAt, updatedAt |
 | `sortDesc` | boolean | Sort descending (default: true) |
 
 **Example:**
@@ -240,8 +276,12 @@ Export effort logs as CSV or JSON. Rate limited to 10 requests per hour.
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `format` | string | No | `csv` or `json` (default: json) |
-| `dateFrom` | string | No | Start date (YYYY-MM-DD) |
-| `dateTo` | string | No | End date (YYYY-MM-DD) |
+| `dateFrom` | string | No | Start date (YYYY-MM-DD), inclusive |
+| `dateTo` | string | No | End date (YYYY-MM-DD), inclusive |
+| `createdFrom` | string | No | Entries created at or after this ISO-8601 instant |
+| `createdTo` | string | No | Entries created strictly before this ISO-8601 instant |
+| `updatedFrom` | string | No | Entries created or last edited at or after this ISO-8601 instant |
+| `updatedTo` | string | No | Entries created or last edited strictly before this ISO-8601 instant |
 | `usernames` | string | No | Comma-separated usernames |
 | `areas` | string | No | Comma-separated area paths |
 | `activityTypes` | string | No | Comma-separated activity types |
@@ -271,11 +311,71 @@ curl -H "Authorization: Bearer YOUR_PAT" \
 **CSV Output Columns:**
 
 ```
-Id, WorkItemId, Date, Hours, ActivityType, Notes, UserId, UserDisplayName, ProjectName, AreaPath, CreatedAt, Billable
+Id, WorkItemId, Date, Hours, ActivityType, Notes, UserId, UserDisplayName, ProjectName, AreaPath, CreatedAt, Billable, UpdatedAt
 ```
+
+`UpdatedAt` is appended after `Billable` rather than placed beside `CreatedAt`, so every column
+that was already there keeps its position.
 
 The JSON form of the export returns the same fields as the other endpoints, including
 `organizationName`.
+
+---
+
+## Incremental syncs
+
+For Power BI, Fabric, ADF, Power Automate or any warehouse load that pulls "what changed since my
+last run", filter on `updatedFrom` — not on `dateFrom`.
+
+`date` is the day the work happened, chosen by the person logging it. `updatedAt` is when the row
+was written. They move independently: someone can log time today for a date last month, or correct
+an entry from six weeks ago. A sync that walks forward over `date` never sees either of those, and
+nothing about the response indicates it missed them.
+
+Every entry carries both `createdAt` and `updatedAt`. `updatedAt` moves on edits as well as
+creates, so it is the one to keep as your watermark.
+
+**The pattern:**
+
+```json
+{
+  "updatedFrom": "2026-08-06T09:00:00Z",
+  "sortBy": "updatedAt",
+  "sortDesc": false,
+  "pageSize": 500
+}
+```
+
+Store the highest `updatedAt` you received and send it as the next run's `updatedFrom`.
+
+- **Ranges are half-open** — `from` is included, `to` is excluded. One run's `updatedTo` can be the
+  next run's `updatedFrom` with no row dropped or counted twice. (Note this differs from
+  `dateFrom`/`dateTo`, which include both ends, because a calendar day has a last moment and an
+  instant does not.)
+- **Timestamps are UTC.** A value with an offset is converted; one without is read as UTC. A bare
+  date such as `2026-08-01` means midnight UTC.
+- **Overlap your window by a few minutes** (`updatedFrom` = last watermark minus 5 minutes) and key
+  your load on `id`. Rows are upserts, so re-reading one is harmless.
+- **Sort ascending by `updatedAt` when paging.** Paging is by offset, so rows written mid-pull
+  append to the end of an ascending result instead of shifting earlier rows across page boundaries.
+- **Use the export endpoint for the first backfill.** It is unpaged, so a 100k-row history is one
+  request rather than 200 — which matters against the 250 requests/hour standard limit.
+
+### Deletions are not reported
+
+An incremental pull returns entries that were created or edited. It cannot tell you that an entry
+was **deleted**, because deleted rows are removed outright and leave nothing behind to return.
+
+A warehouse loaded only from `updatedFrom` will therefore keep entries that no longer exist in
+Effort Tracker, and its totals will drift upward over time. Nothing in the response indicates this.
+
+Until a change feed exists, reconcile periodically: on a schedule (weekly is usually enough), pull
+the full set of `id`s for a trailing window with the export endpoint and delete from your copy any
+`id` that is no longer present.
+
+One more thing to expect: if we ever run a bulk data migration, it rewrites rows and moves their
+`updatedAt`. Your next incremental run then returns rows whose content has not changed. Harmless
+for an id-keyed upsert, but worth knowing before the row count in a run surprises you.
 
 ---
 
