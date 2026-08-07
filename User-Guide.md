@@ -9,8 +9,6 @@ The Effort Tracker tab is available on all work item types (User Stories, Tasks,
 1. Open any work item in Azure Boards
 2. Click the **Effort Tracker** tab in the work item form
 
-![Work Item Effort Tab](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/workitem-tab.png)
-
 ## Logging Effort
 
 ### The Effort Form
@@ -87,8 +85,6 @@ To delete an effort entry:
 The **Quick Timer** is a small control that sits directly on the work item form and shows the hours
 logged so far, so you can track time without opening the Effort Tracker tab.
 
-![Quick Add and Timer](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/quick-add.png)
-
 > **Do not see it?** It is optional, and it is not on any work item form until an administrator adds
 > it — nothing is wrong with your installation. Ask an Organization Administrator to place it, see
 > [Org Admin Guide - Adding the Quick Timer](Org-Admin-Guide#adding-the-quick-timer-to-work-item-forms).
@@ -126,8 +122,6 @@ If **Stop** reports a genuine failure, the timer really is still running: press 
 
 The **Summary** view on the Effort Tracker tab answers "where did the time go?" for a work item and
 everything beneath it:
-
-![Summary View](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/summary-tab.png)
 
 - the rollup total for the item and all of its children,
 - a breakdown per work item, so you can see which child consumed the effort,
