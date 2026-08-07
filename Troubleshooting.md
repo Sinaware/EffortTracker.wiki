@@ -15,6 +15,26 @@ Common issues and solutions for Effort Tracker.
 3. **Wait for propagation**: New installations may take a few minutes to propagate
 4. **Clear browser cache**: Clear cache and cookies, then refresh
 
+### Quick Timer Not Visible on Work Items
+
+**Symptom**: the Start / Stop / Add control is not on the work item form. Teams upgrading from 1.3.0
+or earlier see it disappear, because it used to be added to every work item type automatically.
+
+**Cause**: as of **1.4.0** the Quick Timer is an optional custom control. It is not on any form until
+an administrator places it — that is what makes it free for organizations that do not want it. This
+is expected behaviour, not a failed installation.
+
+**Solutions**:
+
+1. Have an Organization Administrator add it: **Organization Settings > Process** > an **inherited**
+   process > work item type > **Layout > Add custom control** > **Effort Tracker**. Repeat per work
+   item type. See [Org Admin Guide](Org-Admin-Guide#adding-the-quick-timer-to-work-item-forms)
+2. **Using a built-in process?** Azure DevOps locks Agile, Scrum, Basic and CMMI, so the control
+   cannot be added to them. Create an inherited copy of the process, switch the project to it, then
+   add the control
+3. **No time is lost in the meantime.** The **Effort Tracker** tab is unaffected and needs no setup —
+   entries can be added and timers started and stopped there exactly as before
+
 ### Permission Denied
 
 **Symptom**: "You don't have permission" error when accessing the extension.
@@ -37,10 +57,10 @@ others' entries, or is blocked by Tracking Control.
    **Organization Settings > Effort Tracker > Settings > Reset Now** on the Authorization cache card
    applies it instantly.
 2. **Confirm which group grants it.** Only three memberships make someone an administrator: the
-   project's **Project Administrators** group, the configured **additional-admin team**, and the
+   project's **Project Administrators** group, the configured **additional-admin group**, and the
    organization's **Project Collection Administrators** group. Nested groups inside those do count.
 3. **Cannot open Project Settings at all?** Azure DevOps controls that hub, and someone who is an
-   administrator only through the additional-admin team is not a real Project Administrator, so the
+   administrator only through the additional-admin group is not a real Project Administrator, so the
    hub stays hidden. Their rights still apply in the work item tab and the Reports hub.
 
 > **Note**: if nobody is recognised as an administrator anywhere, Azure DevOps may be refusing the
