@@ -64,7 +64,7 @@ After installation, you'll have access to these hubs under **Boards**:
 | Hub | Location | Purpose |
 |-----|----------|---------|
 | Effort Tracker | Work Item Form Tab | Log and view effort on individual work items, with a Summary rollup |
-| Quick Add & Timer | Work Item Details Tab | Start/stop a live timer or add an entry inline |
+| Quick Timer (optional) | Work Item Form | Start/stop a live timer or add an entry inline. Not present until an administrator adds it under Process > Layout |
 | Reports | Boards > Effort Reports | Query, pivot and export effort data |
 | Settings | Project Settings > Effort Tracker | Activity types, visibility, billable, additional administrators, Tracking Control |
 | Organization Settings | Organization Settings > Effort Tracker | Licence, seats, org-wide data, cache settings |
@@ -93,7 +93,12 @@ See [Admin Guide - Activity Types](Admin-Guide#activity-types) for details.
    - **Billable**: Only shown if the project has the field enabled
 4. Click **Add**
 
-Or work from the **Details** tab: press **Start** to run a live timer and **Stop** when you are done.
+The **Effort Tracker** tab is always available and needs no setup.
+
+If your organization has placed the optional **Quick Timer** control on the form, you can also work
+without leaving it: press **Start** to run a live timer and **Stop** when you are done. See
+[Org Admin Guide - Adding the Quick Timer](Org-Admin-Guide#adding-the-quick-timer-to-work-item-forms)
+for how to put it there.
 
 ### 3. Decide What to Restrict (Optional)
 
@@ -105,6 +110,11 @@ Project Administrators can tighten things up under **Project Settings > Effort T
 - **Additional Project Administrators** — give an Azure DevOps permission group (or team) administrator rights
 - **Tracking Control** — lock old dates, future dates, entries on closed work items, and auto-close
   forgotten timers
+- **Performance** — how long the extension reuses settings and activity types before re-reading them
+
+The **Quick Timer** is not configured here. It is placed on the work item form itself, under
+*Organization Settings > Process > Layout* — being placed is what enables it. See
+[Org Admin Guide - Adding the Quick Timer](Org-Admin-Guide#adding-the-quick-timer-to-work-item-forms).
 
 See [Admin Guide - Options](Admin-Guide#options-tab).
 
