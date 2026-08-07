@@ -5,7 +5,7 @@ Welcome to the Effort Tracker documentation! Effort Tracker is a comprehensive t
 ## Features
 
 - **📝 Effort Logging** - Log time on work items with activity types, notes and an optional billable flag
-- **⏱️ Live Timers & Quick Add** - Start/stop a timer from the work item Details tab; forgotten timers auto-close
+- **⏱️ Live Timers & Quick Add** - Start/stop a timer from the Effort Tracker tab, or from the optional Quick Timer control placed on the work item form; forgotten timers auto-close
 - **🧮 Summary View** - Hours rolled up across a work item and its children, by member and by activity
 - **📊 Reports Hub** - Query, pivot, filter and export effort data across projects
 - **⚙️ Activity Types** - Customize activity categories per project
