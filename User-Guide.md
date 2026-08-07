@@ -9,6 +9,8 @@ The Effort Tracker tab is available on all work item types (User Stories, Tasks,
 1. Open any work item in Azure Boards
 2. Click the **Effort Tracker** tab in the work item form
 
+![Work Item Effort Tab](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/workitem-tab.png)
+
 ## Logging Effort
 
 ### The Effort Form
@@ -82,21 +84,50 @@ To delete an effort entry:
 
 ## Live Timers and Quick Add
 
-The **Details** tab of any work item carries an Effort Tracker panel showing the hours logged so far.
+The **Quick Timer** is a small control that sits directly on the work item form and shows the hours
+logged so far, so you can track time without opening the Effort Tracker tab.
 
-1. Click **Start** to run a live timer. The button becomes **Stop** with the elapsed time.
-2. Click **Stop** to log the elapsed time as an entry.
-3. Or click **+ Add** to record an entry without timing it.
+![Quick Add and Timer](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/quick-add.png)
+
+> **Do not see it?** It is optional, and it is not on any work item form until an administrator adds
+> it — nothing is wrong with your installation. Ask an Organization Administrator to place it, see
+> [Org Admin Guide - Adding the Quick Timer](Org-Admin-Guide#adding-the-quick-timer-to-work-item-forms).
+> Everything below can also be done from the **Effort Tracker** tab, which is always available and
+> needs no setup.
+
+1. Click **Start**, choose an **Activity** (required), optionally add a comment, and confirm with
+   **Start**. The button becomes **Stop** with the elapsed time counting up.
+2. Click **Stop** to log the elapsed time as an entry automatically.
+3. Or click **Add** to record an entry without timing it.
 
 Only one timer runs per person per work item. If you forget to stop one, it is closed automatically
 after the number of hours your Project Administrator configured, and the entry is annotated
 `Auto-closed by system`. Stopping a timer always works, even if your account was deactivated in the
 meantime — so you never lose tracked time.
 
+A work item that has never been saved has no id yet, so the control says so rather than letting
+**Start** or **Add** fail. Save the work item first.
+
+### When the same work item is open twice
+
+The timer belongs to you and the work item, not to the window you started it in — so two copies of
+the control on one form, or the same item open in another browser tab, are looking at one timer.
+They keep up with each other:
+
+- Pressing **Start** where a timer is already running shows **Stop** and adopts the running timer,
+  rather than reporting a conflict.
+- Pressing **Stop** on a timer that was already stopped elsewhere — by another tab, or by an
+  administrator — clears that copy and refreshes the total, instead of leaving a **Stop** button
+  that can never succeed.
+
+If **Stop** reports a genuine failure, the timer really is still running: press it again.
+
 ## Summary View
 
 The **Summary** view on the Effort Tracker tab answers "where did the time go?" for a work item and
 everything beneath it:
+
+![Summary View](https://raw.githubusercontent.com/Sinaware/EffortTracker/main/extension/images/summary-tab.png)
 
 - the rollup total for the item and all of its children,
 - a breakdown per work item, so you can see which child consumed the effort,
@@ -111,6 +142,10 @@ restricts data visibility to your own records, the summary reflects only what yo
 If your Project Administrator enabled it, each entry carries a **Billable** checkbox. Billable then
 also becomes a filter in the Reports hub and a column in exports. Projects without the feature never
 see it, and importing a file that has the column into such a project simply ignores the value.
+
+Whether the checkbox starts ticked for a new entry is a project setting, so it may differ between
+projects. You can always change it before saving. Editing an existing entry shows the value that was
+saved with it.
 
 ## Understanding Activity Types
 
