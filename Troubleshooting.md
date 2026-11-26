@@ -15,6 +15,11 @@ Common issues and solutions for Effort Tracker.
 3. **Wait for propagation**: New installations may take a few minutes to propagate
 4. **Clear browser cache**: Clear cache and cookies, then refresh
 
+### Azure DevOps Server
+
+Effort Tracker is for Azure DevOps Services (cloud) only. The Marketplace doesn't offer it for Azure DevOps Server, and
+an older install on a server can't sign in.
+
 ### Quick Timer Not Visible on Work Items
 
 **Symptom**: the Start / Stop / Add control is not on the work item form. Teams upgrading from 1.3.0
@@ -139,6 +144,13 @@ different organization than the one in `X-Organization`.
 
 > The date field does not grey out locked dates: enforcement happens on the server, so you see the
 > refusal after pressing **Add**.
+
+### Week Submitted or Approved
+
+**Symptom**: Adding or changing effort is refused because the week (or month) is submitted or approved.
+
+**Solution**: A submitted period is locked while it waits: **Withdraw** it in My Effort Records to change it. An approved
+period stays locked, for administrators too; an approver can **Reopen** it in Effort Approvals. See [Approvals](Approvals).
 
 ### Account Deactivated
 

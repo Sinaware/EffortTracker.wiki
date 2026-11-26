@@ -28,10 +28,13 @@ The Reports hub consists of three main sections:
 | Area Path | Filter by area path |
 | Notes | Substring search within entry notes |
 | Billable | All, billable only, or non-billable only. Only shown when the project enables the field |
+| Approval | All, approved or not approved. Only shown where approval of effort is on (see [Approvals](Approvals)) |
+
+Reports opens on the last 30 days; **Clear** shows every date.
 
 > **What you can see**: if your Project Administrator enabled *Restrict data visibility to own
 > records*, the Reports hub returns only your own entries and says so above the results. Project and
-> Organization Administrators, and members of the additional-admin team, always see everything.
+> Organization Administrators, and members of the additional-admin group, always see everything.
 
 ### Using Filters
 
@@ -96,14 +99,14 @@ Above the results, you'll see summary statistics:
 
 ## Pivot View
 
-The Pivot View displays effort data in a timesheet-style format, making it easy to see time distribution across your team.
+The Pivot View lays effort out as a grid of days or weeks, making it easy to see how time is spread across your team.
 
 ### Switching Views
 
 Toggle between views using the buttons above the results:
 
 - **List View** - Traditional table with one row per effort entry
-- **Pivot View** - Timesheet grid grouped by User → Area → Activity Type
+- **Pivot View** - A grid of days or weeks, grouped by User → Area → Activity Type
 
 ### Weekly vs Monthly
 
@@ -163,6 +166,46 @@ All filters (Users, Activity Types, Areas, Projects) apply to the Pivot View. Us
 3. See how time is distributed across team and areas
 
 ---
+
+## Charts View
+
+**Charts** shows the filtered effort as bars, grouped by person, activity type, work item or area. Each bar is split by
+activity type, a ring shows each type's share, and a table lists the groups with their entries, hours and the work item
+they spent most time on.
+
+![Reports: charts](images/charts.webp)
+
+## Saved Views
+
+**Save view** keeps the filters, the dates, the view and the grouping as they are now.
+
+- A view is **private** unless you tick **Share with everyone in this project**. Others can apply a shared view; only
+  its owner or an administrator changes or deletes it.
+- **Dates** are either the dates set now, or relative ones such as *This month*, which move with today.
+- Pick a view from the **View** list to apply it. **Save view** on a selected view updates it, or saves it as a new one.
+  **Default view** puts Reports back as it first opens.
+
+![Saving a view](images/saved-views.webp)
+
+## Bulk Change
+
+In the **List View**, tick the records to change, up to 100 at a time. Members get boxes on their own records only,
+administrators on everyone's.
+
+- **Change**: activity type, notes (added to, replaced or cleared), date, hours, or billable.
+- **Move to work item**: move the records to another work item, found by its ID.
+- **Delete**: confirmed by typing the number of records.
+
+First comes a **check** of every record. What can't change, a submitted or approved week, a locked date or a closed work
+item, is listed, and nothing changes until you take those out or go back. Then every record changes, or none.
+
+![Bulk change](images/bulk-change.webp)
+
+![The check before anything changes](images/bulk-check.webp)
+
+## Budgets View
+
+**Budgets** compares the effort with Azure DevOps' Original Estimate, item by item: see [Budgets](Budgets).
 
 ## Exporting Data
 

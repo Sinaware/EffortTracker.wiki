@@ -8,13 +8,14 @@ Navigate to **Organization Settings** > **Effort Tracker** (under Extensions sec
 
 ## Org Admin Interface Overview
 
-The organization admin interface has five tabs:
+The organization admin interface has six tabs:
 
 1. **Import / Export** - Organization-wide data operations
 2. **Purge Data** - Delete records across projects
 3. **License Management** - Subscription and user management
 4. **Settings** - Cache windows for administrator checks and Azure DevOps identifiers
-5. **About** - Version and support links
+5. **Power BI** - The OData feed for Power BI, Excel and Fabric
+6. **About** - Version and support links
 
 ---
 
@@ -212,6 +213,30 @@ too slow.
 > [Admin Guide - Additional Project Administrators](Admin-Guide#additional-project-administrators).
 
 ---
+
+### Adding the Quick Timer to work item forms
+
+The Quick Timer is an optional **custom control**. It is not on any work item form until an
+administrator puts it there, which is why an organization that does not want it pays nothing for it
+— no panel, no empty header, and no requests.
+
+1. **Organization Settings > Process**
+2. Pick an **inherited** process. Azure DevOps locks the built-in Agile, Scrum, Basic and CMMI
+   processes, so if the project uses one of those, create an inherited copy first and switch the
+   project to it
+3. Choose a work item type — Task, Bug, User Story, whatever your teams log time against
+4. **Layout > Add custom control**, choose **Effort Tracker**, and place it in the column you want
+5. Repeat for each work item type that should have it
+
+Removing it is the same path in reverse, and it takes effect for every project using that process.
+
+> The **Effort Tracker tab** on the work item needs none of this — it is always available, and time
+> can be logged, started and stopped there whether or not the control is placed.
+
+## Power BI
+
+The **Power BI** tab shows the organization's OData feed address, how to sign in and the Power BI steps: see
+[Power BI, Excel and Fabric](Power-BI).
 
 ## License Enforcement
 

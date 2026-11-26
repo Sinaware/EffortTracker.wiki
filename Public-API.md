@@ -322,6 +322,35 @@ The JSON form of the export returns the same fields as the other endpoints, incl
 
 ---
 
+## Power BI, Excel and Fabric (OData feed)
+
+Power BI, Excel and Fabric read effort records with their built-in **OData feed** connector, at:
+
+```
+https://efforttrackerapi.sinaware.com/api/odata/v1/{organization}
+```
+
+Organization Administrators see the whole organization through it, and everyone else their own records, as with the
+REST API without `X-Project`. For one project, add `/projects/{project}`: the feed then shows what Reports shows that
+person in that project.
+
+**Sign in** with Basic: any user name, and a personal access token as the password, with the scopes in
+[Getting a PAT](#getting-a-pat). The organization is in the address because these tools cannot send `X-Organization`
+on a scheduled refresh.
+
+**What it answers.** Anything else is refused with a 400 that says what, never quietly ignored.
+- One table, `EffortRecords`: Id, Date, Hours, WorkItemId, ActivityType, Notes, UserId, UserName, ProjectName,
+  AreaPath, Billable, CreatedAt, UpdatedAt.
+- `$filter` with `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `not`, parentheses, `contains`, `startswith`,
+  `endswith`, `tolower` and `toupper`.
+- `$select`, `$orderby`, `$top`, `$skip`, `$count`, and `/EffortRecords/$count`.
+- Pages of 5,000 records, each with an `@odata.nextLink` to the next.
+
+**Incremental refresh:** filter Date between RangeStart and RangeEnd (with `Date.From`). The date range narrows what
+the feed reads, so refreshing recent days stays quick. A deleted record drops out when its days are refreshed.
+
+**Limits:** the [rate limits](#rate-limits) of the REST API, counted together with the same token's REST calls.
+
 ## Incremental syncs
 
 For Power BI, Fabric, ADF, Power Automate or any warehouse load that pulls "what changed since my

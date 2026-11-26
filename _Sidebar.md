@@ -6,7 +6,13 @@
 
 ### User Guides
 - [User Guide](User-Guide)
+- [My Effort Records](My-Effort-Records)
+- [Approvals](Approvals)
 - [Reports Guide](Reports-Guide)
+- [Budgets](Budgets)
+- [Sprint View](Sprint-View)
+- [Dashboard Widgets](Dashboard-Widgets)
+- [Power BI, Excel and Fabric](Power-BI)
 
 ### Administration
 - [Admin Guide](Admin-Guide)
@@ -16,6 +22,7 @@
 ### Reference
 - [Public API](Public-API)
 - [Troubleshooting](Troubleshooting)
+- [Changelog](Changelog)
 
 ---
 

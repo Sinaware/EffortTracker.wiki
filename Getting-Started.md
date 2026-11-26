@@ -4,7 +4,7 @@ This guide will help you install and configure Effort Tracker for your Azure Dev
 
 ## Prerequisites
 
-- Azure DevOps Services (cloud) or Azure DevOps Server 2019+
+- Azure DevOps Services (cloud). Azure DevOps Server isn't supported.
 - Organization administrator access for installation
 - Project Collection Administrator or Project Administrator role
 
@@ -65,9 +65,13 @@ After installation, you'll have access to these hubs under **Boards**:
 |-----|----------|---------|
 | Effort Tracker | Work Item Form Tab | Log and view effort on individual work items, with a Summary rollup |
 | Quick Timer (optional) | Work Item Form | Start/stop a live timer or add an entry inline. Not present until an administrator adds it under Process > Layout |
-| Reports | Boards > Effort Reports | Query, pivot and export effort data |
-| Settings | Project Settings > Effort Tracker | Activity types, visibility, billable, additional administrators, Tracking Control |
-| Organization Settings | Organization Settings > Effort Tracker | Licence, seats, org-wide data, cache settings |
+| My Effort Records | Boards > My Effort Records | Your own week and month: add, change and copy effort, submit it for approval |
+| Effort Approvals | Boards > Effort Approvals | Approve or send back submitted weeks and months, where approval of effort is on |
+| Reports | Boards > Effort Reports | List, pivot, charts and budgets, with saved views, CSV download and bulk change |
+| Effort | Boards > Sprints > Effort | The sprint's capacity, effort, pace and work items |
+| Widgets | Dashboards > Edit > Add a widget | Hours this sprint, Time by person, Time by activity type and Budget |
+| Settings | Project Settings > Effort Tracker | Activity types, visibility, billable, approval of effort, additional administrators, Tracking Control |
+| Organization Settings | Organization Settings > Effort Tracker | Licence, seats, org-wide data, cache settings, the Power BI feed |
 
 ## First Steps
 

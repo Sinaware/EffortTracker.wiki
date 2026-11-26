@@ -216,6 +216,14 @@ import. A caller that omits `billable` is not the same as a person looking at a 
 moving those would silently change what existing integrations and import files mean. To import
 billable entries, include a `billable` column.
 
+### Performance
+
+**Reuse settings and activity types for (minutes)** — default 10, maximum 1440. These project
+settings and this project's activity types are read whenever someone opens a work item that has the
+Effort Tracker control on its form, but they only change when an administrator edits them here — so
+the extension reuses them for this long before asking again. Set **0** to re-fetch every time. Your
+own changes take effect immediately for you; other people pick them up within this window.
+
 ### Additional Project Administrators
 
 Nominate one Azure DevOps **permission group** whose members gain Effort Tracker administrator rights
@@ -247,8 +255,10 @@ Things to know:
   through this group is not a real Project Administrator, so they will not see the Project Settings
   hub. Their Effort Tracker rights still apply everywhere else.
 
-> **Projects configured before permission groups were supported** keep working on the team they
-> already had, even though the picker shows **None**. Selecting a permission group replaces it.
+> **Projects configured before permission groups were supported** no longer use the team they had.
+> The picker shows **None** for them and that is now the truth — nobody gains administrator rights
+> through the old setting. Pick a permission group to restore it. The team itself still appears in
+> the list, so choosing it puts things back exactly as they were.
 
 Changing which team is configured takes effect immediately. Changing *who is in* that team happens
 inside Azure DevOps, which does not notify us — see
@@ -270,6 +280,12 @@ team. Enforcement is server-side only: a non-admin sees the refusal after pressi
 before, so the date field will still offer dates the project will reject.
 
 ---
+
+### Approval of Effort
+
+**Approval of effort** is *Off* by default. Set it to *Weekly* or *Monthly* and members submit their effort for approval
+from My Effort Records; approved effort is locked. **Approvers group** chooses who approves (groups nested in it count
+too); with none, the project's administrators approve. See [Approvals](Approvals).
 
 ## Purge Data
 

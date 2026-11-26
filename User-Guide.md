@@ -131,6 +131,9 @@ everything beneath it:
 Bars are relative to the largest row, so the distribution is readable at a glance. If your project
 restricts data visibility to your own records, the summary reflects only what you are allowed to see.
 
+The Summary also has an **Estimate** card when the work item or anything under it has an Original Estimate: see
+[Budgets](Budgets).
+
 ## Billable Entries
 
 If your Project Administrator enabled it, each entry carries a **Billable** checkbox. Billable then
@@ -154,6 +157,16 @@ Activity types help categorize your work. Common examples include:
 - **Support** - Helping others, answering questions
 
 Your project administrator can customize these. See [Admin Guide - Activity Types](Admin-Guide#activity-types).
+
+## Effort on the Sprints Page
+
+Azure DevOps' Sprints page has an **Effort** tab with the sprint's capacity, effort, pace and work items: see
+[Sprint View](Sprint-View).
+
+## Your Week and Month
+
+**Boards › My Effort Records** shows your own effort as a week grid and a month calendar, and a work item's ⋯ menu on
+queries, backlogs and boards has **Add effort**: see [My Effort Records](My-Effort-Records).
 
 ## Tips and Best Practices
 
