@@ -1,6 +1,7 @@
 # Admin Guide
 
-This guide covers project-level administration for Effort Tracker, including activity type management, import/export, and data purging.
+This guide covers project-level administration for Effort Tracker: activity types, import/export, purging, users and the
+project's options (data visibility, billable, approval of effort, Tracking Control).
 
 ## User Roles & Permissions
 
@@ -13,6 +14,13 @@ This guide covers project-level administration for Effort Tracker, including act
 | └─ Edit/Delete **others'** logs | ❌ | ✅ | ✅ |
 | **Reports Hub** | | | |
 | └─ View/Query/Export reports | ✅* | ✅ | ✅ |
+| └─ Save views, share them with the project | ✅ | ✅ | ✅ |
+| └─ Bulk change (up to 100 records at once) | own records | ✅ | ✅ |
+| **My Effort Records** | | | |
+| └─ Own week and month, Add effort | ✅ | ✅ | ✅ |
+| **Effort Approvals** | | | |
+| └─ Submit own week or month | ✅ | ✅ | ✅ |
+| └─ Approve or send back | Approvers group | ✅** | ✅** |
 | **Project Admin Hub** | | | |
 | └─ Access page | ❌ | ✅ | ✅ |
 | └─ Manage Activity Types | ❌ | ✅ | ✅ |
@@ -27,6 +35,8 @@ This guide covers project-level administration for Effort Tracker, including act
 | └─ Export/Purge all org data | ❌ | ❌ | ✅ |
 
 > *\* When data visibility restriction is enabled, normal users can only see their own effort logs.*
+> *\*\* When the project has an Approvers group, its members approve; with none chosen, the project's administrators do
+> (see [Approvals](Approvals)).*
 
 ### Who is a Project Admin?
 Members of your Azure DevOps project's **Project Administrators** group, plus members of the team
@@ -39,7 +49,7 @@ Members of your Azure DevOps organization's **Project Collection Administrators*
 
 ## Accessing Project Settings
 
-Navigate to **Project Settings** > **Effort Tracker** (under Boards section).
+Navigate to **Project Settings** > **Effort Tracker Settings** (under Boards).
 
 > **Access Denied?** You must be a **Project Administrator** to access this page. Contact your project admin if you need access.
 
@@ -51,7 +61,8 @@ The admin interface has six tabs:
 2. **Import / Export** - Data migration tools
 3. **Purge Data** - Delete records
 4. **Users** - View users in this project, deactivate or reactivate them
-5. **Options** - Project-level settings: data visibility, billable, additional administrators, Tracking Control
+5. **Options** - Project-level settings: data visibility, billable, approval of effort, performance, additional
+   administrators, Tracking Control and timer auto-close
 6. **About** - Version and support links
 
 ---
@@ -311,8 +322,8 @@ Delete specific records matching criteria:
 Delete ALL effort data from the project:
 
 1. Click **Purge ALL Data**
-2. Type the project name to confirm
-3. Click **Confirm Purge**
+2. Confirm the first warning, which says how many records will be deleted
+3. Confirm the second, last-chance warning
 
 > **Warning**: This action is irreversible. Export your data first!
 
@@ -329,6 +340,8 @@ View users who have logged effort in your project:
 | Status | Active or Inactive |
 | Logs | Number of effort entries |
 | Action | Deactivate or Reactivate |
+
+More than 25 people are shown 25 to a page.
 
 ### Deactivating a User
 

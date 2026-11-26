@@ -8,11 +8,14 @@ Navigate to **Boards** > **Effort Reports** in your Azure DevOps project.
 
 ## Reports Interface Overview
 
-The Reports hub consists of three main sections:
+The Reports hub has:
 
-1. **Filter Panel** - Set query criteria
-2. **Results Grid** - View matching effort entries
-3. **Export Options** - Download data as CSV
+1. **View** - pick a saved view, or save the current filters as one (top right)
+2. **Filters** - set the query criteria, then **Query**, **Download** (CSV) or **Clear**
+3. **Results** - the records found and their total hours, shown as **List View**, **Pivot View**, **Charts** or
+   **Budgets**
+
+![Reports: the list of records](images/reports-list.webp)
 
 ## Filtering Data
 
@@ -21,16 +24,16 @@ The Reports hub consists of three main sections:
 | Filter | Description |
 |--------|-------------|
 | Date Range | Start and end dates for the query |
-| Users | Filter by one or more users |
+| User | Filter by one or more people |
 | User Type | All, active, or inactive — useful for excluding people who have left |
-| Activity Types | Filter by activity categories |
-| Work Items | Filter by specific work item IDs |
-| Area Path | Filter by area path |
+| Activity Type | Filter by activity types |
+| Work Item ID | Filter by work item IDs, comma separated |
+| Area | Filter by area path |
 | Notes | Substring search within entry notes |
 | Billable | All, billable only, or non-billable only. Only shown when the project enables the field |
 | Approval | All, approved or not approved. Only shown where approval of effort is on (see [Approvals](Approvals)) |
 
-Reports opens on the last 30 days; **Clear** shows every date.
+Reports opens on the last 30 days and waits for **Query**; **Clear** resets the filters and shows every date.
 
 > **What you can see**: if your Project Administrator enabled *Restrict data visibility to own
 > records*, the Reports hub returns only your own entries and says so above the results. Project and
@@ -39,12 +42,12 @@ Reports opens on the last 30 days; **Clear** shows every date.
 ### Using Filters
 
 1. Set your desired filter criteria
-2. Click **Run Query** to execute
-3. Results appear in the grid below
+2. Click **Query**
+3. Results appear below
 
 ### Multi-Select Filters
 
-Users, Activity Types, and Area Paths support multiple selections:
+User, Activity Type and Area support multiple selections:
 
 1. Click the dropdown
 2. Check multiple items
@@ -52,21 +55,20 @@ Users, Activity Types, and Area Paths support multiple selections:
 
 ### Clearing Filters
 
-- Click the **X** on individual filter tags
-- Or click **Clear All** to reset all filters
+- Click **Clear** to reset every filter, including the dates
 
 ## Viewing Results
 
 ### Results Grid
 
-The results grid displays matching effort entries:
+The List View shows one row per effort entry, with a tick box for [Bulk Change](#bulk-change):
 
 | Column | Description |
 |--------|-------------|
 | Work Item | ID (clickable link to work item) |
 | Date | Date of the effort entry |
 | Hours | Time logged |
-| Activity | Activity type |
+| Activity type | Activity type |
 | User | Who logged the entry |
 | Area Path | Area path of the work item |
 | Notes | Entry notes |
@@ -83,17 +85,13 @@ Click column headers to sort:
 
 Large result sets are paginated:
 
-- Shows 50 entries per page
+- Shows 25 entries per page
 - Use navigation controls at bottom
-- Total count displayed
 
 ## Summary Statistics
 
-Above the results, you'll see summary statistics:
-
-- **Total Entries**: Number of matching records
-- **Total Hours**: Sum of hours in the result set
-- **Unique Users**: Number of distinct users
+Above the results you see how many records were found and their total hours, for example "3 records found · Total:
+1:05 hours".
 
 ---
 
@@ -107,6 +105,9 @@ Toggle between views using the buttons above the results:
 
 - **List View** - Traditional table with one row per effort entry
 - **Pivot View** - A grid of days or weeks, grouped by User → Area → Activity Type
+- **Charts** and **Budgets** - see [Charts View](#charts-view) and [Budgets View](#budgets-view)
+
+![Reports: the Pivot View](images/pivot.webp)
 
 ### Weekly vs Monthly
 
@@ -145,7 +146,7 @@ The footer row shows totals for each column:
 
 ### Filters in Pivot View
 
-All filters (Users, Activity Types, Areas, Projects) apply to the Pivot View. Use filters to focus on specific team members or activity types.
+All filters (User, Activity Type, Area and the others) apply to the Pivot View. Use filters to focus on specific team members or activity types.
 
 ### Example Use Cases
 
@@ -211,8 +212,8 @@ item, is listed, and nothing changes until you take those out or go back. Then e
 
 ### Export to CSV
 
-1. Run your query with desired filters
-2. Click **Export CSV**
+1. Set the filters you want
+2. Click **Download**
 3. A CSV file downloads with all matching entries
 
 ### Export Format
@@ -221,19 +222,20 @@ The exported CSV includes all columns with hours in H:MM format:
 
 ```csv
 Id,WorkItemId,Date,Hours,ActivityType,Notes,UserId,UserDisplayName,ProjectName,OrganizationName,AreaPath,CreatedAt
-abc123,123,2025-01-15,4:30,Development,Fixed auth bug,user@company.com,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
+abc123,123,2025-01-15,4:30,Development,Fixed auth bug,a1b2c3d4-...,John Doe,MyProject,MyOrg,MyProject\Web,2025-01-15T10:30:00Z
 ```
 
 > **Note**: Hours are exported in H:MM format (e.g., 1:30 = 1h 30m) for consistency with the UI display.
 
 > **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
+> A **Billable** column is added when the project enables the field, and an **Approval** column where approval of effort is on.
 
 ### Export All Data
 
 To export all effort data without filters:
 
-1. Clear all filters
-2. Click **Export CSV**
+1. Click **Clear**
+2. Click **Download**
 3. All entries for the project will be exported
 
 > **Note**: Large exports may take a few moments to generate.
@@ -242,29 +244,29 @@ To export all effort data without filters:
 
 ### This Week's Effort
 
-1. Set **Start Date** to Monday of current week
-2. Set **End Date** to today
-3. Run query
+1. Set the **Date Range** from Monday of this week to today
+2. Click **Query**
 
 ### My Effort This Month
 
-1. Set **Start Date** to first of month
-2. Set **End Date** to today
-3. Select yourself in **Users** filter
-4. Run query
+1. Set the **Date Range** from the first of the month to today
+2. Select yourself in **User**
+3. Click **Query**
+
+Or open **My Effort Records** and switch to **Month**: see [My Effort Records](My-Effort-Records).
 
 ### Development Effort by Team
 
-1. Select "Development" in **Activity Types**
-2. Select team members in **Users**
-3. Set date range
-4. Run query
+1. Select "Development" in **Activity Type**
+2. Select team members in **User**
+3. Set the **Date Range**
+4. Click **Query**
 
 ### Specific Work Item History
 
-1. Enter work item ID in **Work Items** filter
-2. Clear other filters
-3. Run query to see all effort logged on that item
+1. Click **Clear**
+2. Enter the work item ID in **Work Item ID**
+3. Click **Query** to see all effort logged on that item
 
 ## Next Steps
 

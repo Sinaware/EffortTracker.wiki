@@ -9,6 +9,10 @@ The Effort Tracker tab is available on all work item types (User Stories, Tasks,
 1. Open any work item in Azure Boards
 2. Click the **Effort Tracker** tab in the work item form
 
+The tab has two views: **Effort Log**, where you add and see entries, and **Summary**.
+
+![The Effort Tracker tab on a work item](images/effort-tab.webp)
+
 ## Logging Effort
 
 ### The Effort Form
@@ -19,15 +23,15 @@ The effort logging form contains the following fields:
 |-------|----------|-------------|
 | Date | Yes | The date when the work was performed |
 | Hours | Yes | Time spent in H:MM format (e.g., 1:30 for 1h 30m) |
-| Activity Type | Yes | Category of work (Development, Testing, etc.) |
-| Notes | No | Optional description of work performed |
+| Type | Yes | The activity type: the kind of work (Development, Testing, etc.) |
+| Notes | No | Optional description of the work, up to 255 characters |
 | Billable | No | Only shown when your Project Administrator enables it |
 
 ### Adding an Entry
 
 1. Select the **Date** (defaults to today)
 2. Enter **Hours** spent (format: H:MM like "1:30" for 1 hour 30 minutes)
-3. Select an **Activity Type** from the dropdown
+3. Select a **Type** (activity type) from the dropdown
 4. Optionally add **Notes**
 5. Click **Add**
 
@@ -36,7 +40,9 @@ The entry will appear in the grid below immediately.
 ### Validation Rules
 
 - **Hours**: Must be greater than 0 and less than or equal to 24. Enter as H:MM (e.g., 1:30) with minutes from 0-59
-- **Activity Type**: Must select from available options
+- **Type**: Must select from available options
+- **Project rules**: your project may refuse dates in the future, dates before a lock date and closed work items, and an
+  approved week or month is locked: see [Admin Guide - Tracking Control](Admin-Guide#tracking-control) and [Approvals](Approvals)
 
 ## Viewing Effort History
 
@@ -48,10 +54,13 @@ Below the form, you'll see a grid showing all effort logged on this work item:
 |--------|-------------|
 | Date | When the work was done |
 | Hours | Time spent |
-| Activity | Type of activity |
+| Type | The activity type |
 | User | Who logged the entry |
 | Notes | Optional notes |
+| Billable | Shown when your project uses the Billable field |
 | Actions | Edit/Delete buttons |
+
+The header above the grid shows how many entries there are and their total hours.
 
 ### Pagination
 
@@ -69,7 +78,8 @@ You can edit your own effort entries:
 3. Click **Save** to apply changes
 4. Or click **Cancel** to discard changes
 
-> **Note**: You can only edit your own entries.
+> **Note**: You can edit and delete your own entries; project administrators can edit and delete anyone's. Entries in an
+> approved week or month are locked until an approver reopens it.
 
 ## Deleting Entries
 
@@ -94,7 +104,10 @@ logged so far, so you can track time without opening the Effort Tracker tab.
 1. Click **Start**, choose an **Activity** (required), optionally add a comment, and confirm with
    **Start**. The button becomes **Stop** with the elapsed time counting up.
 2. Click **Stop** to log the elapsed time as an entry automatically.
-3. Or click **Add** to record an entry without timing it.
+3. Or click **Add** to record time without timing it: pick a quick amount from +0.5h to +4h or type the hours, choose the
+   activity, and save.
+
+![The Quick Timer on a work item form](images/quick-timer.webp)
 
 Only one timer runs per person per work item. If you forget to stop one, it is closed automatically
 after the number of hours your Project Administrator configured, and the entry is annotated
@@ -128,6 +141,8 @@ everything beneath it:
 - a breakdown per team member,
 - a breakdown per activity type.
 
+![The Summary view of a work item and everything under it](images/summary.webp)
+
 Bars are relative to the largest row, so the distribution is readable at a glance. If your project
 restricts data visibility to your own records, the summary reflects only what you are allowed to see.
 
@@ -146,15 +161,18 @@ saved with it.
 
 ## Understanding Activity Types
 
-Activity types help categorize your work. Common examples include:
+Activity types help categorize your work. A new project starts with these:
 
 - **Development** - Writing code
 - **Testing** - Manual or automated testing
 - **Code Review** - Reviewing others' code
 - **Documentation** - Writing docs or comments
-- **Meetings** - Team meetings, standups
-- **Planning** - Sprint planning, estimation
+- **Meeting** - Team meetings, standups
+- **Research** - Investigating before building
+- **Bug Fixing** - Finding and fixing defects
+- **Deployment** - Releasing and configuring
 - **Support** - Helping others, answering questions
+- **Other** - Anything else
 
 Your project administrator can customize these. See [Admin Guide - Activity Types](Admin-Guide#activity-types).
 

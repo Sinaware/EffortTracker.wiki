@@ -40,7 +40,7 @@ To stay within the free tier:
 ## Active and Inactive Users
 
 Every person who has logged effort is **active** or **inactive**, and only active users consume seats.
-Manage this in **Project Settings > Effort Tracker > Users**, or organization-wide in
+Manage this in **Project Settings > Effort Tracker Settings > Users**, or organization-wide in
 **Organization Settings > Effort Tracker > License Management**.
 
 | | Active | Inactive |
@@ -55,7 +55,7 @@ Manage this in **Project Settings > Effort Tracker > Users**, or organization-wi
 their work. **Reactivating** requires a free seat — at capacity the button reports that the
 organization is at its licensed capacity, so free a seat or add one first.
 
-Reports and purge both offer an **User Type** filter (all / active / inactive) so you can separate
+Reports and purge both offer a **User Type** filter (all / active / inactive) so you can separate
 current team members from past ones.
 
 ---
@@ -88,12 +88,15 @@ Example:
 
 ### Purchasing a Subscription
 
+Only an organization administrator (a Project Collection Administrator) can buy or change seats.
+
 1. Go to **Organization Settings** > **Effort Tracker**
 2. Navigate to the **License Management** tab
-3. In the subscription status panel, enter the number of seats needed
-4. Click **Buy Seats**
-5. Complete payment in the Paddle checkout overlay
-6. Subscription activates immediately
+3. In the subscription status panel, enter the number of seats needed (at least 6)
+4. Click **Buy Seats**: Paddle's checkout opens in a new browser tab
+5. Pay there; Paddle is the merchant of record and sends the receipt
+6. The subscription is active as soon as Paddle confirms the payment: click **Refresh** on License Management if it does
+   not show yet
 
 ### Updating Seat Count
 
@@ -103,8 +106,8 @@ For existing subscriptions:
 2. In the subscription status panel, find **Total Seats:**
 3. Enter the new seat count
 4. Click **Update Seats**
-5. Prorated charges apply for increases
-6. Decreases apply at next billing cycle
+5. Paddle prorates the change at once: added seats are charged for the rest of the billing period, removed seats are
+   credited
 
 #### Increasing Seats
 
@@ -138,8 +141,9 @@ Click **Manage Subscription** to access the Paddle billing portal where you can:
 
 1. Click **Manage Subscription**
 2. Select "Cancel subscription"
-3. Access continues until end of billing period
-4. Falls back to free tier (5 user limit)
+3. Your paid seats stay until the end of the billing period
+4. Then the organization returns to the free tier. If more than 5 people are active, the ones over 5 who logged effort
+   least recently are deactivated automatically: their history stays, and you can reactivate them after subscribing again
 
 ---
 
@@ -152,27 +156,26 @@ Normal operation. All features available up to your seat limit.
 ### Paused
 
 Subscription temporarily paused:
-- Existing users can continue logging effort
-- New users blocked if organization exceeds free tier (5 users)
-- Falls back to free tier limits
+- Nobody who already logs effort is locked out
+- The free tier's limit of 5 applies to new people until the subscription is resumed
 - Contact Sinaware support at support@sinaware.com to resume your subscription
 
 ### Past Due
 
 Payment failed:
-- Falls back to free tier limits (5 users)
-- Existing users can continue logging effort
-- New users blocked if organization exceeds free tier
-- Update payment method via Manage Subscription to restore paid limits
-- After grace period, may be canceled by Paddle
+- Nobody who already logs effort is locked out
+- The free tier's limit of 5 applies to new people until the payment goes through
+- Update the payment method via **Manage Subscription** to restore your seats
+- If all of Paddle's retries fail, Paddle cancels the subscription (see Canceled)
 
 ### Canceled
 
 Subscription ended:
-- Falls back to free tier limits
-- If over 5 users, new entries blocked
-- Historical data preserved
-- Can resubscribe anytime
+- The organization is on the free tier again (5 active users)
+- If more than 5 people were active, the ones over 5 who logged effort least recently are deactivated automatically, so
+  the 5 most recently active keep working
+- Everyone's history is kept, and deactivated people can still see it
+- You can subscribe again at any time and reactivate them
 
 ---
 
@@ -182,7 +185,7 @@ Subscription ended:
 
 1. **Single Subscription per Organization**: Each organization can only have one active subscription at a time. Use "Update Seats" to modify capacity, not checkout.
 
-2. **Seat Reduction Blocked**: You cannot reduce seats below your current user count. To reduce users, purge their data or cancel subscription.
+2. **Seat Reduction Blocked**: You cannot reduce seats below your number of active users. To need fewer seats, deactivate the people who no longer log effort; their history is kept.
 
 ### When Limits are Exceeded
 
@@ -199,10 +202,10 @@ If you exceed your license limit:
 - Purchase additional seats via subscription management
 - Takes effect immediately after refresh
 
-**Option 2: Remove Users**
-- Purge effort data from inactive users
-- Their entries will be deleted permanently
-- Frees up a seat for new users
+**Option 2: Deactivate Users**
+- Deactivate people who no longer log effort, in **License Management** or **Project Settings > Users**
+- Their seat is freed at once and their entries stay in reports
+- Reactivate them later when a seat is free
 
 ---
 
@@ -216,9 +219,9 @@ If you exceed your license limit:
 
 ### Billing Cycle
 
-- Monthly or annual billing available
-- Prorated charges for mid-cycle changes
-- Cancel anytime, access until period end
+- Monthly billing
+- Seat changes are prorated at once
+- Cancel anytime; your seats stay until the period ends
 
 ---
 
@@ -230,7 +233,7 @@ No. The free tier allows full functionality for up to 5 users. Perfect for evalu
 
 ### What happens to my data if I cancel?
 
-Your data is preserved. You just can't add new entries if over the free tier limit.
+Your data is kept. If more than 5 people were active, the ones over 5 who logged effort least recently are deactivated: they can still see their history but not add to it until you subscribe again and reactivate them.
 
 ### Can I get a refund?
 

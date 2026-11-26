@@ -1,6 +1,7 @@
 # Organization Admin Guide
 
-This guide covers organization-level administration for Effort Tracker, including license management, organization-wide data operations, and user management.
+This guide covers organization-level administration for Effort Tracker: license management and users, organization-wide
+import, export and purging, the Settings tab's caches, and the Power BI feed.
 
 ## Accessing Organization Settings
 
@@ -55,7 +56,8 @@ When a subscription is paused:
 
 When a subscription has overdue payment:
 
-- Falls back to free tier limits (5 users)
+- Nobody who already logs effort is locked out; new people over the free tier's 5 are refused until the payment goes
+  through
 - **Manage Subscription**: Opens Paddle portal to update payment method
 - Seat management is disabled until payment is resolved
 
@@ -67,6 +69,9 @@ When a subscription has overdue payment:
 | **Paid** | Active paid subscription |
 | **Paused** | Subscription paused - contact support@sinaware.com to resume |
 | **Past Due** | Payment failed - update payment method |
+
+A canceled subscription shows as **Free** again: if more than 5 people were active, the ones over 5 who logged effort least
+recently are deactivated automatically (see [Licensing](Licensing#canceled)).
 
 ### Organization Statistics
 
@@ -92,7 +97,7 @@ View all users who have logged effort across your organization:
 
 Deactivating a user frees their seat and makes their account read-only; their history stays intact.
 Reactivating needs a free seat — at the limit the button reports that the organization is at capacity,
-and the user count above updates as soon as a seat is freed or taken.
+and the user count above updates as soon as a seat is freed or taken. More than 25 people are shown 25 to a page.
 
 ### Refreshing License Status
 
@@ -136,7 +141,7 @@ workItemId,date,hours,activityType,notes,projectName,userId,userDisplayName
 | date | Yes | Date in YYYY-MM-DD format |
 | hours | Yes | Hours in H:MM format (e.g., 1:30) |
 | activityType | Yes | Must match existing type |
-| notes | No | Optional notes |
+| notes | No | Optional notes (max 255 characters) |
 | projectName | Yes | Target project name |
 | userId | Yes | Azure DevOps user ID |
 | userDisplayName | No | User's display name |
@@ -170,8 +175,8 @@ Delete specific records matching criteria:
 Delete ALL effort data from the organization:
 
 1. Click **Purge ALL Data**
-2. Type your organization name to confirm
-3. Click **Confirm Purge**
+2. Confirm the first warning, which says how many records across all projects will be deleted
+3. Confirm the second, last-chance warning
 
 > **Warning**: This deletes ALL effort data across ALL projects. This action is irreversible!
 
@@ -267,8 +272,8 @@ When license limits are exceeded:
 1. Go to License Management tab
 2. Enter the number of seats in the **Seats** field
 3. Click **Buy Seats**
-4. Complete payment in the Paddle checkout
-5. Subscription activates immediately
+4. Pay in Paddle's checkout, which opens in a new browser tab
+5. The subscription is active as soon as Paddle confirms the payment: click the refresh button if it does not show yet
 
 **For Paid Tier (existing subscription):**
 1. Go to License Management tab
@@ -315,7 +320,7 @@ To update seats, use the **Total Seats** field and **Update Seats** button direc
 
 - Monitor user growth monthly
 - Add seats proactively before hitting limits
-- Remove inactive users' data if they won't return
+- Deactivate people who stopped logging effort: it frees their seat and keeps their history
 
 ### Data Governance
 

@@ -119,12 +119,15 @@ different organization than the one in `X-Organization`.
 
 **Possible Causes**:
 
-1. **Validation error**: Check that hours > 0 and ≤ 24
+1. **Validation error**: Check that hours > 0 and ≤ 24, and notes are at most 255 characters
 2. **License limit**: Your organization may have exceeded its user limit
 3. **Activity type missing**: Ensure activity types are configured for the project
 4. **Tracking Control**: The date may be locked — see [Period Locked](#period-locked)
 5. **Deactivated account**: A deactivated account is read-only — see
    [Account Deactivated](#account-deactivated)
+6. **Submitted or approved week**: see [Week Submitted or Approved](#week-submitted-or-approved)
+7. **"Could not reach Azure DevOps to validate the token. Please retry."**: Azure DevOps didn't answer the sign-in check
+   in time, so nothing was saved. Try again
 
 ### Period Locked
 
@@ -140,7 +143,7 @@ different organization than the one in `X-Organization`.
 
 1. Log the time within the allowed window
 2. Ask a Project Administrator to log it for you — administrators bypass all locks
-3. Ask a Project Administrator to relax the setting in **Project Settings > Effort Tracker > Options**
+3. Ask a Project Administrator to relax the setting in **Project Settings > Effort Tracker Settings > Options**
 
 > The date field does not grey out locked dates: enforcement happens on the server, so you see the
 > refusal after pressing **Add**.
@@ -159,7 +162,7 @@ period stays locked, for administrators too; an approver can **Reopen** it in Ef
 **Cause**: An administrator deactivated the account to free a licensed seat. It becomes read-only:
 existing entries remain and still appear in reports, but nothing new can be added or edited.
 
-**Solution**: ask an administrator to reactivate you in **Project Settings > Effort Tracker > Users**
+**Solution**: ask an administrator to reactivate you in **Project Settings > Effort Tracker Settings > Users**
 or **Organization Settings > Effort Tracker > License Management**. Reactivation needs a free seat.
 
 > Stopping a running timer still works while deactivated, so time you had already started tracking is
@@ -176,6 +179,18 @@ capacity.
 2. **Free a seat**: Deactivate a user who no longer needs one — their history is kept
 3. **Buy or update seats**: Use the seat controls in the License Management tab (minimum 6 seats)
 4. **Contact admin**: Ask your org admin about upgrading
+
+### Work Item Search Finds Nothing
+
+**Symptom**: in My Effort Records' add row or the Add effort dialog, typing words from a title shows a message instead of
+work items.
+
+- **"Azure DevOps took too long to answer: type again to retry."** The search waits 10 seconds for Azure DevOps; change
+  the text to search again.
+- **"Searching by title is not available here: type the work item ID instead."** Azure DevOps refused the title search;
+  type the number.
+- **"Not in *project*: open My Effort Records in that work item's project."** Effort is recorded in the work item's own
+  project.
 
 ### Entry Not Appearing
 
@@ -197,7 +212,7 @@ capacity.
 
 **Solutions**:
 
-1. **Create types**: Go to Project Settings > Effort Tracker and add activity types manually
+1. **Create types**: Go to Project Settings > Effort Tracker Settings and add activity types manually
 2. **Refresh the page**: Activity types are seeded automatically on first use
 3. **Check project**: Ensure you're in the correct project
 
@@ -262,6 +277,9 @@ capacity.
 1. **Invalid format**: Ensure CSV matches the template format
 2. **Invalid date format**: Use YYYY-MM-DD (e.g., 2025-01-15)
 3. **Missing columns**: All required columns must be present
+4. **Unknown activity type**: the name must match one of the project's activity types
+5. **Notes too long**: at most 255 characters
+6. **Deactivated person**: rows for a deactivated user are refused; reactivate them first
 
 ### Import License Error
 
@@ -273,7 +291,7 @@ capacity.
 
 1. **Update seats**: Increase seat count using the Update Seats button
 2. **Import fewer users**: Split import into batches
-3. **Remove existing users**: Purge data from inactive users
+3. **Free seats**: Deactivate people who no longer log effort; their history is kept
 
 ---
 
@@ -306,7 +324,8 @@ capacity.
 **Solution**: 
 1. Go to **Organization Settings** > **Effort Tracker** > **License Management**
 2. Purchase a new subscription
-3. Your data is preserved
+3. Your data is preserved. If the cancellation deactivated anyone (more than 5 people were active), reactivate them in
+   License Management
 
 ---
 
