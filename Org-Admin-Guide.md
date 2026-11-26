@@ -24,6 +24,8 @@ The organization admin interface has six tabs:
 
 The License Management tab shows your subscription status and organization users.
 
+![Organization Settings: License Management](images/org-settings-license-management.webp)
+
 ### Subscription Status
 
 The status panel shows three cards:
@@ -110,6 +112,8 @@ Click the refresh button to:
 
 ## Import / Export
 
+![Organization Settings: Import / Export](images/org-settings-import-export.webp)
+
 ### Exporting All Organization Data
 
 Export all effort data across all projects:
@@ -154,6 +158,8 @@ workItemId,date,hours,activityType,notes,projectName,userId,userDisplayName
 
 Delete effort records across your entire organization. **Use with extreme caution!**
 
+![Organization Settings: Purge Data](images/org-settings-purge-data.webp)
+
 ### Purge with Filters
 
 Delete specific records matching criteria:
@@ -188,6 +194,8 @@ Effort Tracker asks Azure DevOps two kinds of question on every request — *is 
 administrator?* and *what is the internal identifier for this user, project, group or team?* — and
 caches both answers so they stay off the critical path. The Settings tab tunes how long each answer
 is reused.
+
+![Organization Settings: Settings](images/org-settings-settings.webp)
 
 | | Authorization cache | Descriptor cache |
 |---|---|---|

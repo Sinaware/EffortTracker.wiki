@@ -71,6 +71,8 @@ The admin interface has six tabs:
 
 Activity types categorize effort entries (e.g., Development, Testing, Code Review).
 
+![Project Settings: Activity Types](images/project-settings-activity-types.webp)
+
 ### Viewing Activity Types
 
 The Activity Types tab shows all types for your project:
@@ -122,6 +124,8 @@ Deactivated types:
 ---
 
 ## Import / Export
+
+![Project Settings: Import / Export](images/project-settings-import-export.webp)
 
 ### Exporting Data
 
@@ -185,6 +189,8 @@ Documentation,3,true
 ## Options Tab
 
 The Options tab contains project-level settings that control how Effort Tracker behaves for users in this project.
+
+![Project Settings: Options](images/project-settings-options.webp)
 
 ### Data Visibility
 
@@ -302,6 +308,8 @@ too); with none, the project's administrators approve. See [Approvals](Approvals
 
 Delete effort records from your project. **Use with caution!**
 
+![Project Settings: Purge Data](images/project-settings-purge-data.webp)
+
 ### Purge with Filters
 
 Delete specific records matching criteria:
@@ -332,6 +340,9 @@ Delete ALL effort data from the project:
 ## Users
 
 View users who have logged effort in your project:
+
+![Project Settings: Users](images/project-settings-users.webp)
+
 
 | Column | Description |
 |--------|-------------|
