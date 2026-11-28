@@ -2,6 +2,27 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [1.6.0] - 2026-11-28
+
+Extension 1.6.0 and API 1.7.11.
+
+### Added
+- **People by Days and Weeks** on the Sprints page's Effort tab: each person's effort per day or week against their
+  capacity from Azure DevOps' Capacity page, a ✓ when it is met, the work item they spent the most on, days off as
+  *Off* and a working day with nothing logged as 0:00; Billable and Not billable columns where billable is on; where each
+  person sees only their own effort, members see only their own row ([Sprint View](Sprint-View))
+
+### Changed
+- **Access checks ask Azure DevOps fewer questions**: the caller is looked up once and remembered, so pages answer sooner
+
+## [1.5.1] - 2026-11-26
+
+Extension 1.5.1.
+
+### Fixed
+- **The Effort tab on a work item** says "1 entry", not "1 entries"
+- **The Sprints page's Effort tab** says how to give a sprint without dates its start and end, instead of a bare line
+
 ## [1.5.0] - 2026-11-26
 
 Extension 1.5.0 and API 1.7.10.

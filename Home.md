@@ -12,7 +12,7 @@ and see it in reports, budgets, sprints, dashboards and Power BI. It is for Azur
 - **✅ Approvals** - Members submit a week or a month; approvers approve it or send it back; approved effort is locked
 - **📊 Reports** - List, pivot and charts with filters, saved views, CSV download and bulk change
 - **🎯 Budgets** - Effort against Azure DevOps' Original Estimate, with pace, burndown and forecast
-- **🏃 Sprint view** - An Effort tab on the Sprints page: capacity, effort, pace and the sprint's work items
+- **🏃 Sprint view** - An Effort tab on the Sprints page: capacity, effort, pace, the sprint's work items, and each person's days and weeks against their capacity
 - **📈 Dashboard widgets** - Hours this sprint, Time by person, Time by activity type and Budget
 - **🔌 Power BI, Excel and Fabric** - An OData feed of your effort records, and a public REST API
 - **⚙️ Project settings** - Activity types, own-records-only, billable, date and closed-item locks, approvals

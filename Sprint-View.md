@@ -16,6 +16,9 @@ open there, for that team; switch team or sprint with Azure DevOps' own pickers.
   - **Weeks** adds each week up, the week in progress against its capacity so far.
   - Both end with each person's effort, their capacity up to today and how much of it is used, and, where the project
     has billable on, their effort in **Billable** and **Not billable** columns. The **Team** row adds everyone up.
+
+  ![People by Days: each person's day against their capacity](images/sprint-days.webp)
+
 - **Work items in the sprint** are measured against their Original Estimate the way [Budgets](Budgets) measures them:
   estimates and Remaining Work added up from the tasks, and everyone's effort under each item. The burndown runs to the
   sprint's end.
