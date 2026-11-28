@@ -8,7 +8,14 @@ open there, for that team; switch team or sprint with Azure DevOps' own pickers.
 - **Capacity** comes from the team's Capacity tab; before the team sets any, the tab says *No capacity set*.
 - **Logged** is the effort the team's members logged in the sprint's dates, with its pace against the capacity and the
   share of the sprint gone.
-- **People**: each person's capacity and effort in the sprint.
+- **People**: each person's capacity and effort in the sprint. Switch it between **Sprint**, **Days** and **Weeks**:
+  - **Days** has a column per working day: each person's effort that day against their capacity for it, a ✓ when it is
+    met, and the work item they spent the most effort on (its number opens it). A day off on the Capacity tab shows
+    *Off*; a weekend day someone logged effort on gets a column of its own. A working day so far with nothing logged
+    shows 0:00 and an empty meter, so it stands out from the days ahead, which show –.
+  - **Weeks** adds each week up, the week in progress against its capacity so far.
+  - Both end with each person's effort, their capacity up to today and how much of it is used, and, where the project
+    has billable on, their effort in **Billable** and **Not billable** columns. The **Team** row adds everyone up.
 - **Work items in the sprint** are measured against their Original Estimate the way [Budgets](Budgets) measures them:
   estimates and Remaining Work added up from the tasks, and everyone's effort under each item. The burndown runs to the
   sprint's end.
@@ -17,5 +24,6 @@ open there, for that team; switch team or sprint with Azure DevOps' own pickers.
 
 ## Good to know
 
-- Where the project lets each person see only their own records, the tab counts only yours and says so.
+- Where the project lets each person see only their own records, the tab counts only yours and says so; Days and Weeks
+  then show only your own row.
 - A sprint without dates has nothing to count; the tab says how to give it some.
