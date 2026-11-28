@@ -327,7 +327,7 @@ Delete specific records matching criteria:
 
 ### Purge All Data
 
-Delete ALL effort data from the project:
+Delete ALL effort data from the project, its submitted and approved weeks or months included:
 
 1. Click **Purge ALL Data**
 2. Confirm the first warning, which says how many records will be deleted

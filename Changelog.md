@@ -2,6 +2,17 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [1.6.1] - 2026-11-28
+
+Extension 1.6.1 and API 1.7.12.
+
+### Fixed
+- **Purge ALL** in Project Settings and Organization Settings also removes the purged projects' submitted and approved
+  weeks and months, so a project made again under the same name starts clean; a purge with filters keeps them
+- **Organization Settings › Settings** lets you change the two cache durations once their saved values have loaded, so
+  Save no longer keeps the old values when you type too soon
+- **The Sprints page's Effort tab** no longer reports a harmless browser notice as an error
+
 ## [1.6.0] - 2026-11-28
 
 Extension 1.6.0 and API 1.7.11.

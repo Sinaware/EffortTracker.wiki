@@ -178,7 +178,7 @@ Delete specific records matching criteria:
 
 ### Purge All Organization Data
 
-Delete ALL effort data from the organization:
+Delete ALL effort data from the organization, every submitted and approved week or month included:
 
 1. Click **Purge ALL Data**
 2. Confirm the first warning, which says how many records across all projects will be deleted
