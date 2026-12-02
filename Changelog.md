@@ -2,6 +2,41 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [1.7.0] - 2026-12-02
+
+Extension 1.7.0 and API 1.9.1.
+
+### Added
+- **Approvers may approve their own effort**, where a project turns it on in Project Settings › Options (off by
+  default): where one person approves alone, they approve, send back and reopen their own periods as they do anyone
+  else's ([Approvals](Approvals))
+
+### Changed
+- **Effort Approvals spans the page**, as the other pages do, with Approve selected at the far right; an empty tab keeps
+  its table, headings and all, with its message inside
+- **Project Settings and Organization Settings** are laid out alike: each subject in its own card, a field's label above
+  it, a setting that depends on another set in under it, and the words say effort records. Empty Activity types and
+  Users tabs say what will appear there ([Admin Guide](Admin-Guide), [Org Admin Guide](Org-Admin-Guide))
+- **Organization Settings › Settings** saves each duration as soon as you change it; the Save button is gone
+- **The API runs on .NET 10**, Microsoft's long-term support release, supported until November 2028
+
+### Fixed
+- **Hours typed with a decimal comma**, such as 1,5, are saved as 1.5 hours, and hours typed with a unit, such as 2h,
+  are refused instead of saved as another amount
+- **When stored data can't be read**, the page says so instead of showing no records or 0, and a work item's Completed
+  Work is no longer set to 0
+- **The API no longer stalls for up to two minutes** after a browser cancels a request
+- **A paying organization is no longer marked cancelled** when Paddle can't be reached, and organizations past Paddle's
+  first page of subscriptions are checked too
+- **Project Settings › About** counts the people with effort also when it is the first tab opened
+- **The public API's health check** reports the right build time
+
+### Security
+- **Tighter access checks**, from a code review: downloading effort records takes an administrator of the project or
+  the organization, and reading the action log an organization administrator; an effort record is created in someone
+  else's name only by an administrator; a project's import changes only that project's records; and a Paddle checkout
+  changes only the organization it was made for
+
 ## [1.6.1] - 2026-11-28
 
 Extension 1.6.1 and API 1.7.12.

@@ -50,7 +50,7 @@ work item filled in. **Add** saves the entry, and it shows in My Effort Records.
   Estimate. A work item type without Completed Work (such as a User Story) records effort without an error.
 - Where the project uses **Billable**, the add row and the dialog show it, ticked by the project's default. A work item
   and activity type in both states shows as two rows, *Billable* and *Not billable*.
-- A **locked day** (see [Tracking Control](Admin-Guide#tracking-control)) is refused with the reason, and nothing is saved.
+- A **locked day** (see [Tracking control](Admin-Guide#tracking-control)) is refused with the reason, and nothing is saved.
 - Where **approval of effort** is on, a bar above the grid shows the week's or month's state and the button to submit it.
   See [Approvals](Approvals).
 - A deactivated person, or a new one past the organization's seat limit, is told why and nothing is saved. See

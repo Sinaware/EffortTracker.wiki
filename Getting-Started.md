@@ -71,12 +71,12 @@ After installation, you'll have access to these hubs under **Boards**:
 | Reports | Boards > Effort Reports | List, pivot, charts and budgets, with saved views, CSV download and bulk change |
 | Effort | Boards > Sprints > Effort | The sprint's capacity, effort, pace and work items |
 | Widgets | Dashboards > Edit > Add a widget | Hours this sprint, Time by person, Time by activity type and Budget |
-| Settings | Project Settings > Effort Tracker Settings | Activity types, visibility, billable, approval of effort, additional administrators, Tracking Control |
+| Settings | Project Settings > Effort Tracker Settings | Activity types, visibility, billable, approval of effort, additional administrators, Tracking control |
 | Organization Settings | Organization Settings > Effort Tracker | License, seats, org-wide data, cache settings, the Power BI feed |
 
 ## First Steps
 
-### 1. Configure Activity Types (Optional)
+### 1. Configure Activity types (Optional)
 
 Before logging effort, you may want to customize the activity types for your project:
 
@@ -84,7 +84,7 @@ Before logging effort, you may want to customize the activity types for your pro
 2. Add, edit, or remove activity types
 3. Set display order as needed
 
-See [Admin Guide - Activity Types](Admin-Guide#activity-types) for details.
+See [Admin Guide - Activity types](Admin-Guide#activity-types) for details.
 
 ### 2. Log Your First Effort Entry
 
@@ -111,12 +111,12 @@ for how to put it there.
 
 Project Administrators can tighten things up under **Project Settings > Effort Tracker Settings > Options**:
 
-- **Data Visibility** — non-admins see only their own entries
+- **Data visibility** — non-admins see only their own effort records
 - **Billable** — add a billable flag to entries, filters and exports, and set what it defaults to on
   a new entry
 - **Approval of effort** — members submit their week or month, and approvers approve it or send it back
-- **Additional Project Administrators** — give an Azure DevOps permission group (or team) administrator rights
-- **Tracking Control** — lock old dates, future dates, entries on closed work items, and auto-close
+- **Additional project administrators** — give an Azure DevOps permission group (or team) administrator rights
+- **Tracking control** — lock old dates, future dates, effort on closed work items, and auto-close
   forgotten timers
 - **Performance** — how long the extension reuses settings and activity types before re-reading them
 

@@ -13,7 +13,7 @@ The free tier is available to all organizations:
 | Effort Entries | Unlimited |
 | Reports | Full access |
 | Data Export | Full access |
-| Activity Types | Unlimited |
+| Activity types | Unlimited |
 | Support | Community |
 
 ### How Users are Counted
@@ -41,7 +41,7 @@ To stay within the free tier:
 
 Every person who has logged effort is **active** or **inactive**, and only active users consume seats.
 Manage this in **Project Settings > Effort Tracker Settings > Users**, or organization-wide in
-**Organization Settings > Effort Tracker > License Management**.
+**Organization Settings > Effort Tracker > License management**.
 
 | | Active | Inactive |
 |---|---|---|
@@ -55,7 +55,7 @@ Manage this in **Project Settings > Effort Tracker Settings > Users**, or organi
 their work. **Reactivating** requires a free seat — at capacity the button reports that the
 organization is at its licensed capacity, so free a seat or add one first.
 
-Reports and purge both offer a **User Type** filter (all / active / inactive) so you can separate
+Reports and purge both offer a **User type** filter (all / active / inactive) so you can separate
 current team members from past ones.
 
 ---
@@ -91,21 +91,21 @@ Example:
 Only an organization administrator (a Project Collection Administrator) can buy or change seats.
 
 1. Go to **Organization Settings** > **Effort Tracker**
-2. Navigate to the **License Management** tab
+2. Navigate to the **License management** tab
 3. In the subscription status panel, enter the number of seats needed (at least 6)
-4. Click **Buy Seats**: Paddle's checkout opens in a new browser tab
+4. Click **Buy seats**: Paddle's checkout opens in a new browser tab
 5. Pay there; Paddle is the merchant of record and sends the receipt
-6. The subscription is active as soon as Paddle confirms the payment: click **Refresh** on License Management if it does
+6. The subscription is active as soon as Paddle confirms the payment: click **Refresh** on License management if it does
    not show yet
 
 ### Updating Seat Count
 
 For existing subscriptions:
 
-1. Go to the **License Management** tab
-2. In the subscription status panel, find **Total Seats:**
+1. Go to the **License management** tab
+2. In the subscription status panel, find **Total seats:**
 3. Enter the new seat count
-4. Click **Update Seats**
+4. Click **Update seats**
 5. Paddle prorates the change at once: added seats are charged for the rest of the billing period, removed seats are
    credited
 
@@ -125,12 +125,12 @@ For existing subscriptions:
 - You CANNOT reduce to 10 seats while 15 users are active
 - Deactivate 5 of them and 10 seats becomes available to set
 
-The **Total Seats** field enforces this before you submit: it will not accept a number below the
-floor, and **Update Seats** stays disabled until the value is valid.
+The **Total seats** field enforces this before you submit: it will not accept a number below the
+floor, and **Update seats** stays disabled until the value is valid.
 
-### Manage Subscription
+### Manage subscription
 
-Click **Manage Subscription** to access the Paddle billing portal where you can:
+Click **Manage subscription** to access the Paddle billing portal where you can:
 
 - Update payment method
 - View billing history
@@ -139,7 +139,7 @@ Click **Manage Subscription** to access the Paddle billing portal where you can:
 
 ### Canceling
 
-1. Click **Manage Subscription**
+1. Click **Manage subscription**
 2. Select "Cancel subscription"
 3. Your paid seats stay until the end of the billing period
 4. Then the organization returns to the free tier. If more than 5 people are active, the ones over 5 who logged effort
@@ -147,7 +147,7 @@ Click **Manage Subscription** to access the Paddle billing portal where you can:
 
 ---
 
-## Subscription Statuses
+## Subscription statuses
 
 ### Active
 
@@ -165,7 +165,7 @@ Subscription temporarily paused:
 Payment failed:
 - Nobody who already logs effort is locked out
 - The free tier's limit of 5 applies to new people until the payment goes through
-- Update the payment method via **Manage Subscription** to restore your seats
+- Update the payment method via **Manage subscription** to restore your seats
 - If all of Paddle's retries fail, Paddle cancels the subscription (see Canceled)
 
 ### Canceled
@@ -183,7 +183,7 @@ Subscription ended:
 
 ### Key Principles
 
-1. **Single Subscription per Organization**: Each organization can only have one active subscription at a time. Use "Update Seats" to modify capacity, not checkout.
+1. **Single Subscription per Organization**: Each organization can only have one active subscription at a time. Use "Update seats" to modify capacity, not checkout.
 
 2. **Seat Reduction Blocked**: You cannot reduce seats below your number of active users. To need fewer seats, deactivate the people who no longer log effort; their history is kept.
 
@@ -203,7 +203,7 @@ If you exceed your license limit:
 - Takes effect immediately after refresh
 
 **Option 2: Deactivate Users**
-- Deactivate people who no longer log effort, in **License Management** or **Project Settings > Users**
+- Deactivate people who no longer log effort, in **License management** or **Project Settings > Users**
 - Their seat is freed at once and their entries stay in reports
 - Reactivate them later when a seat is free
 

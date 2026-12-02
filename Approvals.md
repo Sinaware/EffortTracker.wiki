@@ -10,6 +10,8 @@ A project administrator sets it in **Project Settings › Effort Tracker › Opt
 - **Approval of effort**: *Off* (the default), *Weekly* or *Monthly*.
 - **Approvers group**: an Azure DevOps group whose members approve; groups nested in it count too. With none chosen, the
   project's administrators approve.
+- **Approvers may approve their own effort**: off by default. Tick it where one person approves alone: approvers then
+  approve, send back and reopen their own periods as they do anyone else's.
 
 Turning it off unlocks everything; turned on again, what was approved is still approved.
 
@@ -31,7 +33,8 @@ back* or *Approved*.
 - **Show entries** lists a person's entries for the period, with their work items and notes.
 - **Approve**, or **Send back** with a reason. Tick several and **Approve selected** to approve them at once.
 - **Reopen** opens an approved period again.
-- Nobody approves, sends back or reopens their own period: your own row says *Someone else approves this*.
+- Nobody approves, sends back or reopens their own period, unless the project lets approvers: your own row then says
+  *Someone else approves this*.
 
 ![Effort Approvals](images/approvals.webp)
 

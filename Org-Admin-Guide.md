@@ -11,22 +11,22 @@ Navigate to **Organization Settings** > **Effort Tracker** (under Extensions sec
 
 The organization admin interface has six tabs:
 
-1. **Import / Export** - Organization-wide data operations
-2. **Purge Data** - Delete records across projects
-3. **License Management** - Subscription and user management
+1. **Import / export** - Organization-wide data operations
+2. **Purge data** - Delete records across projects
+3. **License management** - Subscription and user management
 4. **Settings** - Cache windows for administrator checks and Azure DevOps identifiers
 5. **Power BI** - The OData feed for Power BI, Excel and Fabric
 6. **About** - Version and support links
 
 ---
 
-## License Management
+## License management
 
-The License Management tab shows your subscription status and organization users.
+The License management tab shows your subscription status and organization users.
 
-![Organization Settings: License Management](images/org-settings-license-management.webp)
+![Organization Settings: License management](images/org-settings-license-management.webp)
 
-### Subscription Status
+### Subscription status
 
 The status panel shows three cards:
 
@@ -39,13 +39,13 @@ The status panel shows three cards:
 #### Free Tier Actions
 
 - **Seats**: Enter number of seats to purchase
-- **Buy Seats**: Opens Paddle checkout to purchase a subscription
+- **Buy seats**: Opens Paddle checkout to purchase a subscription
 
 #### Paid Tier Actions
 
-- **Manage Subscription**: Opens Paddle billing portal
-- **Total Seats**: Update your current seat count
-- **Update Seats**: Apply the new seat count
+- **Manage subscription**: Opens Paddle billing portal
+- **Total seats**: Update your current seat count
+- **Update seats**: Apply the new seat count
 
 #### Paused Actions
 
@@ -60,7 +60,7 @@ When a subscription has overdue payment:
 
 - Nobody who already logs effort is locked out; new people over the free tier's 5 are refused until the payment goes
   through
-- **Manage Subscription**: Opens Paddle portal to update payment method
+- **Manage subscription**: Opens Paddle portal to update payment method
 - Seat management is disabled until payment is resolved
 
 #### Status Types
@@ -75,22 +75,22 @@ When a subscription has overdue payment:
 A canceled subscription shows as **Free** again: if more than 5 people were active, the ones over 5 who logged effort least
 recently are deactivated automatically (see [Licensing](Licensing#canceled)).
 
-### Organization Statistics
+### Organization statistics
 
 View aggregate statistics across all projects:
 
-- **Total Records**: Total effort entries in the organization
+- **Total records**: Total effort entries in the organization
 - **Projects**: Number of projects with effort data
-- **Total Hours**: Sum of all logged hours
+- **Total hours**: Sum of all logged hours
 
-### Organization Users
+### Organization users
 
 View all users who have logged effort across your organization:
 
 | Column | Description |
 |--------|-------------|
 | User ID | Azure DevOps user identifier |
-| User Name | Display name (if available) |
+| User name | Display name (if available) |
 | Status | Active or Inactive |
 | Logs | Total effort entries by this user |
 | Action | Deactivate or Reactivate |
@@ -110,25 +110,25 @@ Click the refresh button to:
 
 ---
 
-## Import / Export
+## Import / export
 
-![Organization Settings: Import / Export](images/org-settings-import-export.webp)
+![Organization Settings: Import / export](images/org-settings-import-export.webp)
 
 ### Exporting All Organization Data
 
 Export all effort data across all projects:
 
-1. Go to **Import / Export** tab
-2. Click **Download All Organization Data**
+1. Go to **Import / export** tab
+2. Click **Download all organization data**
 3. A ZIP file downloads containing all projects' data
 
 ### Importing Organization Data
 
 Import effort logs with project assignment:
 
-1. Click **Download Template**
+1. Click **Download template**
 2. Fill in data including `projectName` and `userId` columns
-3. Click **Select CSV File**
+3. Click **Select CSV file**
 4. Review and import
 
 #### Organization Import CSV Format
@@ -154,33 +154,33 @@ workItemId,date,hours,activityType,notes,projectName,userId,userDisplayName
 
 ---
 
-## Purge Data
+## Purge data
 
 Delete effort records across your entire organization. **Use with extreme caution!**
 
-![Organization Settings: Purge Data](images/org-settings-purge-data.webp)
+![Organization Settings: Purge data](images/org-settings-purge-data.webp)
 
 ### Purge with Filters
 
 Delete specific records matching criteria:
 
-1. Go to **Purge Data** tab
+1. Go to **Purge data** tab
 2. Select filter criteria:
    - Projects
    - Users — picked by identity, so two people who share a display name are listed separately
-   - User Type (all / active / inactive)
+   - User type (all / active / inactive)
    - Areas
-   - Activity Types
+   - Activity types
    - Work Item IDs
    - Billable
-3. Click **Purge Filtered Records**
+3. Click **Purge filtered records**
 4. Confirm the deletion
 
 ### Purge All Organization Data
 
 Delete ALL effort data from the organization, every submitted and approved week or month included:
 
-1. Click **Purge ALL Data**
+1. Click **Purge all data**
 2. Confirm the first warning, which says how many records across all projects will be deleted
 3. Confirm the second, last-chance warning
 
@@ -197,7 +197,7 @@ is reused.
 
 ![Organization Settings: Settings](images/org-settings-settings.webp)
 
-| | Authorization cache | Descriptor cache |
+| | Admin status | Names from Azure DevOps |
 |---|---|---|
 | Holds | whether someone is an administrator | Azure DevOps identifiers for users, projects, groups, teams |
 | Default | 1 minute | 60 minutes |
@@ -205,17 +205,19 @@ is reused.
 | Goes stale when | group or team membership changes | something is deleted and recreated under the same name |
 
 Azure DevOps does not tell us when a membership changes, so a change can take up to the authorization
-window to appear. Descriptors are names rather than permissions, which is why they can safely be kept
+window to appear. These names are not permissions, which is why they can safely be kept
 much longer.
+
+Each duration saves as soon as you change it, as the project options do: there is no Save button.
 
 ### Applying a change immediately
 
-**Reset Now** on either card discards that cache across every server instance at once, without
+**Reset now** on either card discards that cache across every server instance at once, without
 waiting for the window to expire. The two resets are independent — clearing one leaves the other in
 place — and **saving a duration is not a reset**.
 
-- Changed who is an administrator? Reset the **Authorization cache**.
-- Deleted and recreated a project under the same name? Reset the **Descriptor cache**.
+- Changed who is an administrator? Reset **Admin status**.
+- Deleted and recreated a project under the same name? Reset **Names from Azure DevOps**.
 
 A shorter authorization window means fresher answers at the cost of more calls to Azure DevOps on
 every request; one minute is a good default, and the reset button covers the cases where even that is
@@ -223,7 +225,7 @@ too slow.
 
 > **Not seeing an administrator change even after a reset?** Check that the person is a resolved
 > member of the team rather than a pending invitation — see
-> [Admin Guide - Additional Project Administrators](Admin-Guide#additional-project-administrators).
+> [Admin Guide - Additional project administrators](Admin-Guide#additional-project-administrators).
 
 ---
 
@@ -277,16 +279,16 @@ When license limits are exceeded:
 ### Adding Seats
 
 **For Free Tier (new subscription):**
-1. Go to License Management tab
+1. Go to License management tab
 2. Enter the number of seats in the **Seats** field
-3. Click **Buy Seats**
+3. Click **Buy seats**
 4. Pay in Paddle's checkout, which opens in a new browser tab
 5. The subscription is active as soon as Paddle confirms the payment: click the refresh button if it does not show yet
 
 **For Paid Tier (existing subscription):**
-1. Go to License Management tab
-2. Update the **Total Seats** field
-3. Click **Update Seats**
+1. Go to License management tab
+2. Update the **Total seats** field
+3. Click **Update seats**
 4. Prorated charges apply automatically
 
 > **Minimum seats**: the field will not go below 6 — the free tier already covers 5 users — nor below
@@ -305,13 +307,13 @@ Active subscriptions show:
 
 ### Managing Your Subscription
 
-Click **Manage Subscription** to access the Paddle portal where you can:
+Click **Manage subscription** to access the Paddle portal where you can:
 - Update payment method
 - View invoices
 - Cancel subscription
 - Download receipts
 
-To update seats, use the **Total Seats** field and **Update Seats** button directly in the extension.
+To update seats, use the **Total seats** field and **Update seats** button directly in the extension.
 
 
 ---
@@ -324,7 +326,7 @@ To update seats, use the **Total Seats** field and **Update Seats** button direc
 2. **Communicate**: Inform project admins of changes
 3. **Plan downtime**: Major purges may briefly affect performance
 
-### License Management
+### License management
 
 - Monitor user growth monthly
 - Add seats proactively before hitting limits

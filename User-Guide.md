@@ -42,7 +42,7 @@ The entry will appear in the grid below immediately.
 - **Hours**: Must be greater than 0 and less than or equal to 24. Enter as H:MM (e.g., 1:30) with minutes from 0-59
 - **Type**: Must select from available options
 - **Project rules**: your project may refuse dates in the future, dates before a lock date and closed work items, and an
-  approved week or month is locked: see [Admin Guide - Tracking Control](Admin-Guide#tracking-control) and [Approvals](Approvals)
+  approved week or month is locked: see [Admin Guide - Tracking control](Admin-Guide#tracking-control) and [Approvals](Approvals)
 
 ## Viewing Effort History
 
@@ -159,7 +159,7 @@ Whether the checkbox starts ticked for a new entry is a project setting, so it m
 projects. You can always change it before saving. Editing an existing entry shows the value that was
 saved with it.
 
-## Understanding Activity Types
+## Understanding Activity types
 
 Activity types help categorize your work. A new project starts with these:
 
@@ -174,7 +174,7 @@ Activity types help categorize your work. A new project starts with these:
 - **Support** - Helping others, answering questions
 - **Other** - Anything else
 
-Your project administrator can customize these. See [Admin Guide - Activity Types](Admin-Guide#activity-types).
+Your project administrator can customize these. See [Admin Guide - Activity types](Admin-Guide#activity-types).
 
 ## Effort on the Sprints Page
 

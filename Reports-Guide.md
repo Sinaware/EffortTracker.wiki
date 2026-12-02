@@ -25,7 +25,7 @@ The Reports hub has:
 |--------|-------------|
 | Date Range | Start and end dates for the query |
 | User | Filter by one or more people |
-| User Type | All, active, or inactive — useful for excluding people who have left |
+| User type | All, active, or inactive — useful for excluding people who have left |
 | Activity Type | Filter by activity types |
 | Work Item ID | Filter by work item IDs, comma separated |
 | Area | Filter by area path |
@@ -163,7 +163,7 @@ All filters (User, Activity Type, Area and the others) apply to the Pivot View. 
 
 **Activity breakdown:**
 1. Switch to Pivot View
-2. Filter by specific Activity Types (e.g., "Development", "Testing")
+2. Filter by specific Activity types (e.g., "Development", "Testing")
 3. See how time is distributed across team and areas
 
 ---
@@ -230,7 +230,7 @@ abc123,123,2025-01-15,4:30,Development,Fixed auth bug,a1b2c3d4-...,John Doe,MyPr
 > **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
 > A **Billable** column is added when the project enables the field, and an **Approval** column where approval of effort is on.
 
-### Export All Data
+### Export all data
 
 To export all effort data without filters:
 

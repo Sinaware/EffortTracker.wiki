@@ -16,7 +16,7 @@ and see it in reports, budgets, sprints, dashboards and Power BI. It is for Azur
 - **📈 Dashboard widgets** - Hours this sprint, Time by person, Time by activity type and Budget
 - **🔌 Power BI, Excel and Fabric** - An OData feed of your effort records, and a public REST API
 - **⚙️ Project settings** - Activity types, own-records-only, billable, date and closed-item locks, approvals
-- **💳 License Management** - Free for up to 5 users, paid plans from 6 seats
+- **💳 License management** - Free for up to 5 users, paid plans from 6 seats
 
 ## Quick Links
 

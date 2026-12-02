@@ -53,13 +53,13 @@ is expected behaviour, not a failed installation.
 ### Administrator Rights Not Recognized
 
 **Symptom**: someone who should be an administrator still sees only their own records, cannot edit
-others' entries, or is blocked by Tracking Control.
+others' entries, or is blocked by Tracking control.
 
 **Work through these in order**:
 
 1. **Wait out the cache, or reset it.** Azure DevOps does not notify us when group or team membership
    changes, so a change takes up to the *authorization cache* window to appear (default 1 minute).
-   **Organization Settings > Effort Tracker > Settings > Reset Now** on the Authorization cache card
+   **Organization Settings > Effort Tracker > Settings > Reset now** on the Admin status card
    applies it instantly.
 2. **Confirm which group grants it.** Only three memberships make someone an administrator: the
    project's **Project Administrators** group, the configured **additional-admin group**, and the
@@ -122,7 +122,7 @@ different organization than the one in `X-Organization`.
 1. **Validation error**: Check that hours > 0 and ≤ 24, and notes are at most 255 characters
 2. **License limit**: Your organization may have exceeded its user limit
 3. **Activity type missing**: Ensure activity types are configured for the project
-4. **Tracking Control**: The date may be locked — see [Period Locked](#period-locked)
+4. **Tracking control**: The date may be locked — see [Period Locked](#period-locked)
 5. **Deactivated account**: A deactivated account is read-only — see
    [Account Deactivated](#account-deactivated)
 6. **Submitted or approved week**: see [Week Submitted or Approved](#week-submitted-or-approved)
@@ -133,11 +133,11 @@ different organization than the one in `X-Organization`.
 
 **Symptom**: `PERIOD_LOCKED` — "this period is locked" when adding or editing an entry.
 
-**Cause**: Your project's **Tracking Control** settings block that date. One of:
+**Cause**: Your project's **Tracking control** settings block that date. One of:
 
-- the entry is older than the *Lock entries older than N days* window,
-- the date is in the future and *Prevent future-dated entries* is on,
-- the work item has been closed longer than the *Lock entries on closed work items* window.
+- the entry is older than the *Lock effort older than N days* window,
+- the date is in the future and *Prevent effort on future dates* is on,
+- the work item has been closed longer than the *Lock effort on closed work items* window.
 
 **Solutions**:
 
@@ -163,7 +163,7 @@ period stays locked, for administrators too; an approver can **Reopen** it in Ef
 existing entries remain and still appear in reports, but nothing new can be added or edited.
 
 **Solution**: ask an administrator to reactivate you in **Project Settings > Effort Tracker Settings > Users**
-or **Organization Settings > Effort Tracker > License Management**. Reactivation needs a free seat.
+or **Organization Settings > Effort Tracker > License management**. Reactivation needs a free seat.
 
 > Stopping a running timer still works while deactivated, so time you had already started tracking is
 > not lost.
@@ -177,7 +177,7 @@ capacity.
 
 1. **Check user count**: Go to Organization Settings > Effort Tracker
 2. **Free a seat**: Deactivate a user who no longer needs one — their history is kept
-3. **Buy or update seats**: Use the seat controls in the License Management tab (minimum 6 seats)
+3. **Buy or update seats**: Use the seat controls in the License management tab (minimum 6 seats)
 4. **Contact admin**: Ask your org admin about upgrading
 
 ### Work Item Search Finds Nothing
@@ -206,7 +206,7 @@ work items.
 
 ## Activity Type Issues
 
-### No Activity Types Available
+### No Activity types Available
 
 **Symptom**: Activity type dropdown is empty.
 
@@ -289,7 +289,7 @@ work items.
 
 **Solutions**:
 
-1. **Update seats**: Increase seat count using the Update Seats button
+1. **Update seats**: Increase seat count using the Update seats button
 2. **Import fewer users**: Split import into batches
 3. **Free seats**: Deactivate people who no longer log effort; their history is kept
 
@@ -303,7 +303,7 @@ work items.
 
 **Solutions**:
 
-1. **Click Refresh**: Use the refresh button in License Management
+1. **Click Refresh**: Use the refresh button in License management
 2. **Wait a moment**: Paddle webhooks may take a minute
 3. **Check email**: Confirm payment was successful
 
@@ -313,7 +313,7 @@ work items.
 
 **Solutions**:
 
-1. **Update payment**: Click Manage Subscription and update payment method
+1. **Update payment**: Click Manage subscription and update payment method
 2. **Check card**: Ensure card hasn't expired
 3. **Check balance**: Ensure sufficient funds
 
@@ -322,10 +322,10 @@ work items.
 **Symptom**: Accidentally canceled subscription.
 
 **Solution**: 
-1. Go to **Organization Settings** > **Effort Tracker** > **License Management**
+1. Go to **Organization Settings** > **Effort Tracker** > **License management**
 2. Purchase a new subscription
 3. Your data is preserved. If the cancellation deactivated anyone (more than 5 people were active), reactivate them in
-   License Management
+   License management
 
 ---
 

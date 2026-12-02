@@ -1,7 +1,7 @@
 # Admin Guide
 
 This guide covers project-level administration for Effort Tracker: activity types, import/export, purging, users and the
-project's options (data visibility, billable, approval of effort, Tracking Control).
+project's options (data visibility, billable, approval of effort, Tracking control).
 
 ## User Roles & Permissions
 
@@ -23,11 +23,11 @@ project's options (data visibility, billable, approval of effort, Tracking Contr
 | └─ Approve or send back | Approvers group | ✅** | ✅** |
 | **Project Admin Hub** | | | |
 | └─ Access page | ❌ | ✅ | ✅ |
-| └─ Manage Activity Types | ❌ | ✅ | ✅ |
+| └─ Manage Activity types | ❌ | ✅ | ✅ |
 | └─ Import/Purge project data | ❌ | ✅ | ✅ |
 | └─ Configure data visibility | ❌ | ✅ | ✅ |
-| └─ Configure Tracking Control | ❌ | ✅ | ✅ |
-| └─ Bypass Tracking Control locks | ❌ | ✅ | ✅ |
+| └─ Configure Tracking control | ❌ | ✅ | ✅ |
+| └─ Bypass Tracking control locks | ❌ | ✅ | ✅ |
 | └─ Deactivate/reactivate users | ❌ | ✅ | ✅ |
 | **Org Admin Hub** | | | |
 | └─ Access page | ❌ | ❌ | ✅ |
@@ -40,7 +40,7 @@ project's options (data visibility, billable, approval of effort, Tracking Contr
 
 ### Who is a Project Admin?
 Members of your Azure DevOps project's **Project Administrators** group, plus members of the team
-nominated under **Options > Additional Project Administrators**.
+nominated under **Options > Additional project administrators**.
 
 ### Who is an Org Admin?
 Members of your Azure DevOps organization's **Project Collection Administrators** group.
@@ -51,31 +51,31 @@ Members of your Azure DevOps organization's **Project Collection Administrators*
 
 Navigate to **Project Settings** > **Effort Tracker Settings** (under Boards).
 
-> **Access Denied?** You must be a **Project Administrator** to access this page. Contact your project admin if you need access.
+> **Access denied?** You must be a **Project Administrator** to access this page. Contact your project admin if you need access.
 
 ## Admin Interface Overview
 
 The admin interface has six tabs:
 
-1. **Activity Types** - Manage activity categories
-2. **Import / Export** - Data migration tools
-3. **Purge Data** - Delete records
+1. **Activity types** - Manage activity categories
+2. **Import / export** - Data migration tools
+3. **Purge data** - Delete records
 4. **Users** - View users in this project, deactivate or reactivate them
 5. **Options** - Project-level settings: data visibility, billable, approval of effort, performance, additional
-   administrators, Tracking Control and timer auto-close
+   administrators, Tracking control and timer auto-close
 6. **About** - Version and support links
 
 ---
 
-## Activity Types
+## Activity types
 
 Activity types categorize effort entries (e.g., Development, Testing, Code Review).
 
-![Project Settings: Activity Types](images/project-settings-activity-types.webp)
+![Project Settings: Activity types](images/project-settings-activity-types.webp)
 
-### Viewing Activity Types
+### Viewing Activity types
 
-The Activity Types tab shows all types for your project:
+The Activity types tab shows all types for your project:
 
 | Column | Description |
 |--------|-------------|
@@ -87,9 +87,9 @@ The Activity Types tab shows all types for your project:
 
 ### Adding an Activity Type
 
-1. Click **Add Type** button
+1. Click **Add type** button
 2. Enter the **Name** (e.g., "Bug Triage")
-3. Set the **Display Order** (lower numbers appear first)
+3. Set the **Display order** (lower numbers appear first)
 4. Ensure **Active** is checked
 5. Click **Save**
 
@@ -123,15 +123,15 @@ Deactivated types:
 
 ---
 
-## Import / Export
+## Import / export
 
-![Project Settings: Import / Export](images/project-settings-import-export.webp)
+![Project Settings: Import / export](images/project-settings-import-export.webp)
 
 ### Exporting Data
 
 Export all effort data from your project:
 
-1. Go to **Import / Export** tab
+1. Go to **Import / export** tab
 2. Click **Export All Project Data**
 3. A ZIP file downloads containing:
    - `effort_logs.csv` - All effort entries
@@ -141,9 +141,9 @@ Export all effort data from your project:
 
 Import effort entries from CSV:
 
-1. Click **Download Template** to get the format
+1. Click **Download template** to get the format
 2. Fill in your data following the template
-3. Click **Select CSV File**
+3. Click **Select CSV file**
 4. Review the import preview
 5. Click **Import**
 
@@ -168,11 +168,11 @@ workItemId,date,hours,activityType,notes,areaPath,userId,userDisplayName
 
 > **Note:** All time values use H:MM format (e.g., "1:30" for 1 hour 30 minutes). This applies to both CSV import and export.
 
-### Importing Activity Types
+### Importing Activity types
 
-1. Click **Download Template** for activity types
+1. Click **Download template** for activity types
 2. Fill in your types
-3. Click **Select CSV File** under Activity Types
+3. Click **Select CSV file** under Activity types
 4. Review and import
 
 #### Activity Type CSV Format
@@ -192,9 +192,9 @@ The Options tab contains project-level settings that control how Effort Tracker 
 
 ![Project Settings: Options](images/project-settings-options.webp)
 
-### Data Visibility
+### Data visibility
 
-By default, all users can see all effort logs in a project. You can restrict this so that normal users only see their own entries.
+By default, everyone sees all the effort records in a project. You can restrict this so that non-admin users see only their own.
 
 **To enable data visibility restriction:**
 
@@ -203,48 +203,48 @@ By default, all users can see all effort logs in a project. You can restrict thi
 3. The setting saves automatically
 
 **When enabled:**
-- Normal users only see their own effort logs in the Work Item tab and Reports hub
+- Non-admin users see only their own effort records: on work items, in Effort Reports, on the sprint's Effort tab and in dashboard widgets
 - Project Administrators and Organization Administrators can always see all data
 - Export and query results are also filtered for non-admin users
 
 **When disabled (default):**
-- All users can see all effort logs in the project
+- Everyone sees all the effort records in the project
 
 > **Note**: This setting is per-project. Each project can have different visibility rules.
 
 ### Billable
 
-Check **"Enable the 'Billable' field on time entries"** to add a Billable checkbox to the entry form.
-Once enabled, Billable also appears as a filter in the Reports hub and in Purge Data, and as a column
+In the **Billable** card, check **"Enable the 'Billable' field on effort records"** to add a Billable box where people add effort.
+Once enabled, Billable also appears as a filter in the Reports hub and in Purge data, and as a column
 in exports.
 
 Turning it off hides the field everywhere but keeps the stored values, so re-enabling it restores the
 information. A CSV that contains a `billable` column can still be imported into a project with the
 feature off — the value is ignored rather than rejected.
 
-**Billable default for new entries** (Yes / No, default Yes) sets what the Billable toggle starts on
-when someone adds a time entry — on the work item form, in Quick Add, and when starting a timer.
+**Billable by default** (Yes / No, default Yes), indented under it, sets what the Billable box starts as
+when someone adds effort — on the work item form, in Quick Add, and when starting a timer.
 
-It applies to new entries only. Editing an entry always shows the value that was saved with it, and
-changing this setting never alters entries that are already logged.
+It applies to new effort only. Editing a record always shows the value saved with it, and changing this
+setting never alters records already saved.
 
 Two places deliberately ignore it and keep treating a missing value as **No**: the REST API and CSV
 import. A caller that omits `billable` is not the same as a person looking at a pre-ticked box, and
 moving those would silently change what existing integrations and import files mean. To import
-billable entries, include a `billable` column.
+billable effort records, include a `billable` column.
 
 ### Performance
 
-**Reuse settings and activity types for (minutes)** — default 10, maximum 1440. These project
+**Reuse settings and activity types for** (minutes) — default 10, maximum 1440. These project
 settings and this project's activity types are read whenever someone opens a work item that has the
 Effort Tracker control on its form, but they only change when an administrator edits them here — so
 the extension reuses them for this long before asking again. Set **0** to re-fetch every time. Your
 own changes take effect immediately for you; other people pick them up within this window.
 
-### Additional Project Administrators
+### Additional project administrators
 
 Nominate one Azure DevOps **permission group** whose members gain Effort Tracker administrator rights
-for this project: seeing all records, editing others' entries, and bypassing Tracking Control.
+for this project: seeing all records, editing others' entries, and bypassing Tracking control.
 
 1. Go to the **Options** tab
 2. Pick a group under **Admin permission group**
@@ -281,16 +281,16 @@ Changing which team is configured takes effect immediately. Changing *who is in*
 inside Azure DevOps, which does not notify us — see
 [Org Admin Guide - Settings](Org-Admin-Guide#settings) for the cache window and its reset.
 
-### Tracking Control
+### Tracking control
 
 Limit when effort can be logged.
 
 | Setting | Effect |
 |---------|--------|
-| Lock entries older than N day(s) | Blocks new or edited entries dated before the window. `0` locks everything before today |
-| Prevent future-dated entries | Blocks any date after today |
-| Lock entries on closed work items after N hour(s) | Stops logging once a work item has been closed for that long. `0` blocks as soon as it closes |
-| Auto-close running timers after N hour(s) | A forgotten timer is stopped automatically and its entry annotated `Auto-closed by system` |
+| Lock effort older than N days | Blocks new or changed effort dated before the window. `0` locks everything before today |
+| Prevent effort on future dates | Blocks any date after today |
+| Lock effort on closed work items after N hours | Stops logging once a work item has been closed for that long. `0` blocks as soon as it closes |
+| Auto-close running timers after N hours (in **Live time tracking**) | A forgotten timer is stopped automatically and its entry annotated `Auto-closed by system` |
 
 **Administrators bypass all three locks**, including administrators granted through the additional
 team. Enforcement is server-side only: a non-admin sees the refusal after pressing **Add**, not
@@ -302,34 +302,36 @@ before, so the date field will still offer dates the project will reject.
 
 **Approval of effort** is *Off* by default. Set it to *Weekly* or *Monthly* and members submit their effort for approval
 from My Effort Records; approved effort is locked. **Approvers group** chooses who approves (groups nested in it count
-too); with none, the project's administrators approve. See [Approvals](Approvals).
+too); with none, the project's administrators approve. **Approvers may approve their own effort**, off by default,
+lets approvers decide on their own weeks or months too, for a project where one person approves alone. See
+[Approvals](Approvals).
 
-## Purge Data
+## Purge data
 
 Delete effort records from your project. **Use with caution!**
 
-![Project Settings: Purge Data](images/project-settings-purge-data.webp)
+![Project Settings: Purge data](images/project-settings-purge-data.webp)
 
 ### Purge with Filters
 
 Delete specific records matching criteria:
 
-1. Go to **Purge Data** tab
+1. Go to **Purge data** tab
 2. Select filter criteria:
    - Users — picked by identity, so two people who share a display name are listed separately
-   - User Type (all / active / inactive)
+   - User type (all / active / inactive)
    - Area Paths
-   - Activity Types
+   - Activity types
    - Work Item IDs
    - Billable (only when the project enables the field)
-3. Click **Purge Filtered Records**
+3. Click **Purge filtered records**
 4. Review the matching count and confirm the deletion
 
 ### Purge All Data
 
 Delete ALL effort data from the project, its submitted and approved weeks or months included:
 
-1. Click **Purge ALL Data**
+1. Click **Purge all data**
 2. Confirm the first warning, which says how many records will be deleted
 3. Confirm the second, last-chance warning
 
@@ -347,7 +349,7 @@ View users who have logged effort in your project:
 | Column | Description |
 |--------|-------------|
 | User ID | Azure DevOps user identifier |
-| User Name | Display name |
+| User name | Display name |
 | Status | Active or Inactive |
 | Logs | Number of effort entries |
 | Action | Deactivate or Reactivate |

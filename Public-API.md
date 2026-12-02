@@ -664,7 +664,7 @@ const logs = await queryRes.json();
 
 ## Notes
 
-- The public API is **read-only**. Create/update/delete operations are only available through the Azure DevOps extension UI. Because nothing is written, the Tracking Control locks and the deactivated-user rules never apply here.
+- The public API is **read-only**. Create/update/delete operations are only available through the Azure DevOps extension UI. Because nothing is written, the Tracking control locks and the deactivated-user rules never apply here.
 - All dates use **YYYY-MM-DD** format.
 - The API returns data scoped to the organization specified in the `X-Organization` header, and within that to what your identity may read — see [Who sees what](#who-sees-what).
 - Your PAT must have access to the specified organization.
