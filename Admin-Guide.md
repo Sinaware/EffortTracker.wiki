@@ -12,6 +12,7 @@ project's options (data visibility, billable, approval of effort, Tracking contr
 | └─ View all logs | ✅* | ✅ | ✅ |
 | └─ Edit/Delete **own** logs | ✅ | ✅ | ✅ |
 | └─ Edit/Delete **others'** logs | ❌ | ✅ | ✅ |
+| └─ Log effort for someone else (Person) | Approvers, while approvals are on | ✅ | ✅ |
 | **Reports Hub** | | | |
 | └─ View/Query/Export reports | ✅* | ✅ | ✅ |
 | └─ Save views, share them with the project | ✅ | ✅ | ✅ |
@@ -34,7 +35,7 @@ project's options (data visibility, billable, approval of effort, Tracking contr
 | └─ Manage subscription/seats | ❌ | ❌ | ✅ |
 | └─ Export/Purge all org data | ❌ | ❌ | ✅ |
 
-> *\* When data visibility restriction is enabled, normal users can only see their own effort logs.*
+> *\* When data visibility restriction is enabled, normal users can only see their own effort records.*
 > *\*\* When the project has an Approvers group, its members approve; with none chosen, the project's administrators do
 > (see [Approvals](Approvals)).*
 
@@ -137,9 +138,9 @@ Export all effort data from your project:
    - `effort_logs.csv` - All effort entries
    - `activity_types.csv` - Activity type definitions
 
-### Importing Effort Logs
+### Importing Effort Records
 
-Import effort entries from CSV:
+Import effort records from CSV:
 
 1. Click **Download template** to get the format
 2. Fill in your data following the template
@@ -302,7 +303,9 @@ before, so the date field will still offer dates the project will reject.
 
 **Approval of effort** is *Off* by default. Set it to *Weekly* or *Monthly* and members submit their effort for approval
 from My Effort Records; approved effort is locked. **Approvers group** chooses who approves (groups nested in it count
-too); with none, the project's administrators approve. **Approvers may approve their own effort**, off by default,
+too); with none, the project's administrators approve. **Who approves a submission** is anyone in that group (the
+default) or a specific approver each member picks when submitting; administrators among the approvers then see
+whom, filter by it and reassign (only approvers open Approvals). **Approvers may approve their own effort**, off by default,
 lets approvers decide on their own weeks or months too, for a project where one person approves alone. See
 [Approvals](Approvals).
 
@@ -318,6 +321,8 @@ Delete specific records matching criteria:
 
 1. Go to **Purge data** tab
 2. Select filter criteria:
+   - From and To — the first and last day purged, both included; set one alone for everything up to or from a day.
+     Approvals of weeks or months wholly inside the dates go with their records when no other filter is set
    - Users — picked by identity, so two people who share a display name are listed separately
    - User type (all / active / inactive)
    - Area Paths

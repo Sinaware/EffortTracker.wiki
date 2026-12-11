@@ -50,6 +50,10 @@ All requests require an Azure DevOps Personal Access Token (PAT) and organizatio
      your own entries and reports `reason: graph-access-denied`.
 4. Copy the generated token
 
+A PAT can only read. The public API and the feed only read anyway; changes (effort records, settings, imports, purges,
+people and billing) are made in Effort Tracker in Azure DevOps, and one asked with a PAT is refused with 403
+`PAT_READ_ONLY`.
+
 <a id="who-sees-what"></a>
 
 ### Who sees what
@@ -119,7 +123,9 @@ All responses follow a standard envelope:
 ```
 
 - `data` — The response payload
-- `pagination` — Present on paginated endpoints
+- `pagination` — Present on paginated endpoints. `POST /effortlogs/query` reads at most 50,000 matching records: where
+  more match, it pages through the latest 50,000 and `pagination.cappedFrom` names the first day they hold (absent
+  otherwise). Narrow the dates or filters to reach the rest, or use the export or the OData feed, which hold them all.
 - `meta` — Request metadata, including how much of the organization the response covers
 
 ### How much of the organization a response covers
@@ -318,7 +324,8 @@ Id, WorkItemId, Date, Hours, ActivityType, Notes, UserId, UserDisplayName, Proje
 that was already there keeps its position.
 
 The JSON form of the export returns the same fields as the other endpoints, including
-`organizationName`.
+`organizationName`: the organization's name. Records saved by the Quick Timer, its automatic close or an import before
+API 1.14.1 carry its shortened name instead (lowercase letters and digits, at most 20 characters).
 
 ---
 
@@ -344,7 +351,11 @@ on a scheduled refresh.
 - `$filter` with `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `not`, parentheses, `contains`, `startswith`,
   `endswith`, `tolower` and `toupper`.
 - `$select`, `$orderby`, `$top`, `$skip`, `$count`, and `/EffortRecords/$count`.
-- Pages of 5,000 records, each with an `@odata.nextLink` to the next.
+- Pages of about 5,000 records, each with an `@odata.nextLink` to the next. Without `$orderby`, `$skip`, `$top` or
+  `$count`, as Power BI refreshes, the records come in the table's own order and the link carries a `$skiptoken`
+  that goes on where the page stopped, so a refresh reads each record once; follow the link as it is.
+- With `$orderby`, `$skip`, `$top` or `$count`, at most 100,000 records may match: more is refused (400), saying to
+  refresh without them, which reads each record once at any size, or to filter by Date to ask for fewer.
 
 **Incremental refresh:** filter Date between RangeStart and RangeEnd (with `Date.From`). The date range narrows what
 the feed reads, so refreshing recent days stays quick. A deleted record drops out when its days are refreshed.
@@ -377,6 +388,10 @@ creates, so it is the one to keep as your watermark.
 
 Store the highest `updatedAt` you received and send it as the next run's `updatedFrom`.
 
+- **Check `pagination.cappedFrom`.** A query reads at most 50,000 matching records, the latest by date. A first pull
+  or a long gap can match more: where `cappedFrom` is present, records dated before it were left out. Pull again in
+  narrower `updatedFrom` / `updatedTo` windows until no answer carries it, or take the first full load from the export
+  or the OData feed, which hold every record.
 - **Ranges are half-open** — `from` is included, `to` is excluded. One run's `updatedTo` can be the
   next run's `updatedFrom` with no row dropped or counted twice. (Note this differs from
   `dateFrom`/`dateTo`, which include both ends, because a calendar day has a last moment and an
@@ -574,8 +589,10 @@ All errors follow this format:
 | 200 | Success |
 | 400 | Bad Request — Invalid parameters or request body |
 | 401 | Unauthorized — Invalid or missing token |
+| 404 | Not Found — No such endpoint (the OData feed: only `$metadata` and `EffortRecords`) |
 | 429 | Too Many Requests — Rate limit exceeded |
 | 500 | Internal Server Error — Something went wrong on our end |
+| 503 | Service Unavailable — The organization's data is being moved to its new storage, once, after an update; try again after the seconds in the `Retry-After` header (30) |
 
 ---
 

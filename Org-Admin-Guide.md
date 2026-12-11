@@ -83,6 +83,12 @@ View aggregate statistics across all projects:
 - **Projects**: Number of projects with effort data
 - **Total hours**: Sum of all logged hours
 
+Effort Tracker keeps these numbers, and the counts behind the users list and the filters, up to date as effort records
+change, so the page stays quick however many records the organization holds. The line under them says when they were
+last counted. After an import or purge, and before the first count, they're read from every effort record instead, and
+a count runs on its own within minutes. **Count again** asks for a new count; until it's done, the numbers are read from
+the records.
+
 ### Organization users
 
 View all users who have logged effort across your organization:
@@ -124,7 +130,7 @@ Export all effort data across all projects:
 
 ### Importing Organization Data
 
-Import effort logs with project assignment:
+Import effort records with project assignment:
 
 1. Click **Download template**
 2. Fill in data including `projectName` and `userId` columns
@@ -166,6 +172,8 @@ Delete specific records matching criteria:
 
 1. Go to **Purge data** tab
 2. Select filter criteria:
+   - From and To — the first and last day purged, both included; set one alone for everything up to or from a day.
+     Approvals of weeks or months wholly inside the dates go with their records when no other filter is set
    - Projects
    - Users — picked by identity, so two people who share a display name are listed separately
    - User type (all / active / inactive)

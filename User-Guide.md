@@ -1,6 +1,6 @@
 # User Guide
 
-This guide covers how to log effort on work items and manage your time entries.
+This guide covers how to log effort on work items and manage your effort records.
 
 ## Accessing the Effort Tab
 
@@ -21,6 +21,7 @@ The effort logging form contains the following fields:
 
 | Field | Required | Description |
 |-------|----------|-------------|
+| Person | Yes, where shown | Whose effort it is: you, unless you pick a member of the project's teams. Shown only to administrators and, while approvals are on, approvers, here and in a work item's ⋯ menu's **Add effort**. The record is theirs, under their rules: refused if they are deactivated, and if it would be their first record it takes a seat for them, so it is refused when no seat is free ([Licensing](Licensing)) |
 | Date | Yes | The date when the work was performed |
 | Hours | Yes | Time spent in H:MM format (e.g., 1:30 for 1h 30m) |
 | Type | Yes | The activity type: the kind of work (Development, Testing, etc.) |
@@ -110,9 +111,10 @@ logged so far, so you can track time without opening the Effort Tracker tab.
 ![The Quick Timer on a work item form](images/quick-timer.webp)
 
 Only one timer runs per person per work item. If you forget to stop one, it is closed automatically
-after the number of hours your Project Administrator configured, and the entry is annotated
-`Auto-closed by system`. Stopping a timer always works, even if your account was deactivated in the
-meantime — so you never lose tracked time.
+after the number of hours your Project Administrator configured, recording at most 24 hours, and the entry is
+annotated `Auto-closed by system`. Stopping a timer saves its time even if your account was deactivated in the
+meantime. One timer isn't saved: one started by someone new to Effort Tracker whose organization's seats were all
+taken while it ran.
 
 A work item that has never been saved has no id yet, so the control says so rather than letting
 **Start** or **Add** fail. Save the work item first.
@@ -130,6 +132,10 @@ They keep up with each other:
   that can never succeed.
 
 If **Stop** reports a genuine failure, the timer really is still running: press it again.
+
+Your first entry takes one of your organization's seats ([Licensing](Licensing#a-timer-takes-its-seat-when-it-stops)). If you have
+no entries yet and the last seat was taken while your timer ran, **Stop** doesn't save the time: the form says
+"The timer's 0:42 was not saved." and why. Once an administrator frees or adds a seat, add the time with **Add effort**.
 
 ## Summary View
 

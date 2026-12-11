@@ -2,6 +2,133 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [1.8.0] - 2026-12-11
+
+Extension 1.8.0 and API 1.16.7.
+
+### Added
+- **Log effort for a team member:** the work item tab, as the first of its fields, and a work item's ⋯ menu's Add effort
+  have a Person field for administrators and, while approvals are on, approvers; the organization's log keeps who logged
+  it. My Effort Records holds your own records only and has none ([User Guide](User-Guide),
+  [My Effort Records](My-Effort-Records))
+- **Approval by a specific approver:** Project Settings' **Who approves a submission** is anyone in the approvers group,
+  as before, or a specific approver the member picks beside Submit, the last pick first; approvers see only what was
+  sent to them, and administrators among the approvers see whom, filter by approver and reassign ([Approvals](Approvals))
+- **The Pivot View by work item:** Rows switch between Person › Area › Type and Person › Work item › Type, each work
+  item with its title; saved views keep the choice ([Reports Guide](Reports-Guide))
+- **Effort Approvals' Show entries shows each work item's title** after its number, the entries and their titles at once
+  ([Approvals](Approvals))
+- **Purge by dates** in Project Settings and Organization Settings: From and To, both days purged, alone or with the
+  other filters ([Admin Guide](Admin-Guide), [Org Admin Guide](Org-Admin-Guide))
+- **Reports' List View has an Approval column** where approval of effort is on ([Approvals](Approvals))
+
+### Changed
+- **A renamed project keeps its effort records and settings**, and a new project given an old name starts empty: the
+  extension sends the project's id with its name ([Troubleshooting](Troubleshooting)) (API 1.16.0)
+- **A personal access token can only read**: the public API and the Power BI feed work as before; a change sent with a PAT
+  is refused (403 `PAT_READ_ONLY`) and is made in Effort Tracker in Azure DevOps ([Public API](Public-API)) (API 1.16.0)
+- **The Power BI feed with `$orderby`, `$skip`, `$top` or `$count`** refuses more than 100,000 matching records, saying to
+  refresh without them ([Power BI](Power-BI)) (API 1.16.0)
+- **A seat that can't be counted just now** asks to try again rather than count too few seats; Budgets over large trees
+  read only their work items (API 1.16.0)
+- **A timer closed automatically after its maximum duration** isn't saved when it would be its owner's first record
+  and no seat is free, as **Stop** already did; the organization's log notes the dropped time ([Licensing](Licensing))
+- **Each organization's data is kept under its Azure DevOps id** rather than its shortened name, so two organizations
+  whose names shorten alike never share data. It is copied once, at the organization's first visit after the update; a
+  page opened while a large organization's data is copied may ask to try again in a minute ([Troubleshooting](Troubleshooting))
+- **Effort Approvals shows one week or month at a time**, with ‹ › to step and a People filter of one person or all;
+  periods waiting from other weeks or months are named under the list and listed by Show them, so a visit stays quick however long the
+  project's history ([Approvals](Approvals))
+- **Switching approval between weekly and monthly** takes effect from this month's 1st: the admin first sees how many
+  periods it takes back, and their people submit those days again in the new kind; the week across the 1st keeps its
+  earlier days and earlier periods stay as they were ([Approvals](Approvals))
+- **A report reads at most 50,000 records**, the latest, and says so; Download holds them all. The public API's query
+  does the same, with `cappedFrom` ([Reports Guide](Reports-Guide), [Public API](Public-API))
+- **Reports' filter choices** come from the records in the report's dates
+- **The OData feed reads each record once per refresh**, going on where each page stopped ([Power BI](Power-BI))
+- **Organization statistics** are counted in one read
+- **Reads by one person or by dates stay quick however large the organization's history** (My Effort Records,
+  submitting a week or month, Reports, exports, the public API, the Power BI feed): they come from an index of the
+  effort records by person and by month, kept with every change and built on its own within minutes of the first such
+  read (API 1.11.0)
+- **Pages answer a little sooner**: the API no longer asks storage to make its tables before every use; a table is made
+  when a call first finds it missing (API 1.11.0)
+- **Counts stay quick however large the organization's history**: Organization statistics, the user and activity type
+  counts, the people, areas and types offered by the admin pages' filters and widgets' settings, and the public API's
+  stats come from counts kept with every change. After an import or purge, and before the first count, they are read
+  from the records until the next count, which runs on its own within minutes; Organization Settings says which, and
+  **Count again** asks for a new count ([Org Admin Guide](Org-Admin-Guide)) (API 1.12.0)
+- **A renamed person** is offered under their newest name in the filters, as the public API's user counts already did
+  (API 1.12.0)
+- **Reports' next pages and sorts answer sooner however many records the report holds**: the List View, the public
+  API's query and the Power BI feed with `$orderby`, `$skip`, `$top` or `$count` read their dates once and page from that
+  read until a record changes; the people lists of the admin pages and the older filter requests come from the kept
+  counts (API 1.13.0)
+
+### Fixed
+- **A purge of some 100,000 records said it failed** while it went on deleting: past Cloudflare's 100 seconds. It now
+  deletes eight batches of records at a time (API 1.16.4)
+- **Project and Organization Settings said Access denied to an administrator** when Azure DevOps didn't answer: they ask
+  once more, then say the permissions couldn't be checked, with Reload (Dev 0.0.207)
+- **A dashboard widget's preview could say "Widget failed to load"** when a setting was changed just after its settings
+  panel opened: the widget now takes the change once it has started (Dev 0.0.208)
+- **Records saved by the Quick Timer, its automatic close or an import** carried the organization's shortened name,
+  which the public API, the CSV export and the Power BI feed show; they carry its name, as records added on the pages do
+- **Approve selected** approved ticked rows a filter or another tab had hidden: it approves only the ticked rows shown,
+  and says how many
+- **A purge with a half-typed date** covered every date: the page asks to finish or clear the date, and the
+  confirmation names all the purge covers
+- **Re-importing an export** lost quotes in notes and refused a note with a line break; an import took a work item
+  number with letters after it as the number alone
+- **The Person field** opens faster, says while it loads and when it couldn't load, and says that someone in a team only
+  through a group isn't listed
+- **Reports:** the Charts table and the Pivot by work item show a page at a time, with every work item's title; the
+  Pivot keeps the Work item ID and Notes filters in view and cuts long titles; choosing no saved view goes back to
+  Person rows; the filters' choices always match the dates queried
+- **A sprint's burndown** counted effort logged before the sprint started and after it ended
+- **My Effort Records** shows which days are locked and why, and says so when effort was added for someone else
+- **Approvals:** the "more waiting" line shows only on Waiting, stepping to another period says it's loading, and
+  Reassign offers only people the save accepts
+- **Settings pages:** Previous and Next are readable in Dark; the people list says while it loads and when it
+  couldn't load; Organization Settings clears all of a purge's filters after it; disabled fields look disabled; a
+  failed read of the settings says so
+- **The work item's Summary** says when it couldn't load, with Try again; every work item number in it is a link
+- **Your own effort records and timers carry your Azure DevOps name** (the custom name if an administrator set one),
+  whatever the browser sends; a record logged for someone else keeps the person chosen
+- **Who approves in a project** is listed only to those who pick an approver there, its administrators and approvers;
+  a project that restricts data to own user shows only you in the older tabs' people list too
+- **An error gives a reference to quote to support** instead of the storage service's own text
+- **A cancellation deactivates nobody** while the organization's own subscription is past due or paused
+- **Every organization keeps up with its subscription** as their number grows: the hourly check reads Paddle once, not
+  once an organization
+- **Big imports ran out of time** and saved part of the file without saying how much: an import now goes in parts of
+  1,000 effort records, each written in batches, so tens of thousands import in seconds. A part that fails says how
+  far the import got, and importing the same file again adds the rest without adding the saved ones twice
+  ([Troubleshooting](Troubleshooting))
+- **A closed sprint's burndown** on the Sprints page ran on to today, its ideal line dropping early on the long axis: it
+  now ends on the sprint's last day, with no Today line or forecast
+- **My Effort Records' Week after a day opened in Month** showed the week of the month's 1st or of today: it now shows
+  that day's week, and Month that day's month
+- **The hourly subscription sync** wrote a log row every hour listing every paying organization: it now writes one only
+  when it fails or runs late, naming only the organizations that failed, and it keeps when a subscription was first
+  recorded
+- **Reports' Budgets view, the work item's Summary and My Effort Records' titles** failed when Azure DevOps refused a
+  whole batch of work items over one of them, as it did on dev for a while: they now leave out that one work item and
+  show the rest, and note it in the organization's log
+- **Errors a page catches itself** (40 places, such as a failed read of work item titles or of the organization's
+  settings) were only written to the browser console: they now reach the organization's log too, each once a visit
+- **A request that got no answer at all** (the connection dropping before the server saw it) failed with the browser's
+  bare "Failed to fetch": a report query is now sent once more, and a failed save says Effort Tracker didn't answer
+- **A failed Add on the work item's Effort Tracker tab lost what was typed:** the form now clears only once the record
+  is saved
+- **The work item's Effort Tracker tab shrinks to fit its content:** switching from Effort Log to a shorter Summary left
+  blank space under it
+- **A number typed with a decimal in Project Settings, or emptied,** was answered with a server error and not saved: a
+  decimal is now rounded, and an emptied number is refused naming the setting while the field shows the saved value
+- **A week or month with nothing logged** can no longer be submitted for approval: there is nothing to approve, and its
+  lock only kept effort out
+- **Seats are never counted past the plan's limit** when several new people start at once
+
 ## [1.7.0] - 2026-12-02
 
 Extension 1.7.0 and API 1.9.1.
@@ -334,9 +461,3 @@ Extension 1.5.0 and API 1.7.10.
 - MINOR: New features (backward compatible)
 - PATCH: Bug fixes
 
----
-
-## Roadmap
-
-The plan, with what is done and what is missing compared with 7pace Timetracker, lives in
-[ROADMAP.md](../ROADMAP.md).

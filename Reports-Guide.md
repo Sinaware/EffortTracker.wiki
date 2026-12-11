@@ -33,7 +33,12 @@ The Reports hub has:
 | Billable | All, billable only, or non-billable only. Only shown when the project enables the field |
 | Approval | All, approved or not approved. Only shown where approval of effort is on (see [Approvals](Approvals)) |
 
-Reports opens on the last 30 days and waits for **Query**; **Clear** resets the filters and shows every date.
+Reports opens on the last 30 days and waits for **Query**; **Clear** resets the filters and shows every date. The
+choices in the User, Area and Activity Type filters come from the records in the dates set, so a name or area last used
+long ago is offered once the dates reach it.
+
+A report shows at most **50,000 records**. Where more match, it shows the latest 50,000 and says from which day; narrow
+the dates or filters to see the rest. **Download** holds every matching record.
 
 > **What you can see**: if your Project Administrator enabled *Restrict data visibility to own
 > records*, the Reports hub returns only your own entries and says so above the results. Project and
@@ -73,6 +78,7 @@ The List View shows one row per effort entry, with a tick box for [Bulk Change](
 | Area Path | Area path of the work item |
 | Notes | Entry notes |
 | Billable | Yes/No — only present when the project enables the field |
+| Approval | The approval of the entry's week or month (Approved, Waiting for approval, Sent back, Not submitted) — only where approval of effort is on |
 
 ### Sorting
 
@@ -104,7 +110,7 @@ The Pivot View lays effort out as a grid of days or weeks, making it easy to see
 Toggle between views using the buttons above the results:
 
 - **List View** - Traditional table with one row per effort entry
-- **Pivot View** - A grid of days or weeks, grouped by User → Area → Activity Type
+- **Pivot View** - A grid of days or weeks, grouped by Person › Area › Type or Person › Work item › Type
 - **Charts** and **Budgets** - see [Charts View](#charts-view) and [Budgets View](#budgets-view)
 
 ![Reports: the Pivot View](images/pivot.webp)
@@ -126,15 +132,16 @@ In Pivot View, choose your time period:
 
 ### Understanding the Pivot Grid
 
-The pivot grid organizes data hierarchically:
+The pivot grid organizes data hierarchically. **Rows** above the grid switches between **Person › Area › Type** and
+**Person › Work item › Type**; a saved view keeps the choice.
 
 | Column | Description |
 |--------|-------------|
-| **User** | Person who logged effort (merged cells for multiple rows) |
-| **Area** | Work item area path (merged cells) |
+| **Person** | Person who logged effort (merged cells for multiple rows) |
+| **Area** or **Work item** | The work item's area path, or the work item: its number, which opens it, and its title (merged cells) |
 | **Type** | Activity type |
 | **Day/Week columns** | Hours logged for each period |
-| **Total** | Row total for that user/area/activity combination |
+| **Total** | Row total for that person, area or work item, and type |
 
 ### Daily/Weekly Totals
 
@@ -228,6 +235,7 @@ abc123,123,2025-01-15,4:30,Development,Fixed auth bug,a1b2c3d4-...,John Doe,MyPr
 > **Note**: Hours are exported in H:MM format (e.g., 1:30 = 1h 30m) for consistency with the UI display.
 
 > **Note**: The export includes additional fields (Id, UserId, ProjectName, OrganizationName, CreatedAt) that are not shown in the results grid.
+> OrganizationName is the organization's name; records saved by the Quick Timer, its automatic close or an import before API 1.14.1 carry its shortened name (lowercase letters and digits, at most 20 characters).
 > A **Billable** column is added when the project enables the field, and an **Approval** column where approval of effort is on.
 
 ### Export all data

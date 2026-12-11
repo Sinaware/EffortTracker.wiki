@@ -21,7 +21,9 @@ own records are shown, never anyone else's.
 - **Copy last week's rows** adds last week's work items and activity types, without their time. A copied row's activity
   type can still change before any time is typed.
 - **Add effort** opens a dialog: work item, date, hours, activity type and notes. **Add and next** keeps it open for the
-  next entry.
+  next entry. It adds your own effort: effort for a member of the project's teams is added on the work item, in its
+  Effort Tracker tab or its ⋯ menu's **Add effort**, where administrators and, while approvals are on, approvers have
+  **Person** ([User Guide](User-Guide)).
 
 ![Add effort](images/add-effort-dialog.webp)
 
@@ -52,6 +54,8 @@ work item filled in. **Add** saves the entry, and it shows in My Effort Records.
   and activity type in both states shows as two rows, *Billable* and *Not billable*.
 - A **locked day** (see [Tracking control](Admin-Guide#tracking-control)) is refused with the reason, and nothing is saved.
 - Where **approval of effort** is on, a bar above the grid shows the week's or month's state and the button to submit it.
-  See [Approvals](Approvals).
+  Where the project has each member pick their approver, **Approver** beside the button says who, the last one first.
+  In a month where the project switched between weekly and monthly, the week across that month's 1st holds only its
+  days before it. See [Approvals](Approvals).
 - A deactivated person, or a new one past the organization's seat limit, is told why and nothing is saved. See
   [Licensing](Licensing).

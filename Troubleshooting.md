@@ -72,6 +72,15 @@ others' entries, or is blocked by Tracking control.
 > extension's permission check altogether — usually a pending extension update that an Organization
 > Administrator has to approve under **Organization Settings > Extensions**.
 
+### "Couldn't check your permissions"
+
+**Symptom**: Project Settings or Organization Settings says *Couldn't check your permissions* instead of opening.
+
+**Cause**: Azure DevOps didn't answer, twice, when Effort Tracker asked whether you are an administrator. It is not
+Access denied, and nothing was changed or remembered.
+
+**Solution**: wait a moment and press **Reload**.
+
 ---
 
 ## Login / Authentication Issues
@@ -112,6 +121,17 @@ different organization than the one in `X-Organization`.
 ---
 
 ## Effort Logging Issues
+
+### After renaming a project
+
+A project renamed in Azure DevOps keeps its effort records, settings, activity types and saved views under its new
+name, and a new project given the old name starts empty. Three things to know:
+
+1. **Projects renamed before Effort Tracker's update of December 2026** keep their earlier records under the old name;
+   Organization Settings' export has them.
+2. **The public API and the Power BI feed** find a renamed project by its new name once someone has opened Effort
+   Tracker in it, and by its old name until a new project takes that name.
+3. **Records keep the area path they were saved with**, so older records' paths start with the old project name.
 
 ### Cannot Add Entry
 
@@ -155,6 +175,21 @@ different organization than the one in `X-Organization`.
 **Solution**: A submitted period is locked while it waits: **Withdraw** it in My Effort Records to change it. An approved
 period stays locked, for administrators too; an approver can **Reopen** it in Effort Approvals. See [Approvals](Approvals).
 
+### Submitting or Deciding Is Refused
+
+**Symptom**, with what to do:
+
+- "Approval of effort is by week (or month) here now: the page reloads to show it." An administrator switched between
+  weekly and monthly approval while the page was open. Let it reload, then submit the period it shows.
+- "Nothing is logged in this week (or month): there's no effort to submit." Add effort to the period first.
+- "Choose your approver from the list: that one doesn't approve your effort here." The person picked beside **Submit**
+  no longer approves your effort (they left the approvers group, for example). Pick another from the list.
+- "This was sent to {name}: they or an administrator decide it." Where submissions go to a chosen approver, only that
+  approver or an administrator among the approvers can approve or send back the period, and the administrator can
+  **Reassign** it.
+
+See [Approvals](Approvals).
+
 ### Account Deactivated
 
 **Symptom**: `USER_DEACTIVATED` — "your account has been deactivated in this organization".
@@ -170,8 +205,12 @@ or **Organization Settings > Effort Tracker > License management**. Reactivation
 
 ### License Limit Reached
 
-**Symptom**: "License limit reached" error, or a reactivation that reports the organization is at
-capacity.
+**Symptom**: "License limit reached" or "Free tier limit reached", a reactivation that reports the organization is at
+capacity, or a stopped timer saying "The timer's 0:42 was not saved." with the same reason.
+
+**Cause**: someone without effort records takes a seat with their first entry, and none was free. A timer they had
+started is not saved then ([Licensing](Licensing#a-timer-takes-its-seat-when-it-stops)); add the time with **Add effort**
+once a seat is free.
 
 **Solutions**:
 
@@ -255,6 +294,29 @@ work items.
 2. **Check network**: Ensure stable internet connection
 3. **Reduce page size**: Use smaller page sizes for large datasets
 
+### "Effort Tracker is moving this organization's data … try again in a minute"
+
+**Symptom**: A page says "Effort Tracker is moving this organization's data to its new storage. Please try again in a
+minute." At an organization's very first use it may instead say the service is temporarily unavailable and to wait 30
+seconds.
+
+**Cause**: Effort Tracker is setting up or moving your organization's data. This happens at its first use, and once
+after the update that keeps each organization's data under its Azure DevOps id, while its records are copied. A large
+organization's copy can take a minute or two.
+
+**Solutions**:
+
+1. **Wait a minute and try again.** What the page was saving when it said this wasn't saved: save it again.
+2. **Contact support** if it lasts more than 5 minutes.
+
+### "Effort Tracker didn't answer"
+
+**Symptom**: "Effort Tracker didn't answer (POST /api/effortlogs). Please try again." after saving, or with another
+request named.
+
+**Solution**: The connection dropped before an answer came, so the save may have been made. Open **My Effort Records**
+(or refresh the work item's Effort Log) and check before adding it again. Reading pages can simply be reloaded.
+
 ### Timeout Errors
 
 **Symptom**: Requests time out on large operations.
@@ -280,6 +342,13 @@ work items.
 4. **Unknown activity type**: the name must match one of the project's activity types
 5. **Notes too long**: at most 255 characters
 6. **Deactivated person**: rows for a deactivated user are refused; reactivate them first
+
+**"The import stopped after N of M effort records"**: a big file goes in parts of 1,000, and one part failed. The
+records before it are saved. Import the same file again: the saved ones are written again, not added twice, and the
+rest are added.
+
+**"An import takes at most 20,000 effort records a request"**: an older version of the extension sent the whole file
+at once. Reload the page to get the current version, which sends it in parts, or split the file.
 
 ### Import License Error
 

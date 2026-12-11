@@ -55,6 +55,15 @@ Manage this in **Project Settings > Effort Tracker Settings > Users**, or organi
 their work. **Reactivating** requires a free seat — at capacity the button reports that the
 organization is at its licensed capacity, so free a seat or add one first.
 
+### A timer takes its seat when it stops
+
+Someone without effort records takes a seat with their first entry, so they can start a timer only while a seat is
+free. If others take the last seat before they stop it, **Stop** doesn't save the time: the form says "The timer's 0:42 was
+not saved. Free tier limit reached. Your organization has 5 active users and the free tier allows 5. ..." The same
+happens when the timer is closed automatically after its maximum duration. So an organization never has more people
+than seats. Free or add a seat, then the time can be added with **Add effort**. Anyone who already has records,
+deactivated people too, always keeps a stopped timer's time.
+
 Reports and purge both offer a **User type** filter (all / active / inactive) so you can separate
 current team members from past ones.
 
@@ -68,7 +77,6 @@ Paid plans are seat-based subscriptions managed through Paddle at **$1 per seat 
 
 All paid plans include:
 - Unlimited users (based on seat count)
-- Priority support
 - All free tier features
 
 ### Seat-Based Licensing

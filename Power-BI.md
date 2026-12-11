@@ -38,6 +38,8 @@ project's address, everyone sees what Reports shows them in that project.
 ## Limits
 
 The feed counts against the public API's limits for each token: 30 requests a minute and 250 an hour. Each request brings
-up to 5,000 records, with a link to the next page.
+about 5,000 records, with a link to the next page. A refresh reads each record once: each page goes on where
+the last one stopped, however many records the organization holds. With `$orderby`, `$skip`, `$top` or `$count`, at
+most 100,000 records may match: more is refused, with a message to refresh without them.
 
 For your own tools, the [Public API](Public-API) reads the same data with a personal access token.
