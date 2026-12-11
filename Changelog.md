@@ -2,6 +2,14 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [1.8.1] - 2026-12-11
+
+Extension 1.8.1; the API stays 1.16.7.
+
+### Fixed
+- **A page went on failing after Azure DevOps stopped taking its sign-in**, until it was opened again, and the error it
+  logged was lost with it: a request refused that way (401) is now sent once more with a new token
+
 ## [1.8.0] - 2026-12-11
 
 Extension 1.8.0 and API 1.16.7.
