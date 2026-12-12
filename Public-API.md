@@ -592,7 +592,7 @@ All errors follow this format:
 | 404 | Not Found — No such endpoint (the OData feed: only `$metadata` and `EffortRecords`) |
 | 429 | Too Many Requests — Rate limit exceeded |
 | 500 | Internal Server Error — Something went wrong on our end |
-| 503 | Service Unavailable — The organization's data is being moved to its new storage, once, after an update; try again after the seconds in the `Retry-After` header (30) |
+| 503 | Service Unavailable — Azure DevOps could not check the token just then, or the organization's data is being moved to its new storage, once, after an update; try again after the seconds in the `Retry-After` header (30) |
 
 ---
 

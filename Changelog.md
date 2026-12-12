@@ -2,6 +2,16 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [API 1.16.8] - 2026-12-12
+
+API 1.16.8; the extension stays 1.8.1.
+
+### Fixed
+- **A moment's fault in Azure DevOps refused calls as if their sign-in were bad**: every call's sign-in is checked with
+  Azure DevOps, and a server error there was answered 401. It is now asked once more half a second later, and if it
+  fails again the call is answered 503 with `Retry-After` (try again), which the pages repeat for reads; a save says to
+  try again
+
 ## [1.8.1] - 2026-12-11
 
 Extension 1.8.1; the API stays 1.16.7.
