@@ -2,6 +2,16 @@
 
 All notable changes to Effort Tracker are documented here.
 
+## [API 1.16.9] - 2026-12-12
+
+API 1.16.9; the extension stays 1.8.1.
+
+### Removed
+- **The way back past the org-id switch**: the API no longer reads the `OrganizationTablesById` setting and has no
+  "switched off" path, which copied each organization's data back to the tables of its shortened name. Nothing changes
+  for people: every organization seen since 2026-12-11 is on its id's tables, and one not seen since is still copied
+  at its first request.
+
 ## [API 1.16.8] - 2026-12-12
 
 API 1.16.8; the extension stays 1.8.1.
